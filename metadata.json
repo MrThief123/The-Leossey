@@ -1,0 +1,25 @@
+{
+    "teamName": "goats unite",
+    "teamMembers": [
+      {
+        "name": "Skanda Ramanan",
+        "email": "skandar@student.unimelb.edu.au",
+        "github": "skandaramanan"
+      },
+      {
+        "name": "Ja Sean Lim",
+        "email": "seanja@student.unimelb.edu.au",
+        "github": "LimJaSean"
+      },
+      {
+        "name": "Shwethan Reddy Potu",
+        "email": "spotu@student.unimelb.edu.au",
+        "github": "ShwethanP"
+      },
+      {
+        "name": "Ishan Deshpande",
+        "email": "deshpandei@student.unimelb.edu.au",
+        "github": "MrThief123"
+      }
+    ]
+  }
