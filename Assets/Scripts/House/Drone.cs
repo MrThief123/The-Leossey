@@ -1,0 +1,89 @@
+// COMP30019 - Graphics and Interaction
+
+using System;
+using UnityEngine;
+using UnityEngine.AI;
+
+// An enemy drone. Chases Leo across the baked NavMesh, so it paths around
+// cover, and the agent's avoidance keeps drones from stacking on each other
+// (GDD README Physics, "House — movement"). Destroyed when the player
+// interacts with it. Touching Leo restarts the episode.
+[RequireComponent(typeof(SphereCollider), typeof(NavMeshAgent))]
+public class Drone : MonoBehaviour, IInteractable
+{
+    [Header("Movement")]
+    // Keep below Leo's speed (5.0), otherwise he can never get away.
+    [SerializeField] private float speed = 2.5f;
+
+    // Chest height on Leo, applied as the agent's base offset above the
+    // NavMesh. Much higher and the punch can't reach: the interact scan is
+    // centred on his feet, so 2.6 is already unpunchable.
+    [SerializeField] private float hoverHeight = 1.1f;
+
+    [Header("Contact")]
+    [SerializeField] private float killRadius = 0.9f;
+
+    [Header("Prompt")]
+    [SerializeField] private string prompt = "Punch drone";
+
+    // Fired when punched, so DroneWaves knows when a wave is clear.
+    public event Action<Drone> Punched;
+
+    private Transform leo;
+    private GameFlow flow;
+    private NavMeshAgent agent;
+
+    public string Prompt => this.prompt;
+
+    private void Start()
+    {
+        // Pushed into the agent here so the inspector fields above stay the
+        // one place these are tuned.
+        this.agent = GetComponent<NavMeshAgent>();
+        this.agent.speed = this.speed;
+        this.agent.baseOffset = this.hoverHeight;
+
+        // Found by tag, so the prefab needs no inspector wiring.
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            this.leo = player.transform;
+        }
+
+        this.flow = FindFirstObjectByType<GameFlow>();
+    }
+
+    private void Update()
+    {
+        if (this.leo == null) return;
+
+        // Movement stops on its own when paused, but the contact check below
+        // would still fire.
+        if (Time.timeScale <= 0.0f) return;
+
+        // Re-targeted every frame since Leo keeps moving; the agent handles
+        // routing round cover and other drones.
+        this.agent.SetDestination(this.leo.position);
+
+        // Leo's transform sits at his feet, so compare against his centre.
+        var centre = this.leo.position + Vector3.up;
+        if ((transform.position - centre).sqrMagnitude > this.killRadius * this.killRadius) return;
+
+        // This is a fail, not a kill, so don't let DroneWaves count it.
+        this.Punched = null;
+        if (this.flow != null) this.flow.RestartEpisode();
+    }
+
+    // Called by PlayerController on the interact press.
+    public void Interact()
+    {
+        this.Punched?.Invoke(this);
+        Destroy(gameObject);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, this.killRadius);
+    }
+}

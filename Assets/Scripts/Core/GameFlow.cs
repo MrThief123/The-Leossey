@@ -1,0 +1,118 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Scene routing and the pause menu. Lives on PauseMenu/GameFlow in every
+// episode, and as a bare object in StartScene.
+public class GameFlow : MonoBehaviour
+{
+    // Left empty in StartScene: the main menu has nothing to pause.
+    [SerializeField] private GameObject pauseMenu;
+
+    private bool isPaused;
+
+    private void Awake()
+    {
+        SetPaused(false);
+    }
+
+    // Esc is read by PlayerController and raised as an event, so the key is
+    // bound in one place rather than polled here as well.
+    private void OnEnable()
+    {
+        PlayerController.Paused += Toggle;
+    }
+
+    private void OnDisable()
+    {
+        PlayerController.Paused -= Toggle;
+    }
+
+    private void Toggle()
+    {
+        SetPaused(!this.isPaused);
+    }
+
+    private void SetPaused(bool paused)
+    {
+        // Bail before touching timeScale, or Esc on the main menu freezes it.
+        if (this.pauseMenu == null) return;
+
+        this.pauseMenu.SetActive(paused);
+        Time.timeScale = paused ? 0.0f : 1.0f;
+        this.isPaused = paused;
+    }
+
+    public void Resume()
+    {
+        SetPaused(false);
+    }
+
+    // Does nothing on WebGL -- Application.Quit is a browser no-op.
+    public void QuitGame()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("StartScene");
+    }
+
+    public void StartGame()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene("Ep1_Office");
+    }
+
+    public void LoadEpisode(string sceneName)
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(sceneName);
+    }
+
+    // Called by episode owners when their chapter is finished.
+    public void CompleteEpisode()
+    {
+        Time.timeScale = 1.0f;
+
+        var currentScene = SceneManager.GetActiveScene().name;
+
+        switch (currentScene)
+        {
+            case "Ep1_Office":
+                SceneManager.LoadScene("Ep2_Train");
+                break;
+
+            case "Ep2_Train":
+                SceneManager.LoadScene("Ep3_Casino");
+                break;
+
+            case "Ep3_Casino":
+                SceneManager.LoadScene("Ep4_House");
+                break;
+
+            // Ep4 contains the ending, so the run finishes at the menu.
+            case "Ep4_House":
+                ReturnToMainMenu();
+                break;
+
+            // Scene names arrive as free strings, so typos land here instead
+            // of doing nothing at all.
+            default:
+                Debug.LogError($"CompleteEpisode called from '{currentScene}', not an episode.");
+                break;
+        }
+    }
+
+    // The only fail handler. Episodes reset, they never game-over.
+    public void RestartEpisode()
+    {
+        Time.timeScale = 1.0f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+}

@@ -1,0 +1,123 @@
+// COMP30019 - Graphics and Interaction
+
+using System;
+using UnityEngine;
+
+// Something that periodically reaches out and catches the player if they are
+// too close. Written for Episode 2's phone-fixated passengers, but nothing in
+// here is train-specific: the drone fight in Episode 4 (GRA-54) needs the same
+// telegraph-then-strike shape, so it lives beside IInteractable as a shared
+// contract rather than in the train folder.
+//
+// The cycle is idle -> telegraph -> reach. The reach window catches anyone in
+// range, and the telegraph exists so a caught player always had a moment to
+// move: a hazard that grabs with no warning reads as unfair rather than
+// difficult. Standing in range for `linger` seconds also gets you caught.
+public class ContactHazard : MonoBehaviour
+{
+    // Static, so an episode subscribes once instead of wiring up every hazard
+    // in the scene. The episode decides what being caught means -- this
+    // component deliberately knows nothing about GameFlow or restarting.
+    public static event Action Caught;
+
+    [Header("Timing")]
+    [SerializeField] private float interval = 2.4f;
+    [SerializeField] private float telegraph = 0.55f;
+    [SerializeField] private float reach = 0.7f;
+
+    // Short enough that walking straight past gets caught.
+    [SerializeField] private float linger = 0.3f;
+
+    // Offset into the cycle. Set per hazard by whoever places them, or the
+    // whole crowd lunges on the same frame and the level becomes a rhythm
+    // game with one beat.
+    [SerializeField] private float phase;
+
+    [Header("Range")]
+    [SerializeField] private float radius = 1.0f;
+    [SerializeField] private float lean = 55.0f;
+
+    private Transform target;
+    private Quaternion rest;
+
+    // One catch per reach window, otherwise a player standing still is caught
+    // on every frame of it and the episode restarts several times over.
+    private bool spent;
+
+    private float lingered;
+
+    private void Start()
+    {
+        this.rest = transform.rotation;
+
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) this.target = player.transform;
+    }
+
+    private void Update()
+    {
+        // Paused: hold the pose rather than carrying on reaching behind the
+        // pause menu.
+        if (this.target == null || Time.timeScale <= 0.0f) return;
+
+        var cycle = Mathf.Repeat(Time.time + this.phase, this.interval);
+        var reachStart = this.interval - this.reach;
+        var telegraphStart = reachStart - this.telegraph;
+
+        // Flat distance: Leo and the passengers share a floor, and counting
+        // the height difference would make a grab miss for no visible reason.
+        var offset = this.target.position - transform.position;
+        offset.y = 0.0f;
+
+        var inside = offset.sqrMagnitude <= this.radius * this.radius;
+        this.lingered = inside ? this.lingered + Time.deltaTime : 0.0f;
+
+        // 0 while idle, ramping to 1 across the telegraph, held at 1 through
+        // the reach. Drives the pose.
+        var extension = cycle < telegraphStart
+            ? 0.0f
+            : cycle < reachStart
+                ? Mathf.InverseLerp(telegraphStart, reachStart, cycle)
+                : 1.0f;
+
+        Pose(Mathf.Max(extension, this.lingered / this.linger));
+
+        var reaching = cycle >= reachStart;
+        if (!reaching) this.spent = false;
+
+        if (!inside || this.spent) return;
+        if (!reaching && this.lingered < this.linger) return;
+
+        this.spent = true;
+        this.lingered = 0.0f;
+        Caught?.Invoke();
+    }
+
+    // Lean toward the player as the grab builds, so the threat is legible from
+    // the fixed camera without an animation or a particle effect.
+    private void Pose(float extension)
+    {
+        if (extension <= 0.0f)
+        {
+            transform.rotation = this.rest;
+            return;
+        }
+
+        var toTarget = this.target.position - transform.position;
+        toTarget.y = 0.0f;
+        if (toTarget.sqrMagnitude < 0.0001f) return;
+
+        // Tip about the axis perpendicular to the player direction, which is
+        // what "leaning toward them" means for an upright capsule.
+        var axis = Vector3.Cross(Vector3.up, toTarget.normalized);
+        transform.rotation = Quaternion.AngleAxis(this.lean * extension, axis) * this.rest;
+    }
+
+    // Draws the grab range so passenger spacing can be tuned in the editor
+    // without reading this file.
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, this.radius);
+    }
+}

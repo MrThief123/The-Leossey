@@ -1,0 +1,195 @@
+// COMP30019 - Graphics and Interaction
+// Linear ticket: GRA-46 — puzzle completion drives _Clarity on the fog shader.
+//
+// Owns the CasinoMindFog material and is the single point of contact between
+// casino gameplay state and the shader. C# only tells the shader "clarity is
+// now X"; the shader decides what that looks like on screen.
+//
+// The fog thickens over time. Solving the stations in order pushes it back,
+// a wrong station thickens it, and if it closes in completely the episode
+// restarts.
+//
+// Setup in Ep3_Casino (run COMP30019 → Setup Casino Scene):
+//   • fogMaterial  — CasinoMindFog material on the full-screen UI Image.
+//   • gameFlow     — drag the PauseMenu/GameFlow object in here.
+//   • station1/2/3Transform — set automatically by the setup script.
+//   • doorBlocker  — the wall blocking the exit; hidden when all done.
+//   • evaLight     — EVA's spotlight; pulses as her lure.
+
+using UnityEngine;
+
+public class CasinoFogController : MonoBehaviour
+{
+    [Header("Shader")]
+    [SerializeField] private Material fogMaterial;
+
+    [Header("Scene References")]
+    [SerializeField] private GameFlow gameFlow;
+    [SerializeField] private GameObject doorBlocker;
+    [SerializeField] private DoorTrigger doorTrigger;
+    [SerializeField] private Light evaLight;
+
+    [Header("Stations")]
+    [SerializeField] private Transform station1Transform;
+    [SerializeField] private Transform station2Transform;
+    [SerializeField] private Transform station3Transform;
+
+    [Header("Tuning")]
+    [Tooltip("World-space radius of the fog-clearing circle around each solved station.")]
+    [SerializeField] private float clearWorldRadius = 3.5f;
+
+    [Tooltip("How quickly clarity climbs to 1 once every station is solved (units per second).")]
+    [SerializeField] private float claritySpeed = 0.4f;
+
+    [Tooltip("Clarity at the start of the episode. 0 = fully fogged.")]
+    [SerializeField] private float startClarity = 0.5f;
+
+    [Tooltip("How much clarity is lost per second while stations are unsolved.")]
+    [SerializeField] private float thickenRate = 0.015f;
+
+    [Tooltip("Clarity gained for solving the right station.")]
+    [SerializeField] private float solveBoost = 0.2f;
+
+    [Tooltip("Clarity lost for trying a station out of order.")]
+    [SerializeField] private float wrongPenalty = 0.1f;
+
+    private Camera mainCamera;
+
+    private float currentClarity;
+
+    private bool[] stationSolved = new bool[3];
+    private int completedCount;
+
+    private bool episodeComplete;
+    private bool failed;
+
+    private static readonly int PropClarity  = Shader.PropertyToID("_Clarity");
+    private static readonly int PropStation1 = Shader.PropertyToID("_Station1");
+    private static readonly int PropStation2 = Shader.PropertyToID("_Station2");
+    private static readonly int PropStation3 = Shader.PropertyToID("_Station3");
+
+    private void Awake()
+    {
+        mainCamera = Camera.main;
+
+        currentClarity = startClarity;
+        if (fogMaterial != null)
+            fogMaterial.SetFloat(PropClarity, currentClarity);
+    }
+
+    private void Start()
+    {
+        WriteObjective();
+    }
+
+    private void Update()
+    {
+        if (fogMaterial == null || failed) return;
+
+        if (episodeComplete)
+        {
+            currentClarity = Mathf.MoveTowards(currentClarity, 1f, claritySpeed * Time.deltaTime);
+        }
+        else
+        {
+            currentClarity -= thickenRate * Time.deltaTime;
+
+            if (currentClarity <= 0f)
+            {
+                failed = true;
+                if (gameFlow != null) gameFlow.RestartEpisode();
+                return;
+            }
+        }
+
+        fogMaterial.SetFloat(PropClarity, currentClarity);
+
+        // EVA's lure: her light pulses until the room is cleared.
+        if (evaLight != null)
+            evaLight.intensity = episodeComplete ? 0f : 3f + 2f * Mathf.Sin(Time.time * 2f);
+
+        // Push perspective-corrected viewport data every frame so clearing
+        // circles follow station objects correctly if the camera moves.
+        UpdateStationVector(PropStation1, station1Transform, stationSolved[0]);
+        UpdateStationVector(PropStation2, station2Transform, stationSolved[1]);
+        UpdateStationVector(PropStation3, station3Transform, stationSolved[2]);
+
+        // Once all stations are solved and fog has finished clearing, reveal
+        // the exit and activate the door trigger so the player drives the
+        // scene transition by walking through the doorway.
+        if (episodeComplete && currentClarity >= 1f)
+        {
+            if (doorBlocker != null)
+            {
+                doorBlocker.SetActive(false);
+                doorBlocker = null;
+            }
+
+            if (doorTrigger != null)
+            {
+                doorTrigger.gameObject.SetActive(true);
+                doorTrigger = null;
+            }
+        }
+    }
+
+    // Called by CasinoPuzzleStation (index 0–2). Stations must be solved in
+    // order; returns false and thickens the fog if this one is out of turn.
+    public bool CompletePuzzle(int stationIndex)
+    {
+        if (stationIndex < 0 || stationIndex >= 3 || episodeComplete) return false;
+        if (stationSolved[stationIndex]) return false;
+
+        if (stationIndex != completedCount)
+        {
+            currentClarity -= wrongPenalty;
+            return false;
+        }
+
+        stationSolved[stationIndex] = true;
+        completedCount++;
+        currentClarity = Mathf.Min(1f, currentClarity + solveBoost);
+
+        if (completedCount >= 3)
+            episodeComplete = true;
+
+        WriteObjective();
+        return true;
+    }
+
+    private void WriteObjective()
+    {
+        HUD.SetObjective(episodeComplete
+            ? "The fog lifts - leave through the door"
+            : $"Solve the games in order {completedCount}/3");
+    }
+
+    private void UpdateStationVector(int propertyID, Transform t, bool solved)
+    {
+        if (t == null || fogMaterial == null || mainCamera == null) return;
+
+        Vector3 centerVP = mainCamera.WorldToViewportPoint(t.position);
+
+        // Project a point offset by clearWorldRadius along the camera's right
+        // axis. The UV distance between the two projected points gives a
+        // perspective-correct screen-space radius — the clearing circle
+        // maintains its world-space footprint regardless of how far Leo is.
+        Vector3 edgeVP = mainCamera.WorldToViewportPoint(
+            t.position + mainCamera.transform.right * clearWorldRadius);
+
+        float uvRadius = Vector2.Distance(
+            new Vector2(centerVP.x, centerVP.y),
+            new Vector2(edgeVP.x, edgeVP.y));
+
+        // xy = screen UV position, z = perspective-corrected radius, w = solved.
+        fogMaterial.SetVector(propertyID,
+            new Vector4(centerVP.x, centerVP.y, uvRadius, solved ? 1f : 0f));
+    }
+
+    private void OnDestroy()
+    {
+        // Reset the shared material so clarity doesn't bleed into the Editor.
+        if (fogMaterial != null)
+            fogMaterial.SetFloat(PropClarity, 0f);
+    }
+}
