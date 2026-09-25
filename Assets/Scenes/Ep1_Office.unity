@@ -345,6 +345,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (18)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -439,6 +443,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (27)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -452,7 +460,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -814,6 +822,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (28)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -827,7 +839,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -899,6 +911,79 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c525024ae8431e45b357520bb8407a6, type: 3}
+--- !u!1001 &74008974
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1284006573}
+    m_Modifications:
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.576
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 32.996
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5245544943616340179, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5245544943616340179, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 5943220506750027178, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5943220506750027178, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 7475076102273507941, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+      propertyPath: m_Name
+      value: wall_medium_door_frame (11)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
 --- !u!4 &76550377 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6450910471577488736, guid: 564b11e19a6641ea8c39927474567355, type: 3}
@@ -1428,6 +1513,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (10)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -1441,7 +1530,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -1878,6 +1967,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -1891,7 +1984,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -2733,7 +2826,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 3441f6441092d3c459a48c3c48ea63c6, type: 2}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -3090,6 +3182,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (20)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -3103,7 +3199,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -5087,6 +5183,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (29)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -5100,7 +5200,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -5190,6 +5290,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1183580031818610439, guid: 5fab3d9a08a16ed429bbc510962997d8, type: 3}
   m_PrefabInstance: {fileID: 89275099}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &585378621 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+  m_PrefabInstance: {fileID: 1796819861}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &605185631 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8679762685812717842, guid: f9d801e4de6f0b84e872d8c91545b187, type: 3}
@@ -5213,6 +5318,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1245975399}
     m_Modifications:
+    - target: {fileID: 390733829692670942, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1957979691112508774, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.15
@@ -5223,7 +5332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -5278,9 +5387,17 @@ PrefabInstance:
       value: (Prb)Desk2
       objectReference: {fileID: 0}
     - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -5370,6 +5487,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (5)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -5383,7 +5504,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -5463,9 +5584,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1783939720}
     m_Modifications:
+    - target: {fileID: 390733829692670942, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -5520,9 +5645,17 @@ PrefabInstance:
       value: (Prb)Desk2
       objectReference: {fileID: 0}
     - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -6033,6 +6166,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (6)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -6046,7 +6183,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -6334,6 +6471,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3496989142919310813, guid: 339ad25b38f965d45b64222d38f3eabd, type: 3}
   m_PrefabInstance: {fileID: 3069065147136118884}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &703122445
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1602355110}
+    m_Modifications:
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.98969984
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.0037829827
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 33.05973
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8837479968005133977, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+      propertyPath: m_Name
+      value: SwingDoor
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
 --- !u!1001 &705655856
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6399,6 +6597,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (1)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -6412,7 +6614,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -6593,7 +6795,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 3441f6441092d3c459a48c3c48ea63c6, type: 2}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -6690,6 +6891,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (17)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -6703,7 +6908,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -7522,7 +7727,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 131623098255990756, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 131623098255990756, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -8135,6 +8340,10 @@ PrefabInstance:
       value: Furniture_Set_Reception_Desk (1)
       objectReference: {fileID: 0}
     - target: {fileID: 3945759602870577819, guid: 0985990b9465485386501a95c3647395, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3945759602870577819, guid: 0985990b9465485386501a95c3647395, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -8440,6 +8649,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (16)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -8453,7 +8666,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -8613,6 +8826,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (3)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -8626,7 +8843,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -8700,6 +8917,10 @@ PrefabInstance:
     - target: {fileID: 6506794175368601982, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Name
       value: Furniture_Set_Single_Desk (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -8967,7 +9188,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9030,8 +9250,8 @@ Transform:
   m_GameObject: {fileID: 902049019}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 15, y: 5, z: 20}
+  m_LocalPosition: {x: 9.7, y: 0, z: 26.7}
+  m_LocalScale: {x: 10.31715, y: 5, z: 13.063999}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -9496,9 +9716,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1783939720}
     m_Modifications:
+    - target: {fileID: 390733829692670942, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3454266869451765746, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -9553,9 +9777,17 @@ PrefabInstance:
       value: (Prb)Desk2 (1)
       objectReference: {fileID: 0}
     - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5319397741576201493, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8496615379371033742, guid: 067fb86e8e4f5744a82f28c508805f86, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -9633,6 +9865,10 @@ PrefabInstance:
     - target: {fileID: 6506794175368601982, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Name
       value: Furniture_Set_Single_Desk (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -10399,7 +10635,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalScale.x
-      value: 20
+      value: 11.9178
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalScale.y
@@ -10407,7 +10643,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.869152
+      value: 18.02
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalPosition.y
@@ -10415,7 +10651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 22.537209
+      value: 22.54
       objectReference: {fileID: 0}
     - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10809,16 +11045,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -10887,6 +11131,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3146313594286788518, guid: 966c66c60aeed4655bd43f4ad0c6a455, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2008925255}
+    - targetCorrespondingSourceObject: {fileID: 3146313594286788518, guid: 966c66c60aeed4655bd43f4ad0c6a455, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1718975687}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 966c66c60aeed4655bd43f4ad0c6a455, type: 3}
 --- !u!1001 &1107552625
@@ -11375,6 +11622,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (22)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -11388,7 +11639,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -11399,6 +11650,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+--- !u!4 &1192121757 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4861987032952021007, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
+  m_PrefabInstance: {fileID: 74008974}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1194223707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12153,6 +12409,7 @@ Transform:
   - {fileID: 578745726}
   - {fileID: 936560862}
   - {fileID: 524644925}
+  - {fileID: 1192121757}
   - {fileID: 662511985}
   - {fileID: 1995655989}
   - {fileID: 642146477}
@@ -12252,6 +12509,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (11)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -12265,7 +12526,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -12836,6 +13097,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (25)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -12849,7 +13114,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -12860,6 +13125,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+--- !u!4 &1367942465 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6332265857832653321, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+  m_PrefabInstance: {fileID: 703122445}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1372293515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13014,6 +13284,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (8)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -13027,7 +13301,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -13092,7 +13366,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1716095486582038432, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1716095486582038432, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -13103,9 +13377,17 @@ PrefabInstance:
       value: (Prb)Drawer3
       objectReference: {fileID: 0}
     - target: {fileID: 3808335222054998558, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3808335222054998558, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 5939301801447877063, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5939301801447877063, guid: 1eba6e825e1b0ba4db1d042de5c08e44, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
@@ -13574,6 +13856,10 @@ PrefabInstance:
     - target: {fileID: 3494423315020998731, guid: 0985990b9465485386501a95c3647395, type: 3}
       propertyPath: m_Name
       value: Furniture_Set_Reception_Desk
+      objectReference: {fileID: 0}
+    - target: {fileID: 3945759602870577819, guid: 0985990b9465485386501a95c3647395, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3945759602870577819, guid: 0985990b9465485386501a95c3647395, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -14049,6 +14335,7 @@ Transform:
   - {fileID: 651890781}
   - {fileID: 1987552737}
   - {fileID: 315626431}
+  - {fileID: 585378621}
   - {fileID: 1797425679}
   m_Father: {fileID: 1602355110}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -14266,16 +14553,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -14507,6 +14802,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (24)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -14692,7 +14991,7 @@ Transform:
   m_GameObject: {fileID: 1562485640}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.5, y: 0.05, z: -1.2000008}
+  m_LocalPosition: {x: -6.66, y: 2.23, z: 18.1}
   m_LocalScale: {x: 1.4, y: 0.05, z: 1.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14816,6 +15115,7 @@ Transform:
   - {fileID: 1507236980}
   - {fileID: 1783939720}
   - {fileID: 1284006573}
+  - {fileID: 1367942465}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1602933674
@@ -15013,6 +15313,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (9)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -15026,7 +15330,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -15455,6 +15759,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (4)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -15468,7 +15776,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -15579,7 +15887,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 706797863240154710, guid: 8ff4ad687e8a081468b81cfdd2d710e4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.0703001
+      value: -4.36
       objectReference: {fileID: 0}
     - target: {fileID: 706797863240154710, guid: 8ff4ad687e8a081468b81cfdd2d710e4, type: 3}
       propertyPath: m_LocalPosition.y
@@ -15630,7 +15938,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8ff4ad687e8a081468b81cfdd2d710e4, type: 3}
---- !u!1 &1718984656
+--- !u!1 &1718975686
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15638,112 +15946,95 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1718984657}
-  - component: {fileID: 1718984660}
-  - component: {fileID: 1718984659}
-  - component: {fileID: 1718984658}
+  - component: {fileID: 1718975687}
+  - component: {fileID: 1718975688}
   m_Layer: 0
-  m_Name: Ground (1)
+  m_Name: Spot Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1718984657
+--- !u!4 &1718975687
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1718984656}
+  m_GameObject: {fileID: 1718975686}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.1099997, y: 0, z: 2.6499982}
-  m_LocalScale: {x: 15, y: 4.166666, z: 20}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.46, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1783939720}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1718984658
-MeshRenderer:
+  m_Father: {fileID: 359631575}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!108 &1718975688
+Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1718984656}
+  m_GameObject: {fileID: 1718975686}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
+  serializedVersion: 12
+  m_Type: 0
+  m_Color: {r: 0.7830189, g: 0.7830189, b: 0.7830189, a: 1}
+  m_Intensity: 0.4
+  m_Range: 10
+  m_SpotAngle: 50.7
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1718984659
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1718984656}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!33 &1718984660
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1718984656}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
 --- !u!1001 &1719758345
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16004,16 +16295,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -16329,10 +16628,8 @@ Transform:
   - {fileID: 712661349}
   - {fileID: 1340716725}
   - {fileID: 782459485}
-  - {fileID: 1790303103}
   - {fileID: 1580624821}
   - {fileID: 1713884705}
-  - {fileID: 1718984657}
   - {fileID: 1272218408}
   - {fileID: 1151029602}
   - {fileID: 1289915408}
@@ -16488,120 +16785,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e417b1ac7ffd3b44a854dace85f01b95, type: 3}
---- !u!1 &1790303102
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1790303103}
-  - component: {fileID: 1790303106}
-  - component: {fileID: 1790303105}
-  - component: {fileID: 1790303104}
-  m_Layer: 0
-  m_Name: Ground
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1790303103
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790303102}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.4903, y: 0, z: -6.90027}
-  m_LocalScale: {x: 15, y: 4.166666, z: 20}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1783939720}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1790303104
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790303102}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &1790303105
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790303102}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!33 &1790303106
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790303102}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1794110976
 GameObject:
   m_ObjectHideFlags: 0
@@ -16699,6 +16882,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1001 &1796819861
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1507236980}
+    m_Modifications:
+    - target: {fileID: 131623098255990756, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 131623098255990756, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 4690945123608310858, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_Name
+      value: wall_medium (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 7.349037
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.000005662441
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
 --- !u!4 &1797425679 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
@@ -16767,6 +17023,10 @@ PrefabInstance:
     - target: {fileID: 6506794175368601982, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Name
       value: Furniture_Set_Single_Desk (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -16991,6 +17251,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (5)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -17004,7 +17268,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -17230,6 +17494,119 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d7aaeb5a49f34ad79b9e017bbb1b9add, type: 3}
+--- !u!1 &1881810968
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1881810972}
+  - component: {fileID: 1881810971}
+  - component: {fileID: 1881810970}
+  - component: {fileID: 1881810969}
+  m_Layer: 0
+  m_Name: Plane
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!64 &1881810969
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881810968}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1881810970
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881810968}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1881810971
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881810968}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1881810972
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881810968}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0.2308507, w: 0.97298926}
+  m_LocalPosition: {x: 17.71, y: 0.24, z: 57.62}
+  m_LocalScale: {x: 1, y: 1, z: 0.52842}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -26.694}
 --- !u!1001 &1882640092
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17761,7 +18138,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 5f00a35557dee5b499cf97dda42339c0, type: 2}
-  - {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -17969,6 +18345,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (19)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -17982,7 +18362,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -18077,16 +18457,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -18844,16 +19232,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2495015756079353697, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
+    - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2948017894787045430, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7134806101153601851, guid: 676edecf7cf6d7645a15b3550dce3e70, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -18929,12 +19325,16 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (7)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 7805483055708697765, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7805483055708697765, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -19168,6 +19568,10 @@ PrefabInstance:
       value: Furniture_Set_Single_Desk (14)
       objectReference: {fileID: 0}
     - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7653449143051320539, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
@@ -19181,7 +19585,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 4c9ebfe24a0a84262b192896ada781cd, type: 2}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8048324366394518922, guid: 564b11e19a6641ea8c39927474567355, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
@@ -20294,8 +20698,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 690848508672754899}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.70735645, z: -0, w: 0.7068571}
-  m_LocalPosition: {x: -2.8, y: 0, z: -25.2}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 23.95, y: 0, z: 63.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -20305,7 +20709,7 @@ Transform:
   - {fileID: 2096865032612554922}
   - {fileID: 1802175907712000687}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: -90.04, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1001 &3069065147136118884
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20951,7 +21355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.670000000000002
+      value: 8.67
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -20959,11 +21363,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -18.200000000000003
+      value: -18.2
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1.0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalRotation.x
@@ -20971,7 +21375,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2962741567218046282, guid: 481ddf5e5d8ef4d49ade5eb4b311e6fc, type: 3}
       propertyPath: m_LocalRotation.z
@@ -21303,3 +21707,4 @@ SceneRoots:
   - {fileID: 1602355110}
   - {fileID: 1899635636}
   - {fileID: 536308830}
+  - {fileID: 1881810972}
