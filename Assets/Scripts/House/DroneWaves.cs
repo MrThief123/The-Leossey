@@ -36,6 +36,10 @@ public class DroneWaves : MonoBehaviour
     // Disabled until the last drone is down.
     [SerializeField] private GameObject pen;
 
+    // The door's hinge. Swung open once the last drone is down.
+    [SerializeField] private Transform frontDoor;
+    [SerializeField] private float doorOpenAngle = 100.0f;
+
     [Header("Camera")]
     // Null checked below, so the episode still plays if this is unassigned.
     [SerializeField] private EpisodeCamera rig;
@@ -152,12 +156,26 @@ public class DroneWaves : MonoBehaviour
     {
         HUD.SetObjective("Get inside");
 
+        if (this.frontDoor != null) StartCoroutine(OpenDoor());
+
         if (this.rig != null)
         {
             yield return EaseCamera(this.endingDistance);
         }
 
         if (this.pen != null) this.pen.SetActive(true);
+    }
+
+    // Swings the door into the house over one second, then leaves it open.
+    private IEnumerator OpenDoor()
+    {
+        for (var t = 0.0f; t < 1.0f; t += Time.deltaTime)
+        {
+            this.frontDoor.localRotation = Quaternion.Euler(0.0f, this.doorOpenAngle * t, 0.0f);
+            yield return null;
+        }
+
+        this.frontDoor.localRotation = Quaternion.Euler(0.0f, this.doorOpenAngle, 0.0f);
     }
 
     private IEnumerator EaseCamera(float distance)
