@@ -2229,9 +2229,13 @@ MonoBehaviour:
   dronePrefab: {fileID: 563977178071282847, guid: 8e206ba4811ca41919f17777ffc1be30, type: 3}
   waveSizes: 03000000050000000a000000
   spawnRadius: 10
-  waveGap: 2
+  waveGap: 6
+  spawnGaps:
+  - 2
+  - 2
+  - 1
   minSpawnDistance: 5
-  arrivalDelay: 1.5
+  arrivalDelay: 3
   gateBlocker: {fileID: 893034101}
   pen: {fileID: 554483717}
   frontDoor: {fileID: 793801680}

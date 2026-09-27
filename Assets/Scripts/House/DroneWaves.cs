@@ -20,14 +20,19 @@ public class DroneWaves : MonoBehaviour
     // this below ~11 or drones spawn inside a fence or a crate stack.
     [SerializeField] private float spawnRadius = 10.0f;
 
-    [SerializeField] private float waveGap = 2.0f;
+    // Rest between waves, while the objective says what's coming next.
+    [SerializeField] private float waveGap = 6.0f;
+
+    // Seconds between each drone in a wave, one entry per wave. The last wave
+    // is quicker so it still arrives as a swarm.
+    [SerializeField] private float[] spawnGaps = { 2.0f, 2.0f, 1.0f };
 
     // Drones never spawn closer than this to Leo.
     [SerializeField] private float minSpawnDistance = 5.0f;
 
     [Header("Gate")]
     // How long after Leo walks through the gate before the first wave.
-    [SerializeField] private float arrivalDelay = 1.5f;
+    [SerializeField] private float arrivalDelay = 3.0f;
 
     // Turned on once Leo is through, so he can't go back out to the street.
     [SerializeField] private GameObject gateBlocker;
@@ -58,6 +63,7 @@ public class DroneWaves : MonoBehaviour
     private readonly List<Drone> alive = new List<Drone>();
     private int waveIndex = -1;
     private bool started;
+    private bool spawning;
     private Transform leo;
 
     private void Start()
@@ -79,7 +85,7 @@ public class DroneWaves : MonoBehaviour
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
 
-        ShowWave(0);
+        ShowIncoming(0);
         StartCoroutine(StartWavesAfterDelay());
     }
 
@@ -92,6 +98,13 @@ public class DroneWaves : MonoBehaviour
     private void ShowWave(int index)
     {
         HUD.SetObjective("Clear the drones (" + (index + 1) + "/" + this.waveSizes.Length + ")");
+    }
+
+    // Shown during the break before a wave.
+    // TODO: swap for a big splash once the shared HUD has one (Shwethan, GRA-62).
+    private void ShowIncoming(int index)
+    {
+        HUD.SetObjective("Wave " + (index + 1) + " - " + this.waveSizes[index] + " drones incoming");
     }
 
     private void NextWave()
@@ -112,13 +125,18 @@ public class DroneWaves : MonoBehaviour
 
         ShowWave(this.waveIndex);
         PlaySound(this.arriveClip);
-        SpawnWave(this.waveSizes[this.waveIndex]);
+        StartCoroutine(SpawnWave(this.waveSizes[this.waveIndex], this.spawnGaps[this.waveIndex]));
     }
 
-    private void SpawnWave(int count)
+    // Drones come in one at a time, gap seconds apart, so they attack staggered.
+    private IEnumerator SpawnWave(int count, float gap)
     {
+        this.spawning = true;
+
         for (var i = 0; i < count; i++)
         {
+            if (i > 0) yield return new WaitForSeconds(gap);
+
             // Spread evenly around the ring, then jitter, so the wave reads as
             // a swarm rather than a row.
             var angle = 360.0f / count * i + Random.Range(-15.0f, 15.0f);
@@ -143,14 +161,27 @@ public class DroneWaves : MonoBehaviour
             drone.Punched += OnPunched;
             this.alive.Add(drone);
         }
+
+        this.spawning = false;
     }
 
     private void OnPunched(Drone drone)
     {
         this.alive.Remove(drone);
-        if (this.alive.Count > 0) return;
+
+        // Not clear yet if drones are still alive or still on their way in.
+        if (this.alive.Count > 0 || this.spawning) return;
 
         PlaySound(this.waveClearedClip);
+
+        // After the last wave, go straight to the ending; no need to wait.
+        if (this.waveIndex == this.waveSizes.Length - 1)
+        {
+            NextWave();
+            return;
+        }
+
+        ShowIncoming(this.waveIndex + 1);
         StartCoroutine(NextWaveAfterGap());
     }
 
