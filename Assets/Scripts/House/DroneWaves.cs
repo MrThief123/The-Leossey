@@ -48,6 +48,13 @@ public class DroneWaves : MonoBehaviour
     [SerializeField] private float endingDistance = 8.0f;
     [SerializeField] private float cameraEase = 1.5f;
 
+    [Header("Sounds")]
+    // One 2D source on this object plays all the episode's one-off sounds.
+    [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip arriveClip;
+    [SerializeField] private AudioClip waveClearedClip;
+    [SerializeField] private AudioClip doorClip;
+
     private readonly List<Drone> alive = new List<Drone>();
     private int waveIndex = -1;
     private bool started;
@@ -104,6 +111,7 @@ public class DroneWaves : MonoBehaviour
         }
 
         ShowWave(this.waveIndex);
+        PlaySound(this.arriveClip);
         SpawnWave(this.waveSizes[this.waveIndex]);
     }
 
@@ -142,6 +150,7 @@ public class DroneWaves : MonoBehaviour
         this.alive.Remove(drone);
         if (this.alive.Count > 0) return;
 
+        PlaySound(this.waveClearedClip);
         StartCoroutine(NextWaveAfterGap());
     }
 
@@ -157,6 +166,7 @@ public class DroneWaves : MonoBehaviour
         HUD.SetObjective("Get inside");
 
         if (this.frontDoor != null) StartCoroutine(OpenDoor());
+        PlaySound(this.doorClip);
 
         if (this.rig != null)
         {
@@ -164,6 +174,12 @@ public class DroneWaves : MonoBehaviour
         }
 
         if (this.pen != null) this.pen.SetActive(true);
+    }
+
+    // Clips can be left empty, so check before playing.
+    private void PlaySound(AudioClip clip)
+    {
+        if (this.sfx != null && clip != null) this.sfx.PlayOneShot(clip);
     }
 
     // Swings the door into the house over one second, then leaves it open.
