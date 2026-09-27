@@ -4,10 +4,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
-// Runs Episode 4: waits for Leo to come through the gate from the street, then
-// three waves of drones, then the reunion with Pen.
+// Runs Episode 4: Leo walks up the street and through the gate, then three
+// waves of drones, then the reunion with Pen.
 public class DroneWaves : MonoBehaviour
 {
     [Header("Waves")]
@@ -23,17 +22,14 @@ public class DroneWaves : MonoBehaviour
 
     [SerializeField] private float waveGap = 2.0f;
 
-    // A ring point this close to Leo is mirrored to the far side of the ring,
-    // so a drone never spawns on top of him.
+    // Drones never spawn closer than this to Leo.
     [SerializeField] private float minSpawnDistance = 5.0f;
 
-    [Header("Arrival")]
-    // Waves hold until Leo walks through the gate (the trigger collider on
-    // this object), then wait this long so he can read the objective first.
+    [Header("Gate")]
+    // How long after Leo walks through the gate before the first wave.
     [SerializeField] private float arrivalDelay = 1.5f;
 
-    // Fills the gap in the back fence once Leo is through, so he can't back
-    // out onto the street mid-fight. Inactive until then.
+    // Turned on once Leo is through, so he can't go back out to the street.
     [SerializeField] private GameObject gateBlocker;
 
     [Header("Ending")]
@@ -48,43 +44,35 @@ public class DroneWaves : MonoBehaviour
     [SerializeField] private float endingDistance = 8.0f;
     [SerializeField] private float cameraEase = 1.5f;
 
-    [Header("Debug")]
-    // F4 skips to the largest wave, to measure the frame rate without playing
-    // wave one first. Editor and Development builds only, so playtesters on
-    // the release WebGL build can't trigger it.
-    [SerializeField] private bool debugKeys = true;
-
     private readonly List<Drone> alive = new List<Drone>();
     private int waveIndex = -1;
-    private bool begun;
+    private bool started;
     private Transform leo;
 
     private void Start()
     {
         if (this.pen != null) this.pen.SetActive(false);
 
-        // Found by tag, same as Drone, so the scene needs no extra wiring.
         var player = GameObject.FindGameObjectWithTag("Player");
         if (player != null) this.leo = player.transform;
 
         HUD.SetObjective("Get home");
     }
 
+    // The trigger collider on this object sits just inside the gate.
     private void OnTriggerEnter(Collider other)
     {
-        // Leo can step back over the line before the gate shuts; only the
-        // first crossing starts the waves.
-        if (this.begun || !other.CompareTag("Player")) return;
-        this.begun = true;
+        // Only start once, even if Leo steps back and forth over the line.
+        if (this.started || !other.CompareTag("Player")) return;
+        this.started = true;
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
 
         ShowWave(0);
-        StartCoroutine(Arrive());
+        StartCoroutine(StartWavesAfterDelay());
     }
 
-    // Scaled time, so pausing during the delay holds the drones back too.
-    private IEnumerator Arrive()
+    private IEnumerator StartWavesAfterDelay()
     {
         yield return new WaitForSeconds(this.arrivalDelay);
         NextWave();
@@ -92,20 +80,7 @@ public class DroneWaves : MonoBehaviour
 
     private void ShowWave(int index)
     {
-        HUD.SetObjective($"Clear the drones ({index + 1}/{this.waveSizes.Length})");
-    }
-
-    private void Update()
-    {
-        if (!this.debugKeys || !Debug.isDebugBuild) return;
-
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard.f4Key.wasPressedThisFrame)
-        {
-            SpawnWave(this.waveSizes[this.waveSizes.Length - 1]);
-        }
+        HUD.SetObjective("Clear the drones (" + (index + 1) + "/" + this.waveSizes.Length + ")");
     }
 
     private void NextWave()
@@ -139,11 +114,8 @@ public class DroneWaves : MonoBehaviour
 
             var position = transform.position + offset;
 
-            // Mirrored through the centre, the point lands a full diameter
-            // away, so it is always clear of Leo as long as spawnRadius is at
-            // least minSpawnDistance.
-            if (this.leo != null
-                && (position - this.leo.position).sqrMagnitude < this.minSpawnDistance * this.minSpawnDistance)
+            // Too close to Leo, so use the opposite side of the ring instead.
+            if (this.leo != null && Vector3.Distance(position, this.leo.position) < this.minSpawnDistance)
             {
                 position = transform.position - offset;
             }

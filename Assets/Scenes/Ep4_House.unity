@@ -1782,7 +1782,6 @@ MonoBehaviour:
   wideDistance: 18
   endingDistance: 8
   cameraEase: 1.5
-  debugKeys: 0
 --- !u!114 &1160252494
 MonoBehaviour:
   m_ObjectHideFlags: 0

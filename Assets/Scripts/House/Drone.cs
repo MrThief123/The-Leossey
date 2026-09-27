@@ -20,6 +20,10 @@ public class Drone : MonoBehaviour, IInteractable
     // centred on his feet, so 2.6 is already unpunchable.
     [SerializeField] private float hoverHeight = 1.1f;
 
+    // Drones spawn this high up and fly down to hoverHeight.
+    [SerializeField] private float dropHeight = 8.0f;
+    [SerializeField] private float dropSpeed = 10.0f;
+
     [Header("Contact")]
     [SerializeField] private float killRadius = 0.9f;
 
@@ -41,7 +45,7 @@ public class Drone : MonoBehaviour, IInteractable
         // one place these are tuned.
         this.agent = GetComponent<NavMeshAgent>();
         this.agent.speed = this.speed;
-        this.agent.baseOffset = this.hoverHeight;
+        this.agent.baseOffset = this.dropHeight;
 
         // Found by tag, so the prefab needs no inspector wiring.
         var player = GameObject.FindGameObjectWithTag("Player");
@@ -64,6 +68,13 @@ public class Drone : MonoBehaviour, IInteractable
         // Re-targeted every frame since Leo keeps moving; the agent handles
         // routing round cover and other drones.
         this.agent.SetDestination(this.leo.position);
+
+        // Still flying down, so it can't catch Leo yet.
+        if (this.agent.baseOffset > this.hoverHeight)
+        {
+            this.agent.baseOffset = Mathf.Max(this.hoverHeight, this.agent.baseOffset - this.dropSpeed * Time.deltaTime);
+            return;
+        }
 
         // Leo's transform sits at his feet, so compare against his centre.
         var centre = this.leo.position + Vector3.up;
