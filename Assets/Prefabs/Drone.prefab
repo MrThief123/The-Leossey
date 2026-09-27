@@ -313,8 +313,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Drone
   speed: 2.5
   hoverHeight: 1.1
+  dropHeight: 8
+  dropSpeed: 10
   killRadius: 0.9
   prompt: Punch drone
+  shatterPrefab: {fileID: 5575075336863743104, guid: c93eff898f1bd477e9021d5d07400c31, type: 3}
 --- !u!114 &4906391609292571659
 MonoBehaviour:
   m_ObjectHideFlags: 0

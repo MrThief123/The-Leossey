@@ -30,6 +30,9 @@ public class Drone : MonoBehaviour, IInteractable
     [Header("Prompt")]
     [SerializeField] private string prompt = "Punch drone";
 
+    // Particle burst left behind when the drone is punched.
+    [SerializeField] private GameObject shatterPrefab;
+
     // Fired when punched, so DroneWaves knows when a wave is clear.
     public event Action<Drone> Punched;
 
@@ -89,6 +92,12 @@ public class Drone : MonoBehaviour, IInteractable
     public void Interact()
     {
         this.Punched?.Invoke(this);
+
+        if (this.shatterPrefab != null)
+        {
+            Instantiate(this.shatterPrefab, transform.position, Quaternion.identity);
+        }
+
         Destroy(gameObject);
     }
 
