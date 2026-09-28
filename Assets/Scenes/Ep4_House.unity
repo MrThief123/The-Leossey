@@ -6730,9 +6730,9 @@ MonoBehaviour:
   endingDistance: 8
   cameraEase: 1.5
   sfx: {fileID: 1160252496}
-  arriveClip: {fileID: 0}
-  waveClearedClip: {fileID: 0}
-  doorClip: {fileID: 0}
+  arriveClip: {fileID: 8300000, guid: ce7ab1071801a48ebaee642fdb8d22b2, type: 3}
+  waveClearedClip: {fileID: 8300000, guid: 7c9854a11ec104a13afc7682356485ba, type: 3}
+  doorClip: {fileID: 8300000, guid: 82d7b31fdb4374b5d8ed940a98373768, type: 3}
 --- !u!114 &1160252494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7455,9 +7455,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 31219fe3fb80541959d650d85654271f, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.25
+  m_Volume: 0.35
   m_Pitch: 1
   Loop: 1
   Mute: 0
