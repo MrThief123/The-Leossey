@@ -29,6 +29,10 @@ public class PlayerController : MonoBehaviour
     // reads this every frame to decide whether to show an interact prompt.
     public IInteractable Current { get; private set; }
 
+    // Set by overlays (e.g. the casino minigames) that take the keyboard for
+    // themselves. Esc still works so the pause menu stays reachable.
+    public static bool InputSuspended { get; set; }
+
     private CharacterController controller;
     private Transform view;
     private float verticalVelocity;
@@ -40,6 +44,10 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         this.controller = GetComponent<CharacterController>();
+
+        // A static outlives scene loads, so a reload mid-overlay would
+        // otherwise leave the new Leo frozen.
+        InputSuspended = false;
     }
 
     private void Update()
@@ -56,6 +64,12 @@ public class PlayerController : MonoBehaviour
         // Movement stops on its own at timeScale zero, but key presses do not,
         // so interaction would still fire through an open pause menu.
         if (Time.timeScale <= 0.0f) return;
+
+        if (InputSuspended)
+        {
+            this.Current = null;
+            return;
+        }
 
         Move(ReadDirection(keyboard));
 

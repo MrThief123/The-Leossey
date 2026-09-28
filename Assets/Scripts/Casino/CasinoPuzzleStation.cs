@@ -4,8 +4,10 @@
 // Implements IInteractable so PlayerController finds and prompts it
 // automatically — no changes to player code required.
 //
-// Stations must be played in order (1, 2, 3). Playing one out of turn
-// doesn't solve it and thickens the fog.
+// Stations must be played in order (1, 2, 3). Interacting opens that
+// station's 2D minigame (see Minigames/); the puzzle is only marked complete
+// when the minigame is won. Trying one out of turn never opens the minigame
+// and thickens the fog.
 //
 // Setup in Ep3_Casino:
 //   • Add this component to each station cube/object.
@@ -23,13 +25,45 @@ public class CasinoPuzzleStation : MonoBehaviour, IInteractable
     [Tooltip("0, 1, or 2 — must match the station index in CasinoFogController.")]
     [SerializeField] private int stationIndex;
 
+    private static readonly string[] GameNames =
+    {
+        "Play the shell game",
+        "Sit at the dealer's table",
+        "Play EVA's slot machine"
+    };
+
     private bool solved;
 
-    public string Prompt => solved ? string.Empty : $"Play game {stationIndex + 1}";
+    public string Prompt
+    {
+        get
+        {
+            if (solved || CasinoMinigameHost.IsOpen) return string.Empty;
+
+            if (fogController != null && !fogController.IsNextStation(stationIndex))
+                return $"Locked - finish game {fogController.CompletedCount + 1} first";
+
+            return GameNames[Mathf.Clamp(stationIndex, 0, GameNames.Length - 1)];
+        }
+    }
 
     public void Interact()
     {
-        if (solved) return;
+        if (solved || CasinoMinigameHost.IsOpen) return;
+
+        // Checked before opening, not after: a player should never spend 90
+        // seconds on station 3 only to be told it was out of turn.
+        if (!fogController.IsNextStation(stationIndex))
+        {
+            fogController.RejectOutOfOrder();
+            return;
+        }
+
+        CasinoMinigameHost.Open(stationIndex, fogController, OnMinigameSolved);
+    }
+
+    private void OnMinigameSolved()
+    {
         if (!fogController.CompletePuzzle(stationIndex)) return;
 
         solved = true;
