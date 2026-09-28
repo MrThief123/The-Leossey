@@ -25,7 +25,9 @@ public class Drone : MonoBehaviour, IInteractable
     [SerializeField] private float dropSpeed = 10.0f;
 
     [Header("Contact")]
-    [SerializeField] private float killRadius = 0.9f;
+    // Must be more than the drone's collider radius plus Leo's, or the drone
+    // just pushes him around instead of killing him.
+    [SerializeField] private float killRadius = 1.3f;
 
     [Header("Prompt")]
     [SerializeField] private string prompt = "Punch drone";
