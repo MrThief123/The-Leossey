@@ -9,7 +9,7 @@ using UnityEngine;
 public class TrainEpisode : MonoBehaviour
 {
     [Header("Rules")]
-    [SerializeField] private float timeLimit = 90.0f;
+    [SerializeField] private float timeLimit = 75.0f;
 
     // Leo walks up +Z, so reaching the front is a single comparison. A trigger
     // volume and a fourth script would be more machinery for the same answer.
@@ -19,7 +19,35 @@ public class TrainEpisode : MonoBehaviour
 
     // Shown on the died screen. Named rather than generic, so a tester works
     // out what caught them without being told.
-    [SerializeField] private string failReason = "A passenger grabbed you.";
+    [SerializeField] private string failReason = "The train reached the next station without you.";
+
+    [Header("Grabs")]
+    // Long enough to cost real time against the 90s clock, short enough that
+    // it reads as a setback rather than a death. Only the timer fails the
+    // episode -- the Sirens delay you, they don't kill you.
+    [SerializeField] private float holdSeconds = 3.2f;
+
+    // Leo is dragged against the passenger, so on release he is still inside
+    // their reach. Without this grace period the next cycle re-grabs him
+    // instantly and it reads as a broken loop.
+    [SerializeField] private float grabGrace = 0.9f;
+
+    // A const, not a [SerializeField]: this is HUD copy, and GRA-62 requires
+    // prompt wording to be identical across all four episodes. A serialized
+    // string is per-scene, so it silently keeps whatever was saved and drifts
+    // out of step with the others -- which is exactly what happened to the
+    // first version of this line.
+    private const string GrabbedPrompt = "Grabbed  -  mash [Space] to break free";
+
+    [Header("Audio (clips assigned once GRA-66 lands)")]
+    [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip grabbedClip;
+    [SerializeField] private AudioClip escapedClip;
+    [SerializeField] private AudioClip completeClip;
+
+    private PlayerController leo;
+    private float grabbableFrom;
+    private bool wasHeld;
 
     private GameFlow flow;
     private Transform player;
@@ -34,12 +62,12 @@ public class TrainEpisode : MonoBehaviour
 
     private void OnEnable()
     {
-        ContactHazard.Caught += Fail;
+        ContactHazard.Caught += Grabbed;
     }
 
     private void OnDisable()
     {
-        ContactHazard.Caught -= Fail;
+        ContactHazard.Caught -= Grabbed;
     }
 
     private void Start()
@@ -47,8 +75,12 @@ public class TrainEpisode : MonoBehaviour
         this.remaining = this.timeLimit;
         this.flow = Object.FindFirstObjectByType<GameFlow>();
 
-        var leo = GameObject.FindGameObjectWithTag("Player");
-        if (leo != null) this.player = leo.transform;
+        var found = GameObject.FindGameObjectWithTag("Player");
+        if (found != null)
+        {
+            this.player = found.transform;
+            this.leo = found.GetComponent<PlayerController>();
+        }
 
         if (this.flow == null)
         {
@@ -64,11 +96,34 @@ public class TrainEpisode : MonoBehaviour
 
         // Only when the displayed number actually changes, rather than
         // rebuilding the string and touching the label every frame.
-        var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
-        if (seconds != this.shownSeconds)
+        var held = this.leo != null && this.leo.Held;
+
+        if (held)
         {
-            this.shownSeconds = seconds;
-            HUD.SetObjective($"{this.objective} - {seconds}s");
+            // Say it plainly while it is happening. The acceptance criterion
+            // is that a tester works out why they are stuck without being
+            // told, and a held character with no explanation reads as a bug.
+            if (!this.wasHeld) HUD.SetObjective(GrabbedPrompt);
+            this.wasHeld = true;
+        }
+        else
+        {
+            if (this.wasHeld)
+            {
+                Play(this.escapedClip);
+
+                // Force the clock line to redraw on the next frame rather than
+                // waiting for the second to tick over.
+                this.shownSeconds = -1;
+                this.wasHeld = false;
+            }
+
+            var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
+            if (seconds != this.shownSeconds)
+            {
+                this.shownSeconds = seconds;
+                HUD.SetObjective($"{this.objective} - {seconds}s");
+            }
         }
 
         if (this.remaining <= 0.0f)
@@ -81,6 +136,25 @@ public class TrainEpisode : MonoBehaviour
         {
             Complete();
         }
+    }
+
+    // A passenger has hold of Leo: stop him, drag him in, and let the clock
+    // keep running. Costing seconds is the whole point -- the Sirens are a
+    // delay, and the only thing that actually ends the run is the timer.
+    private void Grabbed(ContactHazard source)
+    {
+        if (this.over || this.leo == null) return;
+        if (Time.time < this.grabbableFrom) return;
+
+        this.leo.Hold(this.holdSeconds, source.transform.position);
+        this.grabbableFrom = Time.time + this.holdSeconds + this.grabGrace;
+
+        Play(this.grabbedClip);
+    }
+
+    private void Play(AudioClip clip)
+    {
+        if (this.sfx != null && clip != null) this.sfx.PlayOneShot(clip);
     }
 
     private void Fail()
@@ -99,6 +173,7 @@ public class TrainEpisode : MonoBehaviour
         this.over = true;
 
         HUD.SetObjective("");
+        Play(this.completeClip);
         if (this.flow != null) this.flow.CompleteEpisode();
     }
 }

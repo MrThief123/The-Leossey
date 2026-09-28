@@ -16,6 +16,32 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float speed = 5.0f;
     [SerializeField] private float turnSpeed = 720.0f;
 
+    [Header("Being held")]
+    // How fast a grab drags Leo toward whoever has hold of him. Being pulled
+    // is what tells the player a person has them: a character that simply
+    // stops dead reads as the controls breaking, which is exactly what the
+    // episode must not do.
+    [SerializeField] private float pullSpeed = 1.5f;
+
+    // Seconds knocked off the hold per Space press. Deliberately small: a
+    // player mashing at ~8 presses a second removes about half a second of
+    // hold per second on top of the clock, which makes struggling clearly
+    // worth doing without letting it cancel the grab outright.
+    [SerializeField] private float struggleRelief = 0.09f;
+
+    // Metres Leo is shoved away from the passenger per press. This is the part
+    // the player actually feels: shortening the hold is real but invisible in
+    // the moment, and a key that produces no visible answer reads as doing
+    // nothing. The shove turns the grab into a tug of war -- they pull, you
+    // push back -- which is also what makes it legible without a tutorial.
+    [SerializeField] private float strugglePush = 0.11f;
+
+    // However hard the player mashes, a grab lasts at least this long. It is
+    // both an anti-glitch floor -- without it the hold can end on the same
+    // frame as a press, which reads as a bug -- and the guaranteed price of
+    // being caught, so a grab always costs real seconds off the clock.
+    [SerializeField] private float minimumHold = 1.2f;
+
     [Header("Interaction")]
     [SerializeField] private float interactRadius = 2.0f;
     [SerializeField] private LayerMask interactableLayers = ~0;
@@ -28,6 +54,24 @@ public class PlayerController : MonoBehaviour
     // The nearest interactable in range, or null if there isn't one. The HUD
     // reads this every frame to decide whether to show an interact prompt.
     public IInteractable Current { get; private set; }
+
+    // True while a hazard has hold of Leo. Episodes read this to swap the HUD
+    // line and to stop re-triggering the grab that is already running.
+    public bool Held => Time.time < this.heldUntil;
+
+    private float heldFrom;
+    private float heldUntil;
+    private Vector3 heldBy;
+
+    // Extends rather than replaces, so two passengers grabbing at once don't
+    // shorten the hold by overwriting each other.
+    public void Hold(float seconds, Vector3 source)
+    {
+        if (!this.Held) this.heldFrom = Time.time;
+
+        this.heldUntil = Mathf.Max(this.heldUntil, Time.time + seconds);
+        this.heldBy = source;
+    }
 
     private CharacterController controller;
     private Transform view;
@@ -57,6 +101,12 @@ public class PlayerController : MonoBehaviour
         // so interaction would still fire through an open pause menu.
         if (Time.timeScale <= 0.0f) return;
 
+        if (this.Held)
+        {
+            Struggle(keyboard);
+            return;
+        }
+
         Move(ReadDirection(keyboard));
 
         this.Current = FindNearestInteractable();
@@ -74,6 +124,43 @@ public class PlayerController : MonoBehaviour
         {
             this.Current.Interact();
         }
+    }
+
+    // Held: no steering, no interacting. Leo is dragged toward whoever has
+    // him, and mashing Space shortens it.
+    private void Struggle(Keyboard keyboard)
+    {
+        var toward = this.heldBy - transform.position;
+        toward.y = 0.0f;
+
+        if (keyboard.spaceKey.wasPressedThisFrame)
+        {
+            // Floored, so mashing loosens the grip but can never end it on the
+            // very frame of a press.
+            this.heldUntil = Mathf.Max(
+                this.heldUntil - this.struggleRelief, this.heldFrom + this.minimumHold);
+
+            if (toward.sqrMagnitude > 0.01f)
+            {
+                this.controller.Move(-toward.normalized * this.strugglePush);
+            }
+        }
+
+        // Grip strength falls as the hold runs down: full for most of it, then
+        // easing to nothing. Two things come out of that. Struggling visibly
+        // works, because each press both shortens the hold and weakens the
+        // pull. And the release is a taper rather than a cliff -- cutting a
+        // 1.5 m/s drag to full player control in one frame is what made it
+        // feel like a glitch.
+        var elapsed = Mathf.InverseLerp(this.heldFrom, this.heldUntil, Time.time);
+        var grip = 1.0f - elapsed * elapsed;
+
+        var drag = toward.sqrMagnitude > 0.01f
+            ? toward.normalized * this.pullSpeed * grip
+            : Vector3.zero;
+
+        // Gravity stays on, or a grab on a slope leaves him hanging.
+        this.controller.Move((drag + Vector3.down * 2.0f) * Time.deltaTime);
     }
 
     // Reads WASD and the arrow keys as a single direction on the XZ plane.

@@ -17,8 +17,10 @@ public class ContactHazard : MonoBehaviour
 {
     // Static, so an episode subscribes once instead of wiring up every hazard
     // in the scene. The episode decides what being caught means -- this
-    // component deliberately knows nothing about GameFlow or restarting.
-    public static event Action Caught;
+    // component deliberately knows nothing about GameFlow, restarting or
+    // holding. It passes itself so the handler can react to where the grab
+    // came from; Episode 2 drags the player toward it.
+    public static event Action<ContactHazard> Caught;
 
     [Header("Timing")]
     [SerializeField] private float interval = 2.4f;
@@ -90,7 +92,7 @@ public class ContactHazard : MonoBehaviour
 
         this.spent = true;
         this.lingered = 0.0f;
-        Caught?.Invoke();
+        Caught?.Invoke(this);
     }
 
     // Lean toward the player as the grab builds, so the threat is legible from
