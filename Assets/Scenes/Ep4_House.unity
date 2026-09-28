@@ -6730,6 +6730,7 @@ MonoBehaviour:
   endingDistance: 8
   cameraEase: 1.5
   sfx: {fileID: 1160252496}
+  gateClip: {fileID: 8300000, guid: 709522d6608774cbdb4cfd5f0682819f, type: 3}
   arriveClip: {fileID: 8300000, guid: ce7ab1071801a48ebaee642fdb8d22b2, type: 3}
   waveClearedClip: {fileID: 8300000, guid: 7c9854a11ec104a13afc7682356485ba, type: 3}
   doorClip: {fileID: 8300000, guid: 82d7b31fdb4374b5d8ed940a98373768, type: 3}

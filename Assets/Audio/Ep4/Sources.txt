@@ -5,4 +5,5 @@ explosionCrunch_000.ogg  drone shatter    Kenney, Sci-fi Sounds     https://kenn
 forceField_000.ogg       wave arrives     Kenney, Sci-fi Sounds     https://kenney.nl/assets/sci-fi-sounds
 confirmation_002.ogg     wave cleared     Kenney, Interface Sounds  https://kenney.nl/assets/interface-sounds
 doorOpen_1.ogg           front door       Kenney, RPG Audio         https://kenney.nl/assets/rpg-audio
+doorClose_1.ogg          gate shuts       Kenney, RPG Audio         https://kenney.nl/assets/rpg-audio
 crickets_1.mp3           porch ambience   Wolfgang_, OpenGameArt    https://opengameart.org/content/crickets-ambient-noise-loopable

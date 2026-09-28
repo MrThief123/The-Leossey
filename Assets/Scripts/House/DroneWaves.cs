@@ -56,6 +56,7 @@ public class DroneWaves : MonoBehaviour
     [Header("Sounds")]
     // One 2D source on this object plays all the episode's one-off sounds.
     [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip gateClip;
     [SerializeField] private AudioClip arriveClip;
     [SerializeField] private AudioClip waveClearedClip;
     [SerializeField] private AudioClip doorClip;
@@ -84,6 +85,7 @@ public class DroneWaves : MonoBehaviour
         this.started = true;
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
+        PlaySound(this.gateClip);
 
         ShowIncoming(0);
         StartCoroutine(StartWavesAfterDelay());
