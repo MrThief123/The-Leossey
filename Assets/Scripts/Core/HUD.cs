@@ -30,6 +30,14 @@ public class HUD : MonoBehaviour
 
     private static HUD current;
 
+    // Exposed for overlays that are built at runtime rather than living in
+    // this prefab -- the died screen reads both so it matches the episode's
+    // own colour and typeface instead of falling back to TMP's defaults.
+    public static Color Accent => current != null ? current.accent : Color.white;
+
+    public static TMP_FontAsset Font =>
+        current != null && current.objectiveLabel != null ? current.objectiveLabel.font : null;
+
     private PlayerController player;
     private float shownAt;
 

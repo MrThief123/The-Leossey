@@ -109,9 +109,27 @@ public class GameFlow : MonoBehaviour
         }
     }
 
+    // Set while the died screen is playing, so a second hazard landing during
+    // the beat doesn't queue a second reload on top of the first.
+    private bool failing;
+
     // The only fail handler. Episodes reset, they never game-over.
-    public void RestartEpisode()
+    //
+    // The reason is optional so the four existing call sites keep compiling
+    // untouched; episode owners can pass one when they want the died screen to
+    // say what happened ("A passenger grabbed you"), and it reads sensibly
+    // without.
+    public void RestartEpisode(string reason = null)
     {
+        if (this.failing) return;
+        this.failing = true;
+
+        DiedScreen.Play(reason, Reload);
+    }
+
+    private void Reload()
+    {
+        this.failing = false;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
