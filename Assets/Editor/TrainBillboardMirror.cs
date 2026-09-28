@@ -38,16 +38,20 @@ public static class TrainBillboardMirror
             .Where(t => t.name.StartsWith("Billboard_"))
             .ToList();
 
-        foreach (var old in all.Where(t => t.name.StartsWith(MirrorPrefix))
-                     .Select(t => t.gameObject).ToList())
-        {
-            Undo.DestroyObjectImmediate(old);
-        }
+        // Split before destroying: reading .name on a destroyed object throws,
+        // so filtering the same list afterwards fails on any re-run.
+        var mirrors = all.Where(t => t.name.StartsWith(MirrorPrefix))
+            .Select(t => t.gameObject).ToList();
 
         var originals = all
             .Where(t => !t.name.StartsWith(MirrorPrefix) && t.position.x > 0.0f)
             .OrderBy(t => t.position.z)
             .ToList();
+
+        foreach (var old in mirrors)
+        {
+            Undo.DestroyObjectImmediate(old);
+        }
 
         if (originals.Count == 0)
         {
