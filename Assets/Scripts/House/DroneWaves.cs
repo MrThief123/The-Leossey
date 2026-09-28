@@ -4,9 +4,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
-// Runs Episode 4: three waves of drones, then the reunion with Pen.
+// Runs Episode 4: Leo walks up the street and through the gate, then three
+// waves of drones, then the reunion with Pen.
 public class DroneWaves : MonoBehaviour
 {
     [Header("Waves")]
@@ -20,11 +20,30 @@ public class DroneWaves : MonoBehaviour
     // this below ~11 or drones spawn inside a fence or a crate stack.
     [SerializeField] private float spawnRadius = 10.0f;
 
-    [SerializeField] private float waveGap = 2.0f;
+    // Rest between waves, while the objective says what's coming next.
+    [SerializeField] private float waveGap = 6.0f;
+
+    // Seconds between each drone in a wave, one entry per wave. The last wave
+    // is quicker so it still arrives as a swarm.
+    [SerializeField] private float[] spawnGaps = { 2.0f, 2.0f, 1.0f };
+
+    // Drones never spawn closer than this to Leo.
+    [SerializeField] private float minSpawnDistance = 5.0f;
+
+    [Header("Gate")]
+    // How long after Leo walks through the gate before the first wave.
+    [SerializeField] private float arrivalDelay = 3.0f;
+
+    // Turned on once Leo is through, so he can't go back out to the street.
+    [SerializeField] private GameObject gateBlocker;
 
     [Header("Ending")]
     // Disabled until the last drone is down.
     [SerializeField] private GameObject pen;
+
+    // The door's hinge. Swung open once the last drone is down.
+    [SerializeField] private Transform frontDoor;
+    [SerializeField] private float doorOpenAngle = 100.0f;
 
     [Header("Camera")]
     // Null checked below, so the episode still plays if this is unassigned.
@@ -34,33 +53,60 @@ public class DroneWaves : MonoBehaviour
     [SerializeField] private float endingDistance = 8.0f;
     [SerializeField] private float cameraEase = 1.5f;
 
-    [Header("Debug")]
-    // F4 skips to the largest wave, to measure the frame rate without playing
-    // wave one first.
-    [SerializeField] private bool debugKeys = true;
+    [Header("Sounds")]
+    // One 2D source on this object plays all the episode's one-off sounds.
+    [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip gateClip;
+    [SerializeField] private AudioClip arriveClip;
+    [SerializeField] private AudioClip waveClearedClip;
+    [SerializeField] private AudioClip doorClip;
 
     private readonly List<Drone> alive = new List<Drone>();
     private int waveIndex = -1;
+    private bool started;
+    private bool spawning;
+    private Transform leo;
 
     private void Start()
     {
         if (this.pen != null) this.pen.SetActive(false);
 
-        HUD.SetObjective("Clear the drones");
+        var player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) this.leo = player.transform;
+
+        HUD.SetObjective("Get home");
+    }
+
+    // The trigger collider on this object sits just inside the gate.
+    private void OnTriggerEnter(Collider other)
+    {
+        // Only start once, even if Leo steps back and forth over the line.
+        if (this.started || !other.CompareTag("Player")) return;
+        this.started = true;
+
+        if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
+        PlaySound(this.gateClip);
+
+        ShowIncoming(0);
+        StartCoroutine(StartWavesAfterDelay());
+    }
+
+    private IEnumerator StartWavesAfterDelay()
+    {
+        yield return new WaitForSeconds(this.arrivalDelay);
         NextWave();
     }
 
-    private void Update()
+    private void ShowWave(int index)
     {
-        if (!this.debugKeys) return;
+        HUD.SetObjective("Clear the drones (" + (index + 1) + "/" + this.waveSizes.Length + ")");
+    }
 
-        var keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard.f4Key.wasPressedThisFrame)
-        {
-            SpawnWave(this.waveSizes[this.waveSizes.Length - 1]);
-        }
+    // Shown during the break before a wave.
+    // TODO: swap for a big splash once the shared HUD has one (Shwethan, GRA-62).
+    private void ShowIncoming(int index)
+    {
+        HUD.SetObjective("Wave " + (index + 1) + " - " + this.waveSizes[index] + " drones incoming");
     }
 
     private void NextWave()
@@ -79,19 +125,32 @@ public class DroneWaves : MonoBehaviour
             StartCoroutine(EaseCamera(this.wideDistance));
         }
 
-        SpawnWave(this.waveSizes[this.waveIndex]);
+        ShowWave(this.waveIndex);
+        PlaySound(this.arriveClip);
+        StartCoroutine(SpawnWave(this.waveSizes[this.waveIndex], this.spawnGaps[this.waveIndex]));
     }
 
-    private void SpawnWave(int count)
+    // Drones come in one at a time, gap seconds apart, so they attack staggered.
+    private IEnumerator SpawnWave(int count, float gap)
     {
+        this.spawning = true;
+
         for (var i = 0; i < count; i++)
         {
+            if (i > 0) yield return new WaitForSeconds(gap);
+
             // Spread evenly around the ring, then jitter, so the wave reads as
             // a swarm rather than a row.
             var angle = 360.0f / count * i + Random.Range(-15.0f, 15.0f);
             var offset = Quaternion.Euler(0.0f, angle, 0.0f) * Vector3.forward * this.spawnRadius;
 
             var position = transform.position + offset;
+
+            // Too close to Leo, so use the opposite side of the ring instead.
+            if (this.leo != null && Vector3.Distance(position, this.leo.position) < this.minSpawnDistance)
+            {
+                position = transform.position - offset;
+            }
 
             // Snap onto the NavMesh so the agent starts on it; the drone lifts
             // itself to its hover height through the agent's base offset.
@@ -104,13 +163,27 @@ public class DroneWaves : MonoBehaviour
             drone.Punched += OnPunched;
             this.alive.Add(drone);
         }
+
+        this.spawning = false;
     }
 
     private void OnPunched(Drone drone)
     {
         this.alive.Remove(drone);
-        if (this.alive.Count > 0) return;
 
+        // Not clear yet if drones are still alive or still on their way in.
+        if (this.alive.Count > 0 || this.spawning) return;
+
+        PlaySound(this.waveClearedClip);
+
+        // After the last wave, go straight to the ending; no need to wait.
+        if (this.waveIndex == this.waveSizes.Length - 1)
+        {
+            NextWave();
+            return;
+        }
+
+        ShowIncoming(this.waveIndex + 1);
         StartCoroutine(NextWaveAfterGap());
     }
 
@@ -125,12 +198,33 @@ public class DroneWaves : MonoBehaviour
     {
         HUD.SetObjective("Get inside");
 
+        if (this.frontDoor != null) StartCoroutine(OpenDoor());
+        PlaySound(this.doorClip);
+
         if (this.rig != null)
         {
             yield return EaseCamera(this.endingDistance);
         }
 
         if (this.pen != null) this.pen.SetActive(true);
+    }
+
+    // Clips can be left empty, so check before playing.
+    private void PlaySound(AudioClip clip)
+    {
+        if (this.sfx != null && clip != null) this.sfx.PlayOneShot(clip);
+    }
+
+    // Swings the door into the house over one second, then leaves it open.
+    private IEnumerator OpenDoor()
+    {
+        for (var t = 0.0f; t < 1.0f; t += Time.deltaTime)
+        {
+            this.frontDoor.localRotation = Quaternion.Euler(0.0f, this.doorOpenAngle * t, 0.0f);
+            yield return null;
+        }
+
+        this.frontDoor.localRotation = Quaternion.Euler(0.0f, this.doorOpenAngle, 0.0f);
     }
 
     private IEnumerator EaseCamera(float distance)
