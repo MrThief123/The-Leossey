@@ -37,6 +37,7 @@ public class GameFlow : MonoBehaviour
         // Bail before touching timeScale, or Esc on the main menu freezes it.
         if (this.pauseMenu == null) return;
 
+
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
         this.isPaused = paused;
@@ -96,9 +97,10 @@ public class GameFlow : MonoBehaviour
                 SceneManager.LoadScene("Ep4_House");
                 break;
 
-            // Ep4 contains the ending, so the run finishes at the menu.
+            // Ep4 is the last episode. The reunion card plays, then the run
+            // finishes at the menu once the player leaves it.
             case "Ep4_House":
-                ReturnToMainMenu();
+                FinishRun();
                 break;
 
             // Scene names arrive as free strings, so typos land here instead
@@ -107,6 +109,18 @@ public class GameFlow : MonoBehaviour
                 Debug.LogError($"CompleteEpisode called from '{currentScene}', not an episode.");
                 break;
         }
+    }
+
+    private bool finishing;
+
+    // Guarded the same way as RestartEpisode: nothing should be able to start
+    // the ending twice.
+    private void FinishRun()
+    {
+        if (this.finishing) return;
+        this.finishing = true;
+
+        EndingScreen.Play(ReturnToMainMenu);
     }
 
     // Set while the died screen is playing, so a second hazard landing during
