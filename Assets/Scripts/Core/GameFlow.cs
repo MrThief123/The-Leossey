@@ -37,6 +37,11 @@ public class GameFlow : MonoBehaviour
         // Bail before touching timeScale, or Esc on the main menu freezes it.
         if (this.pauseMenu == null) return;
 
+        // The died screen and the ending both hold timeScale at zero and
+        // restore it themselves. Letting Esc through while either is up would
+        // un-freeze the episode behind the card -- and the ending waits for
+        // input, so it can sit there indefinitely with the game live under it.
+        if (this.failing || this.finishing) return;
 
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
