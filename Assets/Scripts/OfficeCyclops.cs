@@ -122,6 +122,10 @@ public class OfficeCyclops : MonoBehaviour
         Destroy(this.spear.GetComponent<Collider>());
         this.spear.transform.localScale = new Vector3(0.12f, 0.6f, 0.12f);
 
+        // The spear has left Leo's hands, so the corner slot empties now
+        // rather than when it lands.
+        Episode1HUD.ConsumeSpear();
+
         this.spearStart = Chest;
         this.spearTimer = 0.0f;
         this.spear.transform.position = this.spearStart;
