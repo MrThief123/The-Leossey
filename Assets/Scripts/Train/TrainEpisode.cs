@@ -4,12 +4,17 @@
 using UnityEngine;
 
 // Runs the train episode: a countdown, a goal at the front of the train, and
-// the two ways the run can end. Per the GDD, passengers and the 90-second
-// timer are the only things that fail Leo -- the billboards never do.
+// the two ways the run can end. Per the GDD, being grabbed by a passenger and
+// the clock running out both reset the episode -- the billboards never do.
+//
+// A grab ends the run rather than costing seconds. That keeps failure binary
+// across all four chapters, the way the GDD's Failure section describes it
+// (hit / grabbed / fogged / overrun), instead of making the train the one
+// episode you cannot actually lose.
 public class TrainEpisode : MonoBehaviour
 {
     [Header("Rules")]
-    [SerializeField] private float timeLimit = 75.0f;
+    [SerializeField] private float timeLimit = 120.0f;
 
     // Leo walks up +Z, so reaching the front is a single comparison. A trigger
     // volume and a fourth script would be more machinery for the same answer.
@@ -20,40 +25,27 @@ public class TrainEpisode : MonoBehaviour
     // Shown on the died screen. Named rather than generic, so a tester works
     // out what caught them without being told.
     [SerializeField] private string failReason = "The train reached the next station without you.";
+    [SerializeField] private string grabReason = "A passenger got hold of you.";
 
     [Header("Grabs")]
-    // Long enough to cost real time against the 90s clock, short enough that
-    // it reads as a setback rather than a death. Only the timer fails the
-    // episode -- the Sirens delay you, they don't kill you.
-    [SerializeField] private float holdSeconds = 3.2f;
-
-    // Leo is dragged against the passenger, so on release he is still inside
-    // their reach. Without this grace period the next cycle re-grabs him
-    // instantly and it reads as a broken loop.
-    [SerializeField] private float grabGrace = 0.9f;
-
-    // A const, not a [SerializeField]: this is HUD copy, and GRA-62 requires
-    // prompt wording to be identical across all four episodes. A serialized
-    // string is per-scene, so it silently keeps whatever was saved and drifts
-    // out of step with the others -- which is exactly what happened to the
-    // first version of this line.
-    private const string GrabbedPrompt = "Grabbed  -  mash [Space] to break free";
+    // A beat between the grab landing and the screen taking over. Leo is
+    // dragged toward whoever caught him, so the fail names itself -- cutting
+    // straight to the died screen tells the player they lost but not what to
+    // avoid next time. Short enough that it never feels like lost control.
+    [SerializeField] private float caughtBeat = 0.35f;
 
     [Header("Audio (clips assigned once GRA-66 lands)")]
     [SerializeField] private AudioSource sfx;
     [SerializeField] private AudioClip grabbedClip;
-    [SerializeField] private AudioClip escapedClip;
     [SerializeField] private AudioClip completeClip;
 
     private PlayerController leo;
-    private float grabbableFrom;
-    private bool wasHeld;
 
     private GameFlow flow;
     private Transform player;
     private float remaining;
 
-    // Both endings load a scene, which takes until the end of the frame, so
+    // Every ending loads a scene, which takes until the end of the frame, so
     // without this the timer can also expire on the way out and fire a second
     // load over the top of the first.
     private bool over;
@@ -96,39 +88,16 @@ public class TrainEpisode : MonoBehaviour
 
         // Only when the displayed number actually changes, rather than
         // rebuilding the string and touching the label every frame.
-        var held = this.leo != null && this.leo.Held;
-
-        if (held)
+        var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
+        if (seconds != this.shownSeconds)
         {
-            // Say it plainly while it is happening. The acceptance criterion
-            // is that a tester works out why they are stuck without being
-            // told, and a held character with no explanation reads as a bug.
-            if (!this.wasHeld) HUD.SetObjective(GrabbedPrompt);
-            this.wasHeld = true;
-        }
-        else
-        {
-            if (this.wasHeld)
-            {
-                Play(this.escapedClip);
-
-                // Force the clock line to redraw on the next frame rather than
-                // waiting for the second to tick over.
-                this.shownSeconds = -1;
-                this.wasHeld = false;
-            }
-
-            var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
-            if (seconds != this.shownSeconds)
-            {
-                this.shownSeconds = seconds;
-                HUD.SetObjective($"{this.objective} - {seconds}s");
-            }
+            this.shownSeconds = seconds;
+            HUD.SetObjective($"{this.objective} - {seconds}s");
         }
 
         if (this.remaining <= 0.0f)
         {
-            Fail();
+            Fail(this.failReason);
             return;
         }
 
@@ -138,18 +107,28 @@ public class TrainEpisode : MonoBehaviour
         }
     }
 
-    // A passenger has hold of Leo: stop him, drag him in, and let the clock
-    // keep running. Costing seconds is the whole point -- the Sirens are a
-    // delay, and the only thing that actually ends the run is the timer.
+    // A passenger has hold of Leo. The run is over from this moment -- the
+    // flag goes up first so the clock cannot also expire during the beat and
+    // queue a second restart behind this one.
     private void Grabbed(ContactHazard source)
     {
-        if (this.over || this.leo == null) return;
-        if (Time.time < this.grabbableFrom) return;
-
-        this.leo.Hold(this.holdSeconds, source.transform.position);
-        this.grabbableFrom = Time.time + this.holdSeconds + this.grabGrace;
+        if (this.over) return;
+        this.over = true;
 
         Play(this.grabbedClip);
+        HUD.SetObjective("");
+
+        if (this.leo != null)
+        {
+            this.leo.Hold(this.caughtBeat, source.transform.position);
+        }
+
+        Invoke(nameof(FailCaught), this.caughtBeat);
+    }
+
+    private void FailCaught()
+    {
+        if (this.flow != null) this.flow.RestartEpisode(this.grabReason);
     }
 
     private void Play(AudioClip clip)
@@ -157,14 +136,14 @@ public class TrainEpisode : MonoBehaviour
         if (this.sfx != null && clip != null) this.sfx.PlayOneShot(clip);
     }
 
-    private void Fail()
+    private void Fail(string reason)
     {
         if (this.over) return;
         this.over = true;
 
         // Same failure shape as every other episode: reset to the start of
         // this chapter, no game-over screen, no branch (GDD, Failure).
-        if (this.flow != null) this.flow.RestartEpisode(this.failReason);
+        if (this.flow != null) this.flow.RestartEpisode(reason);
     }
 
     private void Complete()
