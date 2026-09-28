@@ -188,8 +188,14 @@ public class CasinoFogController : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Reset the shared material so clarity doesn't bleed into the Editor.
-        if (fogMaterial != null)
-            fogMaterial.SetFloat(PropClarity, 0f);
+        // Reset the shared material fully so no runtime values bleed into the
+        // Editor after Play stops. Clarity and all three station vectors must
+        // be cleared — only resetting Clarity left stale solved/position data
+        // in the station vectors from previous play runs.
+        if (fogMaterial == null) return;
+        fogMaterial.SetFloat(PropClarity, 0f);
+        fogMaterial.SetVector(PropStation1, Vector4.zero);
+        fogMaterial.SetVector(PropStation2, Vector4.zero);
+        fogMaterial.SetVector(PropStation3, Vector4.zero);
     }
 }

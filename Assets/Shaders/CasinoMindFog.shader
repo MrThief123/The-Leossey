@@ -36,8 +36,8 @@ Shader "COMP30019/CasinoMindFog"
         _FogSpeed       ("Fog Speed",           Float)         = 1.0
 
         // Vignette
-        _VignetteStrength ("Vignette Strength", Range(0, 1))   = 0.8
-        _VignetteStart    ("Vignette Start",    Range(0, 1))   = 0.25
+        _VignetteStrength ("Vignette Strength", Range(0, 1))   = 0.9
+        _VignetteStart    ("Vignette Start",    Range(0, 1))   = 0.15
 
         // Gameplay-driven semantic parameter.
         // Set by CasinoFogController: 0 = fully fogged, 1 = clear.
@@ -123,8 +123,12 @@ Shader "COMP30019/CasinoMindFog"
             {
                 float2 uv = i.uv;
 
-                // fogStrength controls the fog pattern only; vignette has its own decay.
-                float fogStrength = 1.0 - _Clarity;
+                // Both fog and vignette use a quadratic decay so effects remain
+                // dramatically visible at medium clarity (e.g. startClarity 0.5)
+                // and only fade noticeably when approaching full clarity.
+                // Linear decay halved density AND speed at clarity 0.5, making
+                // the fog look like a flat static tint with no visible vignette.
+                float fogStrength = 1.0 - _Clarity * _Clarity;
 
                 // Fog animation speed scales down as the mind clears, but never
                 // stops entirely — a residual drift reads as barely-contained chaos.
@@ -143,9 +147,9 @@ Shader "COMP30019/CasinoMindFog"
                 // Fog alpha controlled purely by fogStrength (cleared by puzzles).
                 float fogAlpha = fogPattern * _FogDensity * fogStrength;
 
-                // Vignette uses quadratic clarity so it persists through the first
-                // two station clears and only fades noticeably near full clarity.
-                // At clarity 0.33 it is still 89% strength; at 0.67, still 55%.
+                // Vignette uses the same quadratic scale as fogStrength, so it
+                // persists alongside the fog throughout the puzzle and only fades
+                // when clarity is nearly full.
                 float vignetteScale = 1.0 - _Clarity * _Clarity;
                 float dist          = distance(uv, float2(0.5, 0.5));
                 float vignette      = smoothstep(_VignetteStart, 1.0, dist);
