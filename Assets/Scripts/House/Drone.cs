@@ -33,6 +33,11 @@ public class Drone : MonoBehaviour, IInteractable
     // Particle burst left behind when the drone is punched.
     [SerializeField] private GameObject shatterPrefab;
 
+    [Header("Model")]
+    // The four rotor blades, spun every frame.
+    [SerializeField] private Transform[] rotors;
+    [SerializeField] private float rotorSpeed = 1080.0f;
+
     // Fired when punched, so DroneWaves knows when a wave is clear.
     public event Action<Drone> Punched;
 
@@ -62,6 +67,12 @@ public class Drone : MonoBehaviour, IInteractable
 
     private void Update()
     {
+        // Spin the blades (degrees per second). Stops on its own when paused.
+        foreach (var rotor in this.rotors)
+        {
+            rotor.Rotate(0.0f, this.rotorSpeed * Time.deltaTime, 0.0f);
+        }
+
         if (this.leo == null) return;
 
         // Movement stops on its own when paused, but the contact check below
