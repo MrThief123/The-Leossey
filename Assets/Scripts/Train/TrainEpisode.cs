@@ -17,6 +17,10 @@ public class TrainEpisode : MonoBehaviour
 
     [SerializeField] private string objective = "Reach the front carriage";
 
+    // Shown on the died screen. Named rather than generic, so a tester works
+    // out what caught them without being told.
+    [SerializeField] private string failReason = "A passenger grabbed you.";
+
     private GameFlow flow;
     private Transform player;
     private float remaining;
@@ -86,7 +90,7 @@ public class TrainEpisode : MonoBehaviour
 
         // Same failure shape as every other episode: reset to the start of
         // this chapter, no game-over screen, no branch (GDD, Failure).
-        if (this.flow != null) this.flow.RestartEpisode();
+        if (this.flow != null) this.flow.RestartEpisode(this.failReason);
     }
 
     private void Complete()
