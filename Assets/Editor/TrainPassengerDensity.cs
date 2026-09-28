@@ -34,14 +34,22 @@ public static class TrainPassengerDensity
     private const string ExtraPrefix = "Passenger_Extra_";
 
     // Target metres between passengers at the rear of the train and at the
-    // front. The rear stays close to what it was; the front is where the
-    // extras land.
-    private const float SpacingAtBack = 4.6f;
+    // front. The rear was deliberately walkable to teach the dodge, but that
+    // made carriages 1 and 2 nearly free, so the whole ramp is tightened --
+    // the escalation stays, it just starts from a busier train.
+    private const float SpacingAtBack = 3.0f;
     private const float SpacingAtFront = 1.8f;
 
     // Bodies are ~0.7 m across, so this is the physical floor rather than a
     // design one.
     private const float MinSeparation = 1.35f;
+
+    // Metres of clear track either side of a carriage door. A passenger
+    // standing in the doorway overlaps the door panel, and forcing a door
+    // takes a 1.3 s hold that a grab cancels -- so a body right on the
+    // threshold makes the door unopenable rather than merely difficult. The
+    // original crowd sits 2.0 m clear; new arrivals match it.
+    private const float DoorClearance = 2.0f;
 
     private const float AisleOffset = 0.85f;
 
@@ -53,17 +61,22 @@ public static class TrainPassengerDensity
             .Select(h => h.gameObject)
             .ToList();
 
-        // Idempotent: clear what this tool added last time, so re-running
-        // retunes rather than stacking a second crowd on the first.
-        foreach (var extra in all.Where(g => g.name.StartsWith(ExtraPrefix)).ToList())
-        {
-            Undo.DestroyObjectImmediate(extra);
-        }
+        // Split the list BEFORE destroying anything. Reading .name on a
+        // destroyed GameObject throws MissingReferenceException, so filtering
+        // the same list afterwards blows up mid-run -- which is why this tool
+        // appeared to work only on alternate runs: it succeeded when there
+        // were no extras to clear and threw when there were.
+        var extras = all.Where(g => g.name.StartsWith(ExtraPrefix)).ToList();
 
         var original = all
             .Where(g => !g.name.StartsWith(ExtraPrefix))
             .OrderBy(g => g.transform.position.z)
             .ToList();
+
+        foreach (var extra in extras)
+        {
+            Undo.DestroyObjectImmediate(extra);
+        }
 
         if (original.Count < 2)
         {
@@ -81,6 +94,15 @@ public static class TrainPassengerDensity
         // Everyone currently standing, as (z, side).
         var placed = original
             .Select(g => (z: g.transform.position.z, side: Mathf.Sign(g.transform.position.x)))
+            .ToList();
+
+        // Doors first, gates as a fallback if this scene has not had doors
+        // hung yet. Read from the scene rather than hard-coded, so moving a
+        // gate moves its exclusion zone with it.
+        var doorZ = Object.FindObjectsByType<Transform>(FindObjectsSortMode.None)
+            .Where(t => t.name.StartsWith("Door_") || t.name.StartsWith("Gate_"))
+            .Select(t => t.position.z)
+            .Distinct()
             .ToList();
 
         var added = 0;
@@ -106,6 +128,8 @@ public static class TrainPassengerDensity
             for (var k = 1; k <= count; k++)
             {
                 var z = from + gap * k / (count + 1.0f);
+
+                if (doorZ.Any(d => Mathf.Abs(d - z) < DoorClearance)) continue;
 
                 var side = ChooseSide(placed, z);
                 if (side == 0.0f) continue;
