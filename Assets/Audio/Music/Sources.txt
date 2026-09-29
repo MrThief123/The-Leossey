@@ -1,0 +1,8 @@
+Background music. All CC0 (public domain).
+
+MainMenu_SirensInDarkness.mp3     main menu     cynicmusic (The Cynic Project)   https://opengameart.org/content/sirens-in-darkness
+Ep1_WhenTheShadowsGather.ogg      office        Tsorthan Grove                   https://opengameart.org/content/when-the-shadows-gather
+Ep2_Catchy.ogg                    train         Spring Spring                    https://opengameart.org/content/catchy
+Ep3_JazzAug30.mp3                 casino        Alex McCulloch (Pro Sensory)     https://opengameart.org/content/jazz-aug-30
+Ep4_CynicBattleLoop.ogg           drone fight   Ferk, from cynicmusic            https://opengameart.org/content/cynic-battle-loop
+Ending_Together.mp3               reunion       hothxcc (WAV converted to MP3)   https://opengameart.org/content/together

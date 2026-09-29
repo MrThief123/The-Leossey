@@ -35,4 +35,25 @@ TODO - see specification for details
 
 ## References and External Resources
 
-TODO - see specification for details
+### Music
+
+| Where | Track | Author | License | Source |
+| ----- | ----- | ------ | ------- | ------ |
+| Main menu | Sirens in Darkness | cynicmusic (The Cynic Project) | CC0 | [OpenGameArt](https://opengameart.org/content/sirens-in-darkness) |
+| Ep1 Office | When the Shadows Gather | Tsorthan Grove | CC0 | [OpenGameArt](https://opengameart.org/content/when-the-shadows-gather) |
+| Ep2 Train | Catchy | Spring Spring | CC0 | [OpenGameArt](https://opengameart.org/content/catchy) |
+| Ep3 Casino | Jazz Aug 30 | Alex McCulloch (Pro Sensory) | CC0 | [OpenGameArt](https://opengameart.org/content/jazz-aug-30) |
+| Ep4 House (drone fight) | Cynic Battle Loop (loop of "Battle Theme A" by cynicmusic) | Ferk | CC0 | [OpenGameArt](https://opengameart.org/content/cynic-battle-loop) |
+| Ending (reunion with Pen) | Together (converted from WAV to MP3) | hothxcc | CC0 | [OpenGameArt](https://opengameart.org/content/together) |
+
+### Sound effects
+
+| Where | Clip | Author / pack | License | Source |
+| ----- | ---- | ------------- | ------- | ------ |
+| Ep4 drone hum | engineCircular_004 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
+| Ep4 drone shatter | explosionCrunch_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
+| Ep4 wave arrives | forceField_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
+| Ep4 wave cleared | confirmation_002 | Kenney, Interface Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/interface-sounds) |
+| Ep4 front door | doorOpen_1 | Kenney, RPG Audio | CC0 | [kenney.nl](https://kenney.nl/assets/rpg-audio) |
+| Ep4 gate shuts | doorClose_1 | Kenney, RPG Audio | CC0 | [kenney.nl](https://kenney.nl/assets/rpg-audio) |
+| Ep4 porch ambience | crickets_1 | Wolfgang_ | CC0 | [OpenGameArt](https://opengameart.org/content/crickets-ambient-noise-loopable) |
