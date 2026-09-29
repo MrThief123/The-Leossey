@@ -19,6 +19,8 @@ placeholder for it [here](README.md).
 
 ## Evaluation Plan
 
+**Techniques:** think aloud (observational) and a short post-play questionnaire (querying).
+
 TODO - see specification for details
 
 ## Evaluation Report
