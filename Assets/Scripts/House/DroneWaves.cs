@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Audio;
 
 // Runs Episode 4: Leo walks up the street and through the gate, then three
 // waves of drones, then the reunion with Pen.
@@ -61,6 +62,12 @@ public class DroneWaves : MonoBehaviour
     [SerializeField] private AudioClip waveClearedClip;
     [SerializeField] private AudioClip doorClip;
 
+    [Header("Music")]
+    [SerializeField] private AudioMixerGroup musicGroup;
+    [SerializeField] private AudioClip fightMusic;
+    [SerializeField] private AudioClip endingMusic;
+    [SerializeField] private float musicVolume = 0.6f;
+
     private readonly List<Drone> alive = new List<Drone>();
     private int waveIndex = -1;
     private bool started;
@@ -86,6 +93,7 @@ public class DroneWaves : MonoBehaviour
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
         PlaySound(this.gateClip);
+        MusicPlayer.Play(this.fightMusic, this.musicGroup, this.musicVolume);
 
         ShowIncoming(0);
         StartCoroutine(StartWavesAfterDelay());
@@ -200,6 +208,7 @@ public class DroneWaves : MonoBehaviour
 
         if (this.frontDoor != null) StartCoroutine(OpenDoor());
         PlaySound(this.doorClip);
+        MusicPlayer.Play(this.endingMusic, this.musicGroup, this.musicVolume);
 
         if (this.rig != null)
         {

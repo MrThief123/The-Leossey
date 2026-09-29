@@ -4934,6 +4934,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 52ed9f360af8b4b5a802fe5fe0455a16, type: 3}
   m_PrefabInstance: {fileID: 798653016}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &848209917
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 848209919}
+  - component: {fileID: 848209918}
+  m_Layer: 0
+  m_Name: Music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &848209918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 848209917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b044f81ed78f944198e26cb4c54a2aa4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneMusic
+  track: {fileID: 0}
+  musicGroup: {fileID: -9206361683494290714, guid: 58c4e6c82df3844f485af3148d16dfd3, type: 2}
+  volume: 0.6
+--- !u!4 &848209919
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 848209917}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &873843048
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6734,6 +6781,10 @@ MonoBehaviour:
   arriveClip: {fileID: 8300000, guid: ce7ab1071801a48ebaee642fdb8d22b2, type: 3}
   waveClearedClip: {fileID: 8300000, guid: 7c9854a11ec104a13afc7682356485ba, type: 3}
   doorClip: {fileID: 8300000, guid: 82d7b31fdb4374b5d8ed940a98373768, type: 3}
+  musicGroup: {fileID: -9206361683494290714, guid: 58c4e6c82df3844f485af3148d16dfd3, type: 2}
+  fightMusic: {fileID: 8300000, guid: 54a17eceed23044a491bf13405518fb7, type: 3}
+  endingMusic: {fileID: 8300000, guid: ffcfbe3350131401dbedcbb1f6bcdc75, type: 3}
+  musicVolume: 0.6
 --- !u!114 &1160252494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6796,7 +6847,7 @@ AudioSource:
   m_GameObject: {fileID: 1160252491}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 2874461751730042362, guid: 58c4e6c82df3844f485af3148d16dfd3, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -7454,7 +7505,7 @@ AudioSource:
   m_GameObject: {fileID: 1350062656}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 2874461751730042362, guid: 58c4e6c82df3844f485af3148d16dfd3, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 31219fe3fb80541959d650d85654271f, type: 3}
   m_PlayOnAwake: 1
@@ -12166,3 +12217,4 @@ SceneRoots:
   - {fileID: 126513479}
   - {fileID: 1620933225}
   - {fileID: 928460208}
+  - {fileID: 848209919}
