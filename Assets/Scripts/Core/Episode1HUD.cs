@@ -13,7 +13,7 @@ public class Episode1HUD : MonoBehaviour
 {
     [Header("Spear Pieces")]
     [SerializeField] private string objective = "Find spear pieces";
-    [SerializeField] private int totalSpearPieces = 3;
+    [SerializeField] private int totalSpearPieces = 4;
     [SerializeField] private string nextObjective = "Spear assembled - throw it at the camera [Space]";
 
     private static Episode1HUD current;
