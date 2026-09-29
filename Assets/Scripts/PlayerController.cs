@@ -108,12 +108,15 @@ public class PlayerController : MonoBehaviour
         // so interaction would still fire through an open pause menu.
         if (Time.timeScale <= 0.0f) return;
 
-        if (this.Held)
-        {
-            Struggle(keyboard);
         if (InputSuspended)
         {
             this.Current = null;
+            return;
+        }
+
+        if (this.Held)
+        {
+            Struggle(keyboard);
             return;
         }
 
