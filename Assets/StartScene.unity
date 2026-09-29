@@ -1395,6 +1395,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1186523726}
   - component: {fileID: 1186523727}
+  - component: {fileID: 1186523728}
   m_Layer: 0
   m_Name: GameFlow
   m_TagString: Untagged
@@ -1430,6 +1431,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameFlow
   pauseMenu: {fileID: 0}
+  pauseMusic: {fileID: 0}
+--- !u!114 &1186523728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1186523724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 988f277f14807429a9d056b93f48ff3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VolumeControl
+  mixer: {fileID: 24100000, guid: 58c4e6c82df3844f485af3148d16dfd3, type: 2}
+  masterSlider: {fileID: 0}
+  musicSlider: {fileID: 0}
+  sfxSlider: {fileID: 0}
 --- !u!1 &1193319687
 GameObject:
   m_ObjectHideFlags: 0
