@@ -1,6 +1,6 @@
 Background music. All CC0 (public domain).
 
-MainMenu_SirensInDarkness.mp3     main menu     cynicmusic (The Cynic Project)   https://opengameart.org/content/sirens-in-darkness
+MainMenu_SirensInDarkness.mp3     menu + pause  cynicmusic, intro chimes trimmed  https://opengameart.org/content/sirens-in-darkness
 Ep1_WhenTheShadowsGather.ogg      office        Tsorthan Grove                   https://opengameart.org/content/when-the-shadows-gather
 Ep2_Catchy.ogg                    train         Spring Spring                    https://opengameart.org/content/catchy
 Ep3_JazzAug30.mp3                 casino        Alex McCulloch (Pro Sensory)     https://opengameart.org/content/jazz-aug-30

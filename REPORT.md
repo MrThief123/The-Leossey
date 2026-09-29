@@ -39,7 +39,7 @@ TODO - see specification for details
 
 | Where | Track | Author | License | Source |
 | ----- | ----- | ------ | ------- | ------ |
-| Main menu | Sirens in Darkness | cynicmusic (The Cynic Project) | CC0 | [OpenGameArt](https://opengameart.org/content/sirens-in-darkness) |
+| Main menu and pause menu | Sirens in Darkness (first 2.6s of chimes trimmed) | cynicmusic (The Cynic Project) | CC0 | [OpenGameArt](https://opengameart.org/content/sirens-in-darkness) |
 | Ep1 Office | When the Shadows Gather | Tsorthan Grove | CC0 | [OpenGameArt](https://opengameart.org/content/when-the-shadows-gather) |
 | Ep2 Train | Catchy | Spring Spring | CC0 | [OpenGameArt](https://opengameart.org/content/catchy) |
 | Ep3 Casino | Jazz Aug 30 | Alex McCulloch (Pro Sensory) | CC0 | [OpenGameArt](https://opengameart.org/content/jazz-aug-30) |

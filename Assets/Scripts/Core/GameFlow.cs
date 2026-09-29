@@ -8,10 +8,19 @@ public class GameFlow : MonoBehaviour
     // Left empty in StartScene: the main menu has nothing to pause.
     [SerializeField] private GameObject pauseMenu;
 
+    // Menu music while paused.
+    [SerializeField] private AudioSource pauseMusic;
+
     private bool isPaused;
 
     private void Awake()
     {
+        // Leaving from the pause menu would otherwise keep the new scene muted.
+        AudioListener.pause = false;
+
+        // Keeps playing while everything else is paused. Not saved by Unity, so set here.
+        if (this.pauseMusic != null) this.pauseMusic.ignoreListenerPause = true;
+
         SetPaused(false);
     }
 
@@ -46,6 +55,14 @@ public class GameFlow : MonoBehaviour
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
         this.isPaused = paused;
+
+        // Pauses all game music and SFX, then plays the menu track over them.
+        AudioListener.pause = paused;
+        if (this.pauseMusic != null)
+        {
+            if (paused) this.pauseMusic.Play();
+            else this.pauseMusic.Stop();
+        }
     }
 
     public void Resume()
