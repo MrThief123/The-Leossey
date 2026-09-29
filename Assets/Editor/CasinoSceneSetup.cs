@@ -130,7 +130,82 @@ public static class CasinoSceneSetup
 
         Tint(go, Accent);
         go.AddComponent<CasinoPuzzleStation>();
+        AddStationProps(go, index);
         return go;
+    }
+
+    // Lets a player tell the three games apart before interacting. Props are
+    // collider-free children of the station cube.
+    //   0: three cups on the cube      1: round card table      2: slot cabinet
+    private static void AddStationProps(GameObject station, int index)
+    {
+        var existing = station.transform.Find("Props");
+        if (existing != null) Object.DestroyImmediate(existing.gameObject);
+
+        var props = new GameObject("Props");
+        props.transform.SetParent(station.transform, false);
+
+        // Cube top is at local y = 0.5.
+        switch (index)
+        {
+            case 0:
+                for (var i = -1; i <= 1; i++)
+                {
+                    AddProp(props, PrimitiveType.Cylinder, $"Cup{i + 1}",
+                        new Vector3(i * 0.32f, 0.72f, 0f), new Vector3(0.26f, 0.22f, 0.26f), Accent);
+                }
+                break;
+
+            case 1:
+                AddProp(props, PrimitiveType.Cylinder, "Table",
+                    new Vector3(0f, 0.56f, 0f), new Vector3(1.7f, 0.06f, 1.7f), WallColour);
+                AddProp(props, PrimitiveType.Cube, "Card",
+                    new Vector3(-0.25f, 0.63f, 0.1f), new Vector3(0.28f, 0.02f, 0.4f), new Color(0.93f, 0.93f, 0.96f));
+                AddProp(props, PrimitiveType.Cube, "Card2",
+                    new Vector3(0.2f, 0.63f, -0.05f), new Vector3(0.28f, 0.02f, 0.4f), new Color(0.93f, 0.93f, 0.96f));
+                break;
+
+            default:
+                AddProp(props, PrimitiveType.Cube, "Cabinet",
+                    new Vector3(0f, 1.3f, 0f), new Vector3(0.9f, 1.6f, 0.7f), DoorColour);
+                AddProp(props, PrimitiveType.Cube, "Reels",
+                    new Vector3(0f, 1.55f, -0.36f), new Vector3(0.7f, 0.4f, 0.04f), Accent);
+                AddProp(props, PrimitiveType.Cylinder, "Lever",
+                    new Vector3(0.55f, 1.4f, 0f), new Vector3(0.08f, 0.3f, 0.08f), new Color(0.8f, 0.2f, 0.28f));
+                break;
+        }
+    }
+
+    private static void AddProp(GameObject parent, PrimitiveType type, string label,
+        Vector3 localPos, Vector3 localScale, Color colour)
+    {
+        var go = GameObject.CreatePrimitive(type);
+        go.name = label;
+        go.transform.SetParent(parent.transform, false);
+        go.transform.localPosition = localPos;
+        go.transform.localScale = localScale;
+
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        Tint(go, colour);
+    }
+
+    [MenuItem("COMP30019/Add Casino Station Props")]
+    public static void AddPropsToExistingStations()
+    {
+        for (var i = 0; i < 3; i++)
+        {
+            var station = GameObject.Find($"Station{i + 1}");
+            if (station == null)
+            {
+                Debug.LogWarning($"CasinoSceneSetup: Station{i + 1} not found in the open scene.");
+                continue;
+            }
+
+            AddStationProps(station, i);
+        }
+
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene());
     }
 
     // Hollow diamond: 4 thin wall panels at 45° angles.

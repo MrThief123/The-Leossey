@@ -36,7 +36,7 @@ Material:
     - _SpecN: 40
     - _Speed: 2
     m_Colors:
-    - _AmbientColour: {r: 0.1, g: 0.11, b: 0.14, a: 1}
+    - _AmbientColour: {r: 0.35, g: 0.37, b: 0.42, a: 1}
     - _BaseColour: {r: 0.42, g: 0.44, b: 0.48, a: 1}
     - _CrestColour: {r: 0.62, g: 0.44, b: 0.34, a: 1}
   m_BuildTextureStacks: []

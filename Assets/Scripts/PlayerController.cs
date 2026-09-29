@@ -72,6 +72,9 @@ public class PlayerController : MonoBehaviour
         this.heldUntil = Mathf.Max(this.heldUntil, Time.time + seconds);
         this.heldBy = source;
     }
+    // Set by overlays (e.g. the casino minigames) that take the keyboard for
+    // themselves. Esc still works so the pause menu stays reachable.
+    public static bool InputSuspended { get; set; }
 
     private CharacterController controller;
     private Transform view;
@@ -84,6 +87,10 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         this.controller = GetComponent<CharacterController>();
+
+        // A static outlives scene loads, so a reload mid-overlay would
+        // otherwise leave the new Leo frozen.
+        InputSuspended = false;
     }
 
     private void Update()
@@ -104,6 +111,9 @@ public class PlayerController : MonoBehaviour
         if (this.Held)
         {
             Struggle(keyboard);
+        if (InputSuspended)
+        {
+            this.Current = null;
             return;
         }
 
