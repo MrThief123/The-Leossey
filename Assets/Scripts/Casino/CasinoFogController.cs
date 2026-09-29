@@ -53,9 +53,23 @@ public class CasinoFogController : MonoBehaviour
     [Tooltip("Clarity lost for trying a station out of order.")]
     [SerializeField] private float wrongPenalty = 0.1f;
 
+    [Header("Minigames")]
+    [Tooltip("Extra clarity shown while a minigame is open, so the board stays readable " +
+             "through the fog. Eased in and out; the stored clarity is never changed.")]
+    [SerializeField] private float minigameClarityBoost = 0.25f;
+
+    [Tooltip("How fast a minigame's clarity pulse decays back to zero (clarity per second).")]
+    [SerializeField] private float pulseDecay = 0.6f;
+
     private Camera mainCamera;
 
     private float currentClarity;
+
+    // Transient offset a minigame can kick around without touching the
+    // persistent clarity. Decays to zero on its own.
+    private float clarityPulse;
+    private bool minigameActive;
+    private float minigameEase;
 
     private bool[] stationSolved = new bool[3];
     private int completedCount;
@@ -90,19 +104,27 @@ public class CasinoFogController : MonoBehaviour
         {
             currentClarity = Mathf.MoveTowards(currentClarity, 1f, claritySpeed * Time.deltaTime);
         }
-        else
+        else if (!minigameActive)
         {
+            // Paused during a minigame: with no fail state, taking your time
+            // must not be punished.
             currentClarity -= thickenRate * Time.deltaTime;
 
+            /* uncomment this to enable the fog to thicken until the player fails
             if (currentClarity <= 0f)
             {
                 failed = true;
                 if (gameFlow != null) gameFlow.RestartEpisode();
                 return;
             }
+            */
         }
 
-        fogMaterial.SetFloat(PropClarity, currentClarity);
+        clarityPulse = Mathf.MoveTowards(clarityPulse, 0f, pulseDecay * Time.deltaTime);
+        minigameEase = Mathf.MoveTowards(minigameEase, minigameActive ? 1f : 0f, 2f * Time.deltaTime);
+
+        float shown = currentClarity + clarityPulse + minigameClarityBoost * minigameEase;
+        fogMaterial.SetFloat(PropClarity, Mathf.Clamp01(shown));
 
         // EVA's lure: her light pulses until the room is cleared.
         if (evaLight != null)
@@ -142,7 +164,7 @@ public class CasinoFogController : MonoBehaviour
 
         if (stationIndex != completedCount)
         {
-            currentClarity -= wrongPenalty;
+            RejectOutOfOrder();
             return false;
         }
 
@@ -155,6 +177,32 @@ public class CasinoFogController : MonoBehaviour
 
         WriteObjective();
         return true;
+    }
+
+    public int CompletedCount => completedCount;
+
+    // Stations gate on this before opening a minigame, so nobody spends
+    // ninety seconds at station 3 only to be told it was out of turn.
+    public bool IsNextStation(int stationIndex)
+    {
+        return !episodeComplete && stationIndex == completedCount;
+    }
+
+    public void RejectOutOfOrder()
+    {
+        currentClarity -= wrongPenalty;
+    }
+
+    public void SetMinigameActive(bool active)
+    {
+        minigameActive = active;
+    }
+
+    // Kicks the displayed clarity up or down for a moment; it decays back on
+    // its own, so the persistent value is never corrupted.
+    public void PulseClarity(float delta)
+    {
+        clarityPulse = Mathf.Clamp(clarityPulse + delta, -0.6f, 0.6f);
     }
 
     private void WriteObjective()

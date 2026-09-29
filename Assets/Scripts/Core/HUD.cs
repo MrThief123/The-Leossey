@@ -38,6 +38,15 @@ public class HUD : MonoBehaviour
     public static TMP_FontAsset Font =>
         current != null && current.objectiveLabel != null ? current.objectiveLabel.font : null;
 
+    // Overlays that draw beneath the HUD (the casino minigames) hide the
+    // pills, or they would float over the board.
+    private static bool chromeVisible = true;
+
+    public static void SetChromeVisible(bool visible)
+    {
+        chromeVisible = visible;
+    }
+
     private PlayerController player;
     private float shownAt;
 
@@ -51,6 +60,7 @@ public class HUD : MonoBehaviour
     private void Awake()
     {
         current = this;
+        chromeVisible = true;
 
         this.objectiveLabel.color = this.accent;
         this.interactLabel.color = this.accent;
@@ -83,11 +93,15 @@ public class HUD : MonoBehaviour
             : this.player.Current.Prompt;
 
         // Space, not E: that is what the GDD's controls table binds.
-        this.interactPill.SetActive(!string.IsNullOrEmpty(prompt));
+        this.interactPill.SetActive(chromeVisible && !string.IsNullOrEmpty(prompt));
         if (!string.IsNullOrEmpty(prompt))
         {
             this.interactLabel.text = $"[Space] {prompt}";
         }
+
+        // Re-asserted every frame: WriteObjective can re-enable the pill at
+        // any time, and a one-shot SetActive(false) would not hold.
+        this.objectivePill.SetActive(chromeVisible && !string.IsNullOrEmpty(this.objective));
 
         FadeTitle();
     }
