@@ -53,6 +53,7 @@ TODO - see specification for details
 | Where | Clip | Author / pack | License | Source |
 | ----- | ---- | ------------- | ------- | ------ |
 | Leo's footsteps (all episodes) | footstep_concrete_000 to 004 | Kenney, Impact Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/impact-sounds) |
+| Opening cards staff strike (`Audio/Menu/StaffBoom.wav`) | impactWood_heavy_000 layered with impactPunch_heavy_002, pitched down, doubled and given an echo tail with ffmpeg | Kenney, Impact Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/impact-sounds) |
 | Ep4 drone hum | engineCircular_004 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
 | Ep4 drone shatter | explosionCrunch_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
 | Ep4 wave arrives | forceField_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
