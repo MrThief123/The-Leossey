@@ -1,11 +1,16 @@
 // COMP30019 - Graphics and Interaction
 
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
-// Objective prompt, interact prompt and episode title card (GDD, HUD).
+// Objective prompt, interact prompt and the chapter intro (GDD, HUD).
 // Episode owners drop the prefab in and fill in the "This episode" fields;
 // only the objective ever needs setting from code.
+//
+// The chapter intro is three large centred lines -- "EPISODE 2", "TRAIN" and
+// the objective. The first two fade out, and the objective shrinks and flies
+// into the objective pill, so the player sees where the goal lives on screen.
 public class HUD : MonoBehaviour
 {
     [Header("Widgets")]
@@ -17,6 +22,8 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text titleLabel;
 
     [Header("This episode")]
+    // Written "EPISODE 2 - TRAIN": split on the dash into the intro's first
+    // two lines.
     [SerializeField] private string episodeTitle = "Episode 1 - Office";
     [SerializeField] private string objective = "";
 
@@ -24,9 +31,17 @@ public class HUD : MonoBehaviour
     // cyan, fog purple, doorstep amber.
     [SerializeField] private Color accent = Color.white;
 
-    [Header("Title card")]
+    [Header("Chapter intro")]
+    // How long all three lines sit centred before the first two go.
     [SerializeField] private float hold = 2.0f;
     [SerializeField] private float fade = 1.0f;
+
+    private const float ObjectiveStartSize = 52.0f;
+    private const float FlyTime = 0.7f;
+
+    // Set by GameFlow before a restart reloads the episode. Replaying the
+    // whole intro on every death would get old fast.
+    public static bool SkipNextIntro { get; set; }
 
     private static HUD current;
 
@@ -48,7 +63,10 @@ public class HUD : MonoBehaviour
     }
 
     private PlayerController player;
-    private float shownAt;
+
+    // While true the objective lives in the intro, not the pill.
+    private bool introPlaying;
+    private TMP_Text introObjective;
 
     // Static so episode scripts don't need a reference, and so scenes without
     // a HUD (the menu) stay callable. "" hides the pill.
@@ -64,13 +82,14 @@ public class HUD : MonoBehaviour
 
         this.objectiveLabel.color = this.accent;
         this.interactLabel.color = this.accent;
-        this.titleLabel.color = this.accent;
+
+        // The old top title card is replaced by the chapter intro.
+        this.titleCard.alpha = 0.0f;
 
         WriteObjective(this.objective);
 
-        this.titleLabel.text = this.episodeTitle;
-        this.titleCard.alpha = 1.0f;
-        this.shownAt = Time.time;
+        if (!SkipNextIntro) StartCoroutine(PlayIntro());
+        SkipNextIntro = false;
     }
 
     private void OnDestroy()
@@ -101,27 +120,125 @@ public class HUD : MonoBehaviour
 
         // Re-asserted every frame: WriteObjective can re-enable the pill at
         // any time, and a one-shot SetActive(false) would not hold.
-        this.objectivePill.SetActive(chromeVisible && !string.IsNullOrEmpty(this.objective));
+        this.objectivePill.SetActive(chromeVisible && !this.introPlaying && !string.IsNullOrEmpty(this.objective));
 
-        FadeTitle();
+        // Episodes can change the objective mid-intro (the train's countdown
+        // does it every second), so the flying copy follows along.
+        if (this.introObjective != null) this.introObjective.text = this.objective;
     }
 
     private void WriteObjective(string text)
     {
         this.objective = text;
         this.objectiveLabel.text = text;
-        this.objectivePill.SetActive(!string.IsNullOrEmpty(text));
+        this.objectivePill.SetActive(!this.introPlaying && !string.IsNullOrEmpty(text));
     }
 
-    private void FadeTitle()
+    // Scaled time throughout, so pausing on entry holds the intro rather
+    // than letting it play out behind the pause menu.
+    private IEnumerator PlayIntro()
     {
-        if (this.titleCard.alpha <= 0.0f) return;
+        this.introPlaying = true;
 
-        // Scaled time, so pausing on entry holds the card rather than letting
-        // it fade out behind the pause menu.
-        var age = Time.time - this.shownAt;
-        if (age < this.hold) return;
+        var parts = this.episodeTitle.Split('-');
+        var number = parts[0].Trim().ToUpper();
+        var name = parts.Length > 1 ? parts[1].Trim().ToUpper() : "";
 
-        this.titleCard.alpha = Mathf.Clamp01(1.0f - (age - this.hold) / this.fade);
+        var group = Group("ChapterIntro");
+        var numberLabel = Line(group, number, 44.0f, 130.0f, this.titleLabel.font, new Color(0.86f, 0.88f, 0.91f, 1.0f));
+        var nameLabel = Line(group, name, 150.0f, 20.0f, this.titleLabel.font, this.accent);
+        this.introObjective = Line((RectTransform)transform, this.objective, ObjectiveStartSize, -110.0f,
+            this.objectiveLabel.font, this.accent);
+
+        var groupFade = group.gameObject.AddComponent<CanvasGroup>();
+        var objectiveFade = this.introObjective.gameObject.AddComponent<CanvasGroup>();
+
+        yield return Tween(0.4f, t => { groupFade.alpha = t; objectiveFade.alpha = t; });
+        yield return new WaitForSeconds(this.hold);
+
+        // Episode number and name go first.
+        yield return Tween(this.fade * 0.5f, t => groupFade.alpha = 1.0f - t);
+        Destroy(group.gameObject);
+
+        // Then the objective shrinks into the pill's text, landing where the
+        // pill draws it (left-aligned) so the swap is invisible.
+        if (!string.IsNullOrEmpty(this.objective))
+        {
+            var rect = this.introObjective.rectTransform;
+            var from = rect.position;
+            var fromSize = this.introObjective.fontSize;
+
+            yield return Tween(FlyTime, t =>
+            {
+                var e = Mathf.SmoothStep(0.0f, 1.0f, t);
+                this.introObjective.fontSize = Mathf.Lerp(fromSize, this.objectiveLabel.fontSize, e);
+                rect.position = Vector3.Lerp(from, PillTextCentre(), e);
+            });
+        }
+
+        Destroy(this.introObjective.gameObject);
+        this.introObjective = null;
+        this.introPlaying = false;
+    }
+
+    // The world position of the centre of the objective as the pill draws it:
+    // its left edge plus half the text's width, at the pill's vertical centre.
+    private Vector3 PillTextCentre()
+    {
+        var label = this.objectiveLabel.rectTransform;
+        var corners = new Vector3[4];
+        label.GetWorldCorners(corners);
+
+        var width = this.objectiveLabel.GetPreferredValues(this.objective).x * label.lossyScale.x;
+        var left = corners[0].x;
+        var middle = (corners[0].y + corners[1].y) * 0.5f;
+
+        return new Vector3(left + width * 0.5f, middle, 0.0f);
+    }
+
+    private RectTransform Group(string name)
+    {
+        var holder = new GameObject(name, typeof(RectTransform));
+        holder.transform.SetParent(transform, false);
+
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = Vector2.zero;
+        return rect;
+    }
+
+    private static TMP_Text Line(RectTransform parent, string text, float size, float y, TMP_FontAsset font, Color colour)
+    {
+        var holder = new GameObject("Line", typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(1600.0f, size * 1.4f);
+        rect.anchoredPosition = new Vector2(0.0f, y);
+
+        var label = holder.AddComponent<TextMeshProUGUI>();
+        label.text = text;
+        label.font = font;
+        label.fontSize = size;
+        label.color = colour;
+        label.alignment = TextAlignmentOptions.Center;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.raycastTarget = false;
+        return label;
+    }
+
+    private static IEnumerator Tween(float seconds, System.Action<float> step)
+    {
+        for (var t = 0.0f; t < seconds; t += Time.deltaTime)
+        {
+            step(t / seconds);
+            yield return null;
+        }
+
+        step(1.0f);
     }
 }

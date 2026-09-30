@@ -24,13 +24,12 @@ using UnityEngine.UI;
 // arrival. Nothing here hardcodes it.
 //
 // Built at runtime like the died screen, so no scene or prefab is touched.
-//
-// NOTE: the copy below is placeholder drawn from the GDD's own language and
-// wants a read from whoever owns the writing before this ships.
 public class EndingScreen : MonoBehaviour
 {
     private const string Headline = "HOME";
-    private const string Subline = "The future took his job. It didn't take Pen.";
+    private const string Subline =
+        "Penelope waited twenty years for Odysseus.\n" +
+        "Pen waited ten minutes, and would like to know why there are drones in the garden.";
     private const string Prompt = "[Space]";
 
     // Over the died screen, which should never be able to draw on top of the

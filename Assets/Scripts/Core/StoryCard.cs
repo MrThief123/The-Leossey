@@ -27,16 +27,34 @@ public class StoryCard : MonoBehaviour
         "Interact / Use - Space\n" +
         "Pause - Esc";
 
-    // The opening, from the GDD's Story and Narrative section.
+    // The opening: the GDD's setup (fired by the AI, the virus, the chase)
+    // told as three beats of the Odyssey. Headings go through Heading() so
+    // they read larger than the body.
     public static readonly string[] Opening =
     {
         Controls,
-        "MYTHICA, 2177.\nA city watched by cameras, drones and AI.",
-        "Leo is a data janitor.\nThis morning, the AI he trained took his job.",
-        "He cleared his desk.\nThen he plugged in a USB marked VIRUS.",
-        "Now he's driving home to Pen, his AI wife.\nThe company knows what he did.",
-        "Their drones force his car down outside the tower he used to work in.\nThe only way home is through it."
+        "<size=140%>MYTHICA, 2177.</size>",
+
+        Heading("A JOB") +
+        "For six years, Leo worked as a data cleaner, training an AI model without ever realizing it. " +
+        "This morning he was replaced by the AI, and given 15 minutes to clear his desk.",
+
+        Heading("A GIFT") +
+        "Once, it was enough to get a whole city to open the gates. " +
+        "In 2177, Leo doesn't have a horse, but he does have a Trojan. " +
+        "A small virus on a USB stick, enough to wipe all the company's data.",
+
+        Heading("A FLEET") +
+        "Now, he is the most wanted man on the face of the earth. " +
+        "He just wants to get home - whatever it takes. His wife is waiting for him.\n\n" +
+        Heading("DEFY THE OVERLORDS") +
+        "Men have spent 10 years on voyages - can you make it home in ten minutes?"
     };
+
+    private static string Heading(string text)
+    {
+        return $"<size=140%>{text}</size>\n";
+    }
 
     // Above the pause menu and the died screen; below the ending.
     private const int SortingOrder = 550;
@@ -90,8 +108,13 @@ public class StoryCard : MonoBehaviour
 
         Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 1.0f));
 
-        card.body = Label(root.transform, "Body", 44.0f, new Vector2(0.0f, 20.0f), new Vector2(1400.0f, 400.0f));
+        card.body = Label(root.transform, "Body", 44.0f, new Vector2(0.0f, 30.0f), new Vector2(1400.0f, 560.0f));
         card.body.color = Paper;
+
+        // The longest card shrinks to fit rather than running off the screen.
+        card.body.enableAutoSizing = true;
+        card.body.fontSizeMin = 26.0f;
+        card.body.fontSizeMax = 44.0f;
 
         card.prompt = Label(root.transform, "Prompt", 24.0f, new Vector2(0.0f, -300.0f), new Vector2(600.0f, 60.0f));
         card.prompt.color = Dust;

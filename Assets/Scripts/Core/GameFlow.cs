@@ -177,6 +177,7 @@ public class GameFlow : MonoBehaviour
     {
         this.failing = false;
         Time.timeScale = 1.0f;
+        HUD.SkipNextIntro = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
