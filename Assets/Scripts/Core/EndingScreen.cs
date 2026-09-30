@@ -28,8 +28,9 @@ public class EndingScreen : MonoBehaviour
 {
     private const string Headline = "HOME";
     private const string Subline =
-        "Penelope waited twenty years for Odysseus.\n" +
-        "Pen waited ten minutes, and would like to know why there are drones in the garden.";
+        "You made it home to your loving wife, Pen (a GPT model, $13.99 a month).\n" +
+        "The voyage is over, but the chaos has only begun.\n" +
+        "You have broken Musk's Law, and ended the age of Silicon.";
     private const string Prompt = "[Space]";
 
     // Over the died screen, which should never be able to draw on top of the
@@ -77,7 +78,7 @@ public class EndingScreen : MonoBehaviour
         Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 0.97f));
 
         screen.headline = Label(root.transform, "Headline", 104.0f, new Vector2(0.0f, 54.0f), FontStyles.Bold);
-        screen.subline = Label(root.transform, "Subline", 34.0f, new Vector2(0.0f, -60.0f), FontStyles.Normal);
+        screen.subline = Label(root.transform, "Subline", 34.0f, new Vector2(0.0f, -95.0f), FontStyles.Normal);
         screen.prompt = Label(root.transform, "Prompt", 24.0f, new Vector2(0.0f, -250.0f), FontStyles.Normal);
 
         return screen;

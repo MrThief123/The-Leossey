@@ -90,18 +90,33 @@ public class GameFlow : MonoBehaviour
         SceneManager.LoadScene("StartScene");
     }
 
-    // Start plays the opening cards first. Skip-to-episode goes straight in.
+    // Start plays the opening, then Episode 1's card.
     public void StartGame()
     {
         Time.timeScale = 1.0f;
-        StoryCard.Play(StoryCard.Opening, () => SceneManager.LoadScene("Ep1_Office"));
+
+        var pages = new System.Collections.Generic.List<string>(StoryCard.Opening);
+        pages.Add(StoryCard.ChapterFor("Ep1_Office"));
+        StoryCard.Play(pages.ToArray(), () => SceneManager.LoadScene("Ep1_Office"));
     }
 
     // Shows the controls card first. timeScale is left alone until the load,
     // so an episode paused behind the pause menu stays paused under the card.
     public void LoadEpisode(string sceneName)
     {
-        StoryCard.Play(new[] { StoryCard.Controls }, () =>
+        StoryCard.Play(new[] { StoryCard.Controls, StoryCard.ChapterFor(sceneName) }, () =>
+        {
+            Time.timeScale = 1.0f;
+            SceneManager.LoadScene(sceneName);
+        });
+    }
+
+    // The next episode's card, then the episode. The finished one is frozen
+    // behind the card so nothing can fail Leo on the way out.
+    private void LoadWithCard(string sceneName)
+    {
+        Time.timeScale = 0.0f;
+        StoryCard.Play(new[] { StoryCard.ChapterFor(sceneName) }, () =>
         {
             Time.timeScale = 1.0f;
             SceneManager.LoadScene(sceneName);
@@ -118,15 +133,15 @@ public class GameFlow : MonoBehaviour
         switch (currentScene)
         {
             case "Ep1_Office":
-                SceneManager.LoadScene("Ep2_Train");
+                LoadWithCard("Ep2_Train");
                 break;
 
             case "Ep2_Train":
-                SceneManager.LoadScene("Ep3_Casino");
+                LoadWithCard("Ep3_Casino");
                 break;
 
             case "Ep3_Casino":
-                SceneManager.LoadScene("Ep4_House");
+                LoadWithCard("Ep4_House");
                 break;
 
             // Ep4 is the last episode. The reunion card plays, then the run

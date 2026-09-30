@@ -51,6 +51,40 @@ public class StoryCard : MonoBehaviour
         "Men have spent 10 years on voyages - can you make it home in ten minutes?"
     };
 
+    // One card before each episode, whichever way the player arrives.
+    public static string ChapterFor(string sceneName)
+    {
+        switch (sceneName)
+        {
+            case "Ep1_Office":
+                return Heading("THE EYE") +
+                    "The company knows what you did.\n" +
+                    "Its security system guards the only way out of the office: a single, giant eye.\n" +
+                    "Assemble what you can, and throw the spear at the eye.";
+
+            case "Ep2_Train":
+                return Heading("THE SONG") +
+                    "You escape the office onto a train.\n" +
+                    "Holographic billboards pull you in with hyper-personalised ads, " +
+                    "and phone-addicted zombies sing you everything you want to hear.\n" +
+                    "Break their hold before they keep you forever.";
+
+            case "Ep3_Casino":
+                return Heading("THE FOG") +
+                    "You stumble, dazed, into a building. The fog sets in fast. It's a casino.\n" +
+                    "Beat the games to clear your mind, or the house wins.";
+
+            case "Ep4_House":
+                return Heading("THE HOMECOMING") +
+                    "You've made it home, but the company followed you.\n" +
+                    "The fight of your life awaits, and so does your wife.\n" +
+                    "Prove who you are.";
+
+            default:
+                return null;
+        }
+    }
+
     private static string Heading(string text)
     {
         return $"<size=140%>{text}</size>\n";
