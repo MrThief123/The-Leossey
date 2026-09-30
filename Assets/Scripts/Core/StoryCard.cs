@@ -108,8 +108,8 @@ public class StoryCard : MonoBehaviour
     private TMP_Text prompt;
     private bool playing;
 
-    // boom is optional: the menu passes it in so the opening's story cards
-    // land on a staff strike. Other card calls play in silence.
+    // boom is optional: the menu passes in a one-bar staff-knock loop that
+    // runs under the opening's story cards. Other card calls play in silence.
     public static void Play(string[] pages, System.Action then, AudioSource boom = null)
     {
         if (current == null) current = Build();
@@ -211,9 +211,22 @@ public class StoryCard : MonoBehaviour
         {
             this.body.text = page;
 
-            // Every story card of the opening, not the controls card before it.
-            if (boom != null && page != Controls && System.Array.IndexOf(Opening, page) >= 0)
-                boom.Play();
+            // Loops under the opening's story cards, not the controls card
+            // before them or the episode card after. Started once so the
+            // rhythm carries on across page turns.
+            if (boom != null)
+            {
+                var story = page != Controls && System.Array.IndexOf(Opening, page) >= 0;
+                if (story && !boom.isPlaying)
+                {
+                    boom.loop = true;
+                    boom.Play();
+                }
+                else if (!story && boom.isPlaying)
+                {
+                    boom.Stop();
+                }
+            }
 
             yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
             this.prompt.alpha = 1.0f;
