@@ -108,13 +108,15 @@ public class StoryCard : MonoBehaviour
     private TMP_Text prompt;
     private bool playing;
 
-    public static void Play(string[] pages, System.Action then)
+    // knock is optional: the menu passes it in so each of the opening's
+    // story cards lands on it. Other card calls play in silence.
+    public static void Play(string[] pages, System.Action then, AudioSource knock = null)
     {
         if (current == null) current = Build();
 
         // A double click on Start must not queue the cards twice.
         if (current.playing) return;
-        current.StartCoroutine(current.Run(pages, then));
+        current.StartCoroutine(current.Run(pages, then, knock));
     }
 
     private static StoryCard Build()
@@ -198,7 +200,7 @@ public class StoryCard : MonoBehaviour
         return label;
     }
 
-    private IEnumerator Run(string[] pages, System.Action then)
+    private IEnumerator Run(string[] pages, System.Action then, AudioSource knock)
     {
         this.playing = true;
         this.group.blocksRaycasts = true;
@@ -208,6 +210,12 @@ public class StoryCard : MonoBehaviour
         foreach (var page in pages)
         {
             this.body.text = page;
+
+            // Each story card of the opening, not the controls card before
+            // them or the episode card after.
+            if (knock != null && page != Controls && System.Array.IndexOf(Opening, page) >= 0)
+                knock.Play();
+
             yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
             this.prompt.alpha = 1.0f;
 
