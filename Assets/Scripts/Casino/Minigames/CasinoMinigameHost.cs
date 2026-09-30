@@ -38,6 +38,11 @@ public class CasinoMinigameHost : MonoBehaviour
     private Coroutine routine;
     private CasinoFogController fog;
     private Action onSolved;
+    private int stationIndex;
+    private int shownMistakes = -1;
+
+    // Set while StartOver waits, since the old game still reads as fogged out.
+    private bool restarting;
 
     // Fog controller may be null (the editor test harness can run without one).
     public static void Open(int stationIndex, CasinoFogController fogController, Action solvedCallback)
@@ -86,11 +91,26 @@ public class CasinoMinigameHost : MonoBehaviour
         return host;
     }
 
-    private void Begin(int stationIndex, CasinoFogController fogController, Action solvedCallback)
+    private void Begin(int station, CasinoFogController fogController, Action solvedCallback)
     {
         fog = fogController;
         onSolved = solvedCallback;
+        stationIndex = station;
 
+        Load();
+
+        canvasObject.SetActive(true);
+
+        IsOpen = true;
+        PlayerController.InputSuspended = true;
+        HUD.SetChromeVisible(false);
+        if (fog != null) fog.SetMinigameActive(true);
+    }
+
+    // Builds a fresh copy of this station's game and starts it. Also used to
+    // start the game over after the fog takes Leo.
+    private void Load()
+    {
         var content = MinigameUI.Group(frame, "Content", CasinoMinigame.ContentSize, new Vector2(0.0f, -25.0f));
         contentObject = content.gameObject;
 
@@ -105,17 +125,26 @@ public class CasinoMinigameHost : MonoBehaviour
         current.Build(content);
 
         title.text = current.Title;
+        subtitle.color = MinigameUI.Text;
         subtitle.text = current.Subtitle;
-        hint.text = current.ControlHint + "     [Q] Walk away";
-
-        canvasObject.SetActive(true);
-
-        IsOpen = true;
-        PlayerController.InputSuspended = true;
-        HUD.SetChromeVisible(false);
-        if (fog != null) fog.SetMinigameActive(true);
+        shownMistakes = -1;
+        restarting = false;
 
         routine = StartCoroutine(Run());
+    }
+
+    // The fog took Leo: say so, then deal this game again from the start.
+    // Only this game resets; stations already solved stay solved.
+    private IEnumerator StartOver()
+    {
+        subtitle.color = MinigameUI.Red;
+        subtitle.text = "THE FOG TAKES YOU. THE HOUSE DEALS AGAIN.";
+        if (fog != null) fog.PulseClarity(-0.4f);
+
+        yield return new WaitForSeconds(2.0f);
+
+        Destroy(contentObject);
+        Load();
     }
 
     private IEnumerator Run()
@@ -137,7 +166,26 @@ public class CasinoMinigameHost : MonoBehaviour
         if (Time.timeScale <= 0.0f) return;
 
         var keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.qKey.wasPressedThisFrame) Close(false);
+        if (keyboard != null && keyboard.qKey.wasPressedThisFrame)
+        {
+            Close(false);
+            return;
+        }
+
+        // Only rewritten when the count changes.
+        if (current.Mistakes != shownMistakes)
+        {
+            shownMistakes = current.Mistakes;
+            hint.text = $"{current.ControlHint}     FOG {shownMistakes}/{CasinoMinigame.MaxMistakes}     [Q] Walk away";
+        }
+
+        // Checked while the game is still running, so StartOver only fires once.
+        if (current.FoggedOut && !current.Solved && routine != null && !restarting)
+        {
+            StopCoroutine(routine);
+            routine = StartCoroutine(StartOver());
+            restarting = true;
+        }
     }
 
     private void Close(bool solved)

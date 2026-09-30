@@ -2,7 +2,7 @@
 //
 // Station 2 - The Dealer's Deck (~60s). Blackjack against EVA, with a twist:
 // the shoe shows the next cards on the right, dimmed so the fog half-swallows
-// them. Win three hands to solve. Losing a hand just deals the next one.
+// them. Win three hands to solve. A lost hand counts as a mistake.
 //
 // The ramp: the dealer keeps drawing to a higher total each hand (17, 18,
 // then 19) and the preview shrinks from two cards to one, so later hands
@@ -217,9 +217,9 @@ public class DealersDeckMinigame : CasinoMinigame
             wins++;
             if (Fog != null) Fog.PulseClarity(0.2f);
         }
-        else if (!push && Fog != null)
+        else if (!push)
         {
-            Fog.PulseClarity(-0.15f);
+            Mistake();
         }
 
         UpdateTally();

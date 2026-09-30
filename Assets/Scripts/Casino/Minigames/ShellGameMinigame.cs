@@ -2,7 +2,7 @@
 //
 // Station 1 - Shell Game (~30s). Three cups, one chip. Watch the chip get
 // covered, follow the shuffle through the fog, press 1/2/3 for the cup you
-// think hides it. A wrong pick replays the round; there is no fail state.
+// think hides it. A wrong pick counts as a mistake and replays the round.
 
 using System.Collections;
 using TMPro;
@@ -99,6 +99,8 @@ public class ShellGameMinigame : CasinoMinigame
                 feedback.text = "";
                 yield return LiftCup(pickedCup, true, 0.25f);
                 if (!won) yield return LiftCup(chipCup, true, 0.25f);
+
+                if (!won) Mistake();
 
                 feedback.color = won ? MinigameUI.Success : MinigameUI.Red;
                 feedback.text = won ? "CORRECT" : "AGAIN";
