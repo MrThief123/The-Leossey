@@ -108,7 +108,8 @@ public class CasinoFogController : MonoBehaviour
         {
             // Paused during a minigame: with no fail state, taking your time
             // must not be punished.
-            currentClarity -= thickenRate * Time.deltaTime;
+            // Held at 0, or it sinks out of sight and a solve can't lift it back.
+            currentClarity = Mathf.Max(0f, currentClarity - thickenRate * Time.deltaTime);
 
             /* uncomment this to enable the fog to thicken until the player fails
             if (currentClarity <= 0f)
@@ -190,7 +191,7 @@ public class CasinoFogController : MonoBehaviour
 
     public void RejectOutOfOrder()
     {
-        currentClarity -= wrongPenalty;
+        currentClarity = Mathf.Max(0f, currentClarity - wrongPenalty);
     }
 
     public void SetMinigameActive(bool active)
