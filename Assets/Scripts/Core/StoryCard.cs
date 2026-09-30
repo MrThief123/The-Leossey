@@ -1,0 +1,183 @@
+// COMP30019 - Graphics and Interaction
+// GRA-65: Cutscenes across the game
+
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+// Plain text cards that tell the story between Start and Episode 1.
+//
+// Stand-in for the evaluation build: the GDD's opening is a text scrawl over
+// three stills, which replaces this for the final build. Until then the
+// player still gets the setup -- fired by the AI, the virus, the drive home,
+// the crash -- before being dropped into the dark office.
+//
+// Built at runtime like the died and ending screens, so no scene or prefab
+// is touched. It survives the scene load so the last card can fade out over
+// Episode 1 instead of cutting to it.
+public class StoryCard : MonoBehaviour
+{
+    // The opening, from the GDD's Story and Narrative section.
+    public static readonly string[] Opening =
+    {
+        "MYTHICA, 2177.\nA city watched by cameras, drones and AI.",
+        "Leo is a data janitor.\nThis morning, the AI he trained took his job.",
+        "He cleared his desk.\nThen he plugged in a USB marked VIRUS.",
+        "Now he's driving home to Pen, his AI wife.\nThe company knows what he did.",
+        "Their drones force his car down outside the tower he used to work in.\nThe only way home is through it."
+    };
+
+    // Above the pause menu and the died screen; below the ending.
+    private const int SortingOrder = 550;
+
+    // Paper and dust from the GDD palette. The menu has no HUD to borrow an
+    // accent from, so the colours are set here.
+    private static readonly Color Paper = new Color(0.95f, 0.93f, 0.89f, 1.0f);
+    private static readonly Color Dust = new Color(0.55f, 0.56f, 0.58f, 1.0f);
+
+    private static StoryCard current;
+
+    private CanvasGroup group;
+    private TMP_Text body;
+    private TMP_Text prompt;
+    private bool playing;
+
+    public static void Play(string[] pages, System.Action then)
+    {
+        if (current == null) current = Build();
+
+        // A double click on Start must not queue the cards twice.
+        if (current.playing) return;
+        current.StartCoroutine(current.Run(pages, then));
+    }
+
+    private static StoryCard Build()
+    {
+        var root = new GameObject("StoryCard");
+        DontDestroyOnLoad(root);
+
+        var canvas = root.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = SortingOrder;
+
+        var scaler = root.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920.0f, 1080.0f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        var card = root.AddComponent<StoryCard>();
+
+        card.group = root.AddComponent<CanvasGroup>();
+        card.group.alpha = 0.0f;
+
+        // Blocks clicks while up, so the menu buttons underneath can't be
+        // pressed through the cards.
+        card.group.blocksRaycasts = true;
+
+        Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 1.0f));
+
+        card.body = Label(root.transform, "Body", 44.0f, new Vector2(0.0f, 20.0f), new Vector2(1400.0f, 400.0f));
+        card.body.color = Paper;
+
+        card.prompt = Label(root.transform, "Prompt", 24.0f, new Vector2(0.0f, -300.0f), new Vector2(600.0f, 60.0f));
+        card.prompt.color = Dust;
+        card.prompt.text = "[Space] Continue";
+
+        return card;
+    }
+
+    private static void Panel(Transform parent, Color colour)
+    {
+        var holder = new GameObject("Scrim", typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        var image = holder.AddComponent<Image>();
+        image.color = colour;
+    }
+
+    private static TMP_Text Label(Transform parent, string name, float size, Vector2 offset, Vector2 box)
+    {
+        var holder = new GameObject(name, typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = box;
+        rect.anchoredPosition = offset;
+
+        var label = holder.AddComponent<TextMeshProUGUI>();
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = size;
+        label.lineSpacing = 20.0f;
+        label.raycastTarget = false;
+        label.alpha = 0.0f;
+
+        // The menu's own typeface, so the cards read as the same game.
+        var menuText = Object.FindFirstObjectByType<TextMeshProUGUI>();
+        if (menuText != null && menuText != label) label.font = menuText.font;
+
+        return label;
+    }
+
+    private IEnumerator Run(string[] pages, System.Action then)
+    {
+        this.playing = true;
+        this.group.blocksRaycasts = true;
+
+        yield return Fade(a => this.group.alpha = a, 0.0f, 1.0f, 0.5f);
+
+        foreach (var page in pages)
+        {
+            this.body.text = page;
+            yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
+            this.prompt.alpha = 1.0f;
+
+            // Ignores the press that opened the cards, and anything mashed
+            // during the fade.
+            yield return new WaitForSecondsRealtime(0.3f);
+            while (!Pressed()) yield return null;
+
+            this.prompt.alpha = 0.0f;
+            yield return Fade(a => this.body.alpha = a, 1.0f, 0.0f, 0.35f);
+        }
+
+        // Loads while the screen is still black, then fades over the new scene.
+        then?.Invoke();
+        yield return null;
+
+        yield return Fade(a => this.group.alpha = a, 1.0f, 0.0f, 0.6f);
+
+        this.group.blocksRaycasts = false;
+        this.playing = false;
+    }
+
+    private static bool Pressed()
+    {
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return false;
+
+        return keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame;
+    }
+
+    // Unscaled, so the cards still play if timeScale was left at zero.
+    private static IEnumerator Fade(System.Action<float> apply, float from, float to, float seconds)
+    {
+        for (var t = 0.0f; t < seconds; t += Time.unscaledDeltaTime)
+        {
+            apply(Mathf.Lerp(from, to, Mathf.SmoothStep(0.0f, 1.0f, t / seconds)));
+            yield return null;
+        }
+
+        apply(to);
+    }
+}

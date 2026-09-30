@@ -86,10 +86,11 @@ public class GameFlow : MonoBehaviour
         SceneManager.LoadScene("StartScene");
     }
 
+    // Start plays the opening cards first. Skip-to-episode goes straight in.
     public void StartGame()
     {
         Time.timeScale = 1.0f;
-        SceneManager.LoadScene("Ep1_Office");
+        StoryCard.Play(StoryCard.Opening, () => SceneManager.LoadScene("Ep1_Office"));
     }
 
     public void LoadEpisode(string sceneName)
