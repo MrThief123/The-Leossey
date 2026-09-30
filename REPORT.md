@@ -41,7 +41,7 @@ TODO - see specification for details
 
 | Where | Track | Author | License | Source |
 | ----- | ----- | ------ | ------- | ------ |
-| Main menu and pause menu | Ethereal Realms, from Ethereal Gospel (Full Soundtrack) | Trevor Lentz | CC-BY-SA 3.0 | [OpenGameArt](https://opengameart.org/content/ethereal-gospel-full-soundtrack) |
+| Main menu | Ethereal Realms, from Ethereal Gospel (Full Soundtrack) | Trevor Lentz | CC-BY-SA 3.0 | [OpenGameArt](https://opengameart.org/content/ethereal-gospel-full-soundtrack) |
 | Ep1 Office | When the Shadows Gather | Tsorthan Grove | CC0 | [OpenGameArt](https://opengameart.org/content/when-the-shadows-gather) |
 | Ep2 Train | Catchy | Spring Spring | CC0 | [OpenGameArt](https://opengameart.org/content/catchy) |
 | Ep3 Casino | Jazz Aug 30 | Alex McCulloch (Pro Sensory) | CC0 | [OpenGameArt](https://opengameart.org/content/jazz-aug-30) |

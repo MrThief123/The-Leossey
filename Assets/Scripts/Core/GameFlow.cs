@@ -8,9 +8,6 @@ public class GameFlow : MonoBehaviour
     // Left empty in StartScene: the main menu has nothing to pause.
     [SerializeField] private GameObject pauseMenu;
 
-    // Menu music while paused.
-    [SerializeField] private AudioSource pauseMusic;
-
     // The knock under the opening's story cards. StartScene only.
     [SerializeField] private AudioSource openingKnock;
 
@@ -20,9 +17,6 @@ public class GameFlow : MonoBehaviour
     {
         // Leaving from the pause menu would otherwise keep the new scene muted.
         AudioListener.pause = false;
-
-        // Keeps playing while everything else is paused. Not saved by Unity, so set here.
-        if (this.pauseMusic != null) this.pauseMusic.ignoreListenerPause = true;
 
         SetPaused(false);
     }
@@ -63,13 +57,8 @@ public class GameFlow : MonoBehaviour
         Time.timeScale = paused ? 0.0f : 1.0f;
         this.isPaused = paused;
 
-        // Pauses all game music and SFX, then plays the menu track over them.
+        // The pause menu is silent: all game music and SFX stop with it.
         AudioListener.pause = paused;
-        if (this.pauseMusic != null)
-        {
-            if (paused) this.pauseMusic.Play();
-            else this.pauseMusic.Stop();
-        }
     }
 
     public void Resume()
