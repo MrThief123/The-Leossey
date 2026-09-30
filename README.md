@@ -94,6 +94,8 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | 3   | Drive  | ![Drive](Images/still-04-drive.jpg)   | He drives toward home, and Pen. The company has realized what he has done and wants to hunt him down. |
 
 
+> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the drive home, the crash). The full scrawl-and-stills cutscene replaces them for the final build.*
+
 These three stills plus the scrawl set the scene. From this point, the car crash triggers the gameplay: fleeing the company, Leo crashes near the dark office tower he used to work in, and has to duck inside, straight into the same building, and the same camera network, that watched over the job he just lost.
 
 From there, the story continues along the voyage:
@@ -135,15 +137,15 @@ flowchart TD
 | **Leo**                       | Odysseus                  | ![Leo](Images/concept-leo.png)<br/>_White shirt and red tie; same model all four episodes._ | Get home to Pen.                                                                  | Player. Replaced at work, not at home.                    |
 | **Pen**                       | Penelope                  | ![Pen](Images/concept-pen.png)<br/>_Watch HUD and chibi on the sheet are flavour; in this GDD she appears at the house reunion._ | Wait for Leo.                                                                     | Partner. Sincere. The only goal of the game.              |
 | **The Camera**                | Cyclops                   | ![The Camera](Images/concept-camera.jpg)<br/>_Sheet explores a sealed dark space with a torch; Episode 1 as shipped is the powered-down office tower, flashlight not torch._ | Watch, detain, keep the building sealed.                                          | First obstacle. Destroying it is how Leo beats Episode 1. |
-| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | Delay on the train. They are a chorus, not named NPCs.    |
-| **EVA**                       | Calypso / Lotus, combined | ![EVA](Images/eva_gameplay_sheet.jpg)<br/>_Holographic casino host._ | Keep Leo in the casino while the mind-fog closes in. | Beat the stations, clear the fog, and leave.              |
+| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | Deadly on the train: one grab ends the run. They are a chorus, not named NPCs. |
+| **EVA**                       | Calypso / Lotus, combined | ![EVA](Images/eva_gameplay_sheet.jpg)<br/>_Holographic casino host._ | Keep Leo at the tables while the mind-fog closes in. | Beat her three games, clear the fog, and leave.           |
 | **Drones**                    | Suitors                   | ![Drones](Images/concept-drones.jpg)     | Occupy the house; bill the virus and the path home as damage, paid through death. | Last delay. "Get these bots out of here," then you win.   |
 
 
 ### Win and failure
 
 **Win:** reunion with Pen at the house.
-**Failure:** whatever form a fail takes in the chapter (hit, grabbed, fogged, overrun), it delays homecoming and restarts the current episode. It does not produce a different ending, a death cutscene that replaces Pen, or a "stay in the casino" branch.
+**Failure:** whatever form a fail takes in the chapter (caught, grabbed, out of time, overrun), it delays homecoming and restarts the current episode. The casino is the exception: the fog can only take Leo inside one of EVA's games, and that game starts over rather than the episode. It does not produce a different ending, a death cutscene that replaces Pen, or a "stay in the casino" branch.
 
 ## Gameplay and Mechanics
 
@@ -241,8 +243,8 @@ Each of the four episodes gates progress behind one clear, escalating challenge.
 | **Opening scrawl + stills** |          ~45s | Title-card copy, then office / desk / drive. Not playable.                                                                                                            | —                                                                                                                                                 | —                                                                                                                                                                                |
 | **1 — Office**              |        ~3 min | Find three scattered spear pieces made from office scrap, assemble the spear, and destroy the Camera-Cyclops built into the building's security hub to open the exit. | Navigate the darkened office floor while avoiding the camera's sweeping vision cone; once the spear is assembled, throw it to destroy the camera. | Limited visibility from a flashlight and flickering emergency lighting, with increasing risk of detection by the camera.                                                         |
 | **Transit**                 |          ~20s | Walk from the office exit to the platform and board the train. No combat.                                                                                             | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
-| **2 — Train**               |        ~2 min | Move through the train carriages and reach the front before time runs out.                                                                                            | Weave past phone-obsessed passengers who grab and hold Leo, bleeding seconds off the clock.                                                       | More passengers and less space to move as Leo progresses toward the front, so grabs come more often and each one costs a bigger share of the remaining time.                     |
-| **3 — Casino**              |        ~3 min | Play **three numbered games** around EVA, in order, to clear the mind-fog and unlock the exit. | Remember the order while EVA's lure and the fog make the floor harder to read. | Fog thickens the whole time. A right game pushes it back, a wrong one thickens it. Fully fogged resets the episode. |
+| **2 — Train**               |        ~2 min | Move through the train carriages and reach the front before time runs out.                                                                                            | Weave past phone-obsessed passengers; a single grab restarts the episode.                                                                          | More passengers and narrower gaps toward the front, against a 90-second clock.                                                                                                   |
+| **3 — Casino**              |        ~3 min | Beat **three numbered games** around EVA, in order: a shell game, blackjack and a rigged slot machine. Winning all three clears the mind-fog and unlocks the exit. | Beat each game through the fog while EVA's lure pulls at the room. | Each game gets harder round by round. Four mistakes in one game and the fog takes Leo: that game starts over, solved games stay solved. |
 | **4 — House**               |        ~2 min | Reach the house, clear **three waves** of drones, then reunite with Pen.                                                                                              | Doorstep drone clear-out rather than a boss health bar.                                                                                           | Wave 1 has three drones; Wave 2 has five; Wave 3 has ten. The last drone going down ends the playable content and triggers the reunion cinematic.                                |
 
 **Playable total:** approximately ten minutes. Skip-to-episode allows a tutor to see all four chapters within that window without requiring a full run.
@@ -251,7 +253,7 @@ Across the run, difficulty is paced by escalating **pressure**: tighter timing w
 
 ### Failure
 
-There is no game over screen and no permanent death. Losing a chapter—caught by the camera, grabbed by a passenger, fogged in the casino, or overrun by drones—resets Leo to the start of the current episode only. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
+There is no game over screen and no permanent death. Losing a chapter—caught by the camera, grabbed by a passenger or out of time on the train, or overrun by drones—resets Leo to the start of the current episode only. In the casino, four mistakes in one of EVA's games restarts only that game. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
 
 
 ### Gameplay Mechanics
@@ -275,10 +277,10 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 2 — Train (Sirens).**
 
 - A single-direction dodging level: the goal is only ever to reach the front carriage.
-- Phone-fixated passengers periodically reach out to grab Leo if he lingers or moves through their space. A grab does not kill him: it **holds him for about 2.4 seconds and drags him toward the passenger** while the clock keeps running. Mashing `Space` weakens the grip and pulls away sooner.
-- The Sirens therefore cost Leo *time*, not lives — which is what they do in the Odyssey. Enough grabs and the timer runs out on its own.
+- Phone-fixated passengers reach out to grab Leo if he moves through their space. **One grab ends the run**: Leo is pulled toward the passenger for a brief beat, so the player sees what caught them, then the episode restarts.
+- The Sirens are deadly, as they are in the Odyssey, where sailors who answer their song never leave. Leo survives the same way Odysseus does: by not stopping for them.
 - Holographic billboards scroll past the train windows in the background, each showing personalised ads; they are dressing / shader showcase only and never hold or fail Leo.
-- Must reach the front of train within **75 seconds**. The timer is the only fail condition in this episode.
+- Must reach the front of the train within **90 seconds**. Running out of time is the second way to fail.
 
 <div>
   <img src="Images/train_gameplay.png" alt="train gameplay" width="380">
@@ -287,13 +289,16 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 3 — Casino (Calypso / Lotus).**
 
 - Three numbered games sit around EVA, not an open floor of games.
-- Games must be played in order (1, 2, 3) with Interact. Playing one out of turn doesn't count and thickens the fog.
-- In the prototype each game is a single Interact. A short three-symbol reel for each game is planned for Assignment 2.
-- Completing a station rolls the fog back in a radius around that station.
-- Completing all three stations clears the room and opens the exit.
-- If Leo becomes fully fogged before all three stations are completed, the episode resets.
+- Games must be played in order (1, 2, 3). Interact opens a full-screen game; trying one out of turn is refused and thickens the fog.
+- The three games, each with rounds that get harder:
+  1. **Shell game** — follow the chip under three cups through faster and longer shuffles, then pick with `1`–`3`.
+  2. **The dealer's deck** — blackjack against EVA. The next cards in the shoe show through the fog; win three hands as the dealer stands on higher totals and the preview shrinks.
+  3. **EVA's slot machine** — the middle reel isn't random. Read its pattern from the history strip and call the next symbol, then do it again after the machine changes its pattern.
+- A wrong pick, a lost hand or a wrong call is a mistake, shown as `FOG 0/4` on the game's hint bar. **Four mistakes in one game and the fog takes Leo**: that game starts over from its first round. Games already won stay won, so the casino itself can't be failed.
+- `Q` walks away from a game at any time; walking back in starts it fresh.
+- Winning a game rolls the fog back in a radius around that station, and winning all three clears the room and opens the exit.
 - The fog is a screen-space effect, not a HUD meter; although EVA's sheet shows a 0–100% bar, the shipped model uses the screen-space effect instead.
-- The fog slowly thickens on its own until all three games are done.
+- The fog slowly thickens while Leo walks the floor, and pauses while he plays, so reading a game is never punished.
 - EVA draws focus with a pulsing spotlight. She's a lure, not a threat, and can't touch Leo.
 
 <div>
@@ -360,7 +365,7 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
 | **1 — Office**          | Dark, powered-down office building at night, entered from the car crash site outside | Explore → find spear pieces → assemble → throw at camera → building exit opens      | Narrow cubicle rows and side offices as branching pockets for spear pieces off a main corridor |
 | **Transit**             | Short connector — stairwell/lobby down from the office into a train station          | Walk to platform → board train (~20s). Not a chapter.                               | Linear, single corridor, no combat                                                             |
 | **2 — Train**           | Moving train carriages, windows show a passing holographic-billboard cityscape       | Enter rear carriage → move car-to-car toward the front, dodging grabbing passengers | Long linear strip, carriage-by-carriage gating                                                 |
-| **3 — Casino**          | Casino floor: **three** match stations on a ring — *Lotus*, *Nectar*, *Ambrosia* — with EVA centred on the dais | Accept EVA's invite → clear all three stations → mind-fog rolls back → single exit opens | Semi-open floor, one entrance and one exit, the exit gated by the three stations               |
+| **3 — Casino**          | Casino floor: **three** game stations on a ring — shell game, dealer's deck, slot machine — with EVA centred on the dais | Accept EVA's invite → win all three games → mind-fog rolls back → single exit opens | Semi-open floor, one entrance and one exit, the exit gated by the three stations               |
 | **4 — House (closing)** | Street approach to the house, then the house doorstep/interior                       | Three waves (3, then 5, then 10 drones) → reunion cinematic                         | Larger fenced doorstep arena broken up by solid cover (car, crates, planters) to kite drones around; still a clear-out, not a boss arena |
 
 
@@ -378,8 +383,8 @@ flowchart LR
 | ------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Office  | Spear piece pickups (monitor arm, letter opener, desk fixture), assembled spear, the camera hub (Cyclops) | Pickups trigger on overlap and the last one assembles the spear; the spear is thrown at the lens as an aimed projectile; the hub is destroyed on hit and the exit unlocks. The camera's vision cone is the only fail volume — it resets the episode when it overlaps Leo while he is lit. |
 | Transit | Office stairwell door, platform, train doors                              | Set dressing on a ~20-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
-| Train   | Grabbing passengers (**a time cost, not a fail volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger holds Leo for ~2.4s and drags him toward them; the grip weakens as the hold runs down, and `Space` shortens it (never below ~0.55s, so breaking free never lands on the same frame as a press). The clock keeps running throughout, and a short grace period after release stops the same passenger re-grabbing him immediately. **The 75-second timer is the only thing that ends the run.** The billboards outside the windows are non-interactive background — they are the surface-shader showcase (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
-| Casino  | Three match stations — **1 *Lotus*, 2 *Nectar*, 3 *Ambrosia*** — plus **EVA** on the centre dais          | Three identical games, played in order with one Interact each; a wrong one thickens the fog. A cleared game rolls the fog back around it, and clearing all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
+| Train   | Grabbing passengers (**a fail volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then the episode restarts. **The 90-second timer is the other way to fail.** The billboards outside the windows are non-interactive background — they are the surface-shader showcase (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
+| Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** on the centre dais          | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
 | House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; last drone of wave 3 triggers the reunion cinematic. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
 
 Objects & layout mood board
@@ -394,8 +399,8 @@ Objects & layout mood board
 
 - **Player movement**: simple character-controller movement (WASD/arrows) on a fixed-angle plane per episode — no free-look, no jump puzzles beyond simple traversal.
 - **Office — spear throw**: an aimed projectile arc from player to camera; needs tuning against the flashlight/emergency-lighting shader's visibility radius so the throw is readable in low light (flagged as a risk in Possible Challenges).
-- **Train — dodge**: proximity-based hazard detection (grabbing passengers) rather than full ragdoll/physics. Contact suspends player input and applies a steady pull toward the passenger through the same `CharacterController`; the episode only fails when the timer expires.
-- **Casino**: three station trigger-volumes, not physics-driven; no combat physics in this episode.
+- **Train — dodge**: proximity-based hazard detection (grabbing passengers) rather than full ragdoll/physics. Contact suspends player input and pulls Leo toward the passenger through the same `CharacterController` for a short beat, then the episode restarts.
+- **Casino**: three station trigger-volumes that open 2D games, not physics-driven; no combat physics in this episode.
 - **House — combat**: drones use simple collision-based hit detection for both player attacks and drone contact damage; three waves (peak of ten), kept within the WebGL frame budget.
 - **House — movement**: drones navigate on a baked NavMesh, treating cover and each other as solid, so they route around obstacles and spread out instead of stacking. Leo's character controller collides with the same cover. No rigidbody physics or knockback.
 
@@ -451,7 +456,7 @@ All audio is sourced from free CC0 / CC-BY libraries and cited per clip in [Refe
 | **All episodes** | Footsteps, melee strike, takes damage, death, interact/pickup confirmation | —                                                                                                              | Single low synth motif, re-scored per chapter so the run feels continuous                 |
 | **1 — Office**   | Flashlight on/off, spear piece pickup, spear assembly, throw and impact    | Dead computer and server hums, air-conditioning vents, distant elevator dings, creaking office chairs          | Near-silent. Camera servo whine, scan sweep and detection sting carry the tension instead |
 | **2 — Train**    | Collision with a passenger (fail), dismissing an on-screen ad              | Phone notifications, one-sided calls, carriage chatter, rail and track noise, advertisement and radio bleed     | Overloud pop-ad jingles layered until the mix is genuinely tiring — the Sirens *are* the audio |
-| **3 — Casino**   | Game played, wrong game (fog thickens), game cleared                       | Chip stacks, slot payouts, jackpot bells, glass clinks, inhalation and exhale, hologram glitch artefacts        | Warm upbeat loop that thins and detunes as fog clears — the only music that rewards staying |
+| **3 — Casino**   | Game opened, mistake (fog thickens), fog takes you (game restarts), game won | Chip stacks, slot payouts, jackpot bells, glass clinks, inhalation and exhale, hologram glitch artefacts        | Warm upbeat loop that thins and detunes as fog clears — the only music that rewards staying |
 | **4 — House**    | Punch connect, drone destroyed, wave cleared                               | Drone rotor wash, servo tracking, weapon charge, porch ambience, Pen's voice line through the door              | Drops out entirely on the last drone; a single sustained warm chord under the reunion     |
 
 **Candidate sources** (per-clip URLs are added to [References](#references) as each is imported):
@@ -506,7 +511,7 @@ Minimal HUD so the frame stays on the world, not the UI, across a 10-minute run:
 | Episode title card | On episode entry            | Brief fade-in title (e.g. "Episode 1 — Office") reused as the skip-menu label                                                     |
 
 
-No health bar/score HUD — failure is binary per episode (hit/grabbed/fogged/overrun resets the episode, per Story and Narrative), so a fail state is communicated as a quick prompt + restart rather than a persistent meter.
+No health bar/score HUD — failure is binary per episode (caught/grabbed/out of time/overrun resets the episode, per Story and Narrative; in the casino only the current game resets), so a fail state is communicated as a quick prompt + restart rather than a persistent meter.
 
 ### Menus
 
