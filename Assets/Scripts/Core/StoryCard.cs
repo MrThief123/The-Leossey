@@ -19,9 +19,18 @@ using UnityEngine.UI;
 // Episode 1 instead of cutting to it.
 public class StoryCard : MonoBehaviour
 {
+    // Shown before every run, from Start or from skip-to-episode, so no
+    // tester starts without knowing the keys (GDD, Controls).
+    public const string Controls =
+        "CONTROLS\n" +
+        "Move - WASD / Arrow keys\n" +
+        "Interact / Use - Space\n" +
+        "Pause - Esc";
+
     // The opening, from the GDD's Story and Narrative section.
     public static readonly string[] Opening =
     {
+        Controls,
         "MYTHICA, 2177.\nA city watched by cameras, drones and AI.",
         "Leo is a data janitor.\nThis morning, the AI he trained took his job.",
         "He cleared his desk.\nThen he plugged in a USB marked VIRUS.",
@@ -38,6 +47,9 @@ public class StoryCard : MonoBehaviour
     private static readonly Color Dust = new Color(0.55f, 0.56f, 0.58f, 1.0f);
 
     private static StoryCard current;
+
+    // GameFlow reads this so Esc can't unpause the episode behind the cards.
+    public static bool IsPlaying => current != null && current.playing;
 
     private CanvasGroup group;
     private TMP_Text body;

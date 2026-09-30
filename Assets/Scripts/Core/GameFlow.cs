@@ -52,6 +52,10 @@ public class GameFlow : MonoBehaviour
         // input, so it can sit there indefinitely with the game live under it.
         if (this.failing || this.finishing) return;
 
+        // Same for the story cards: skipping from the pause menu keeps the
+        // episode frozen until the next scene loads.
+        if (StoryCard.IsPlaying) return;
+
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
         this.isPaused = paused;
@@ -93,10 +97,15 @@ public class GameFlow : MonoBehaviour
         StoryCard.Play(StoryCard.Opening, () => SceneManager.LoadScene("Ep1_Office"));
     }
 
+    // Shows the controls card first. timeScale is left alone until the load,
+    // so an episode paused behind the pause menu stays paused under the card.
     public void LoadEpisode(string sceneName)
     {
-        Time.timeScale = 1.0f;
-        SceneManager.LoadScene(sceneName);
+        StoryCard.Play(new[] { StoryCard.Controls }, () =>
+        {
+            Time.timeScale = 1.0f;
+            SceneManager.LoadScene(sceneName);
+        });
     }
 
     // Called by episode owners when their chapter is finished.
