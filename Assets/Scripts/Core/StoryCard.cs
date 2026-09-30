@@ -108,15 +108,13 @@ public class StoryCard : MonoBehaviour
     private TMP_Text prompt;
     private bool playing;
 
-    // boom is optional: the menu passes in a one-bar staff-knock loop that
-    // runs under the opening's story cards. Other card calls play in silence.
-    public static void Play(string[] pages, System.Action then, AudioSource boom = null)
+    public static void Play(string[] pages, System.Action then)
     {
         if (current == null) current = Build();
 
         // A double click on Start must not queue the cards twice.
         if (current.playing) return;
-        current.StartCoroutine(current.Run(pages, then, boom));
+        current.StartCoroutine(current.Run(pages, then));
     }
 
     private static StoryCard Build()
@@ -200,7 +198,7 @@ public class StoryCard : MonoBehaviour
         return label;
     }
 
-    private IEnumerator Run(string[] pages, System.Action then, AudioSource boom)
+    private IEnumerator Run(string[] pages, System.Action then)
     {
         this.playing = true;
         this.group.blocksRaycasts = true;
@@ -210,24 +208,6 @@ public class StoryCard : MonoBehaviour
         foreach (var page in pages)
         {
             this.body.text = page;
-
-            // Loops under the opening's story cards, not the controls card
-            // before them or the episode card after. Started once so the
-            // rhythm carries on across page turns.
-            if (boom != null)
-            {
-                var story = page != Controls && System.Array.IndexOf(Opening, page) >= 0;
-                if (story && !boom.isPlaying)
-                {
-                    boom.loop = true;
-                    boom.Play();
-                }
-                else if (!story && boom.isPlaying)
-                {
-                    boom.Stop();
-                }
-            }
-
             yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
             this.prompt.alpha = 1.0f;
 

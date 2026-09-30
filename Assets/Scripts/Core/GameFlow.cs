@@ -11,9 +11,6 @@ public class GameFlow : MonoBehaviour
     // Menu music while paused.
     [SerializeField] private AudioSource pauseMusic;
 
-    // The staff strike under the opening cards. StartScene only.
-    [SerializeField] private AudioSource storyBoom;
-
     private bool isPaused;
 
     private void Awake()
@@ -100,7 +97,7 @@ public class GameFlow : MonoBehaviour
 
         var pages = new System.Collections.Generic.List<string>(StoryCard.Opening);
         pages.Add(StoryCard.ChapterFor("Ep1_Office"));
-        StoryCard.Play(pages.ToArray(), () => SceneManager.LoadScene("Ep1_Office"), this.storyBoom);
+        StoryCard.Play(pages.ToArray(), () => SceneManager.LoadScene("Ep1_Office"));
     }
 
     // Shows the controls card first. timeScale is left alone until the load,
