@@ -41,7 +41,7 @@ TODO - see specification for details
 
 | Where | Asset | Author / pack | License | Source |
 | ----- | ----- | ------------- | ------- | ------ |
-| Leo (all episodes) | Suit head, body and feet with the Worker legs, recoloured by the team to the concept sheet; Idle, Walk and Run animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
+| Leo (all episodes) | Suit head, body and feet with the Worker legs, recoloured by the team to the concept sheet; Idle, Walk, Run, Death and Sword_Slash (used for the spear throw) animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
 
 ### Music
 

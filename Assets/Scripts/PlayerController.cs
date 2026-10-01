@@ -141,6 +141,24 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // Called by the Cyclops as the spear leaves his hands. He turns to face
+    // the lens first, or the swing goes off at whatever he was walking past.
+    public void Throw(Vector3 target)
+    {
+        var toward = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
+        if (toward.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(toward);
+
+        if (this.animator != null) this.animator.SetTrigger("Throw");
+    }
+
+    // Called by GameFlow on every fail. Input stays off until the reload,
+    // where Start() clears it again.
+    public void Die()
+    {
+        InputSuspended = true;
+        if (this.animator != null) this.animator.SetTrigger("Die");
+    }
+
     // Drives the idle/walk/run blend from how fast Leo actually moved this
     // frame, not from the keys. That way being dragged by a grab still walks
     // him, and a minigame or pause that eats the input drops him to idle.

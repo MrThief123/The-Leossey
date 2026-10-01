@@ -125,6 +125,7 @@ public class OfficeCyclops : MonoBehaviour
         // The spear has left Leo's hands, so the corner slot empties now
         // rather than when it lands.
         Episode1HUD.ConsumeSpear();
+        this.player.GetComponent<PlayerController>().Throw(this.head.position);
 
         this.spearStart = Chest;
         this.spearTimer = 0.0f;
