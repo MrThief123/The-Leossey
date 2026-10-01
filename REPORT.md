@@ -113,14 +113,14 @@ This timeline and tasks are provided in our group Linear (project management sof
 
 ### Responsibilities
 
-Each of us owns one part of this plan, everyone sits in on at least one think-aloud session (facilitating and taking notes), and everyone reads the whole plan before we submit. That last bit matters because the IOA asks each of us individually to explain the plan, not just our own section.
+Each of us owns one part of this plan, everyone runs at least one of the five think-aloud sessions (facilitating and taking notes), and everyone reads the whole plan before we submit. This ensures all team members know the plan and evaluation in depth, which also helps us for the IOA . Each task below is a ticket on our Linear, assigned to its owner, and we will sync progress at our Friday standups.
 
 
 | Person | Before the sessions | After |
 | ------ | ------------------- | ----- |
 | Skanda | Techniques, the timeline, and this table. Combines everyone's sections together in `REPORT.md` (handles merges and conflicts). | Fixes Episode 4, and any shared audio issues. |
 | Ishan | Goals, and the tasks we ask people to do. | Builds the issue list with Sean. Fixes Episode 1 and `StartScene`/shared asset issues. |
-| Shweth | Who we recruit and how. Books the five think-aloud slots. | Fixes Episode 2, and any shared UI issues. |
+| Shweth | Who we recruit and how. Books the five think-aloud slots, collects permission from each participant, and sends out the questionnaire link to the other five as well as chasing up, or answering qs. | Fixes Episode 2, and any shared UI issues. |
 | Sean | What we record, the questionnaire itself, and how we analyse it. | First pass on the notes and scores, and builds the issue list with Ishan. Fixes Episode 3, and any cutscene issues. |
 
 
