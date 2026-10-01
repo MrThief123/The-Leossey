@@ -145,10 +145,30 @@ public class PlayerController : MonoBehaviour
     // the lens first, or the swing goes off at whatever he was walking past.
     public void Throw(Vector3 target)
     {
+        Face(target);
+        if (this.animator != null) this.animator.SetTrigger("Throw");
+    }
+
+    // Called by a drone as it is punched. Same turn as the throw, so the fist
+    // lands on the drone rather than on the air beside it.
+    public void Punch(Vector3 target)
+    {
+        Face(target);
+        if (this.animator != null) this.animator.SetTrigger("Punch");
+    }
+
+    // Called by a carriage door while it is being forced: he turns to the
+    // panel and keeps his arm out on it for as long as the key is held.
+    public void SetPushing(bool pushing, Vector3 door)
+    {
+        if (pushing) Face(door);
+        if (this.animator != null) this.animator.SetBool("Pushing", pushing);
+    }
+
+    private void Face(Vector3 target)
+    {
         var toward = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
         if (toward.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(toward);
-
-        if (this.animator != null) this.animator.SetTrigger("Throw");
     }
 
     // Called by GameFlow on every fail. Input stays off until the reload,
