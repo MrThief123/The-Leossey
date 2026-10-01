@@ -77,6 +77,7 @@ public class PlayerController : MonoBehaviour
     public static bool InputSuspended { get; set; }
 
     private CharacterController controller;
+    private Animator animator;
     private Transform view;
     private float verticalVelocity;
 
@@ -87,6 +88,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         this.controller = GetComponent<CharacterController>();
+        this.animator = GetComponentInChildren<Animator>();
 
         // A static outlives scene loads, so a reload mid-overlay would
         // otherwise leave the new Leo frozen.
@@ -137,6 +139,56 @@ public class PlayerController : MonoBehaviour
         {
             this.Current.Interact();
         }
+    }
+
+    // Called by the Cyclops as the spear leaves his hands. He turns to face
+    // the lens first, or the swing goes off at whatever he was walking past.
+    public void Throw(Vector3 target)
+    {
+        Face(target);
+        if (this.animator != null) this.animator.SetTrigger("Throw");
+    }
+
+    // Called by a drone as it is punched. Same turn as the throw, so the fist
+    // lands on the drone rather than on the air beside it.
+    public void Punch(Vector3 target)
+    {
+        Face(target);
+        if (this.animator != null) this.animator.SetTrigger("Punch");
+    }
+
+    // Called by a carriage door while it is being forced: he turns to the
+    // panel and keeps his arm out on it for as long as the key is held.
+    public void SetPushing(bool pushing, Vector3 door)
+    {
+        if (pushing) Face(door);
+        if (this.animator != null) this.animator.SetBool("Pushing", pushing);
+    }
+
+    private void Face(Vector3 target)
+    {
+        var toward = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
+        if (toward.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(toward);
+    }
+
+    // Called by GameFlow on every fail. Input stays off until the reload,
+    // where Start() clears it again.
+    public void Die()
+    {
+        InputSuspended = true;
+        if (this.animator != null) this.animator.SetTrigger("Die");
+    }
+
+    // Drives the idle/walk/run blend from how fast Leo actually moved this
+    // frame, not from the keys. That way being dragged by a grab still walks
+    // him, and a minigame or pause that eats the input drops him to idle.
+    private void LateUpdate()
+    {
+        if (this.animator == null) return;
+
+        var velocity = this.controller.velocity;
+        velocity.y = 0.0f;
+        this.animator.SetFloat("Speed", velocity.magnitude / this.speed);
     }
 
     // Held: no steering, no interacting. Leo is dragged toward whoever has
@@ -233,8 +285,7 @@ public class PlayerController : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.0f)
         {
-            // Turn to face the direction of travel, so a featureless capsule
-            // still reads as having a front. Rotating at a fixed rate rather
+            // Turn to face the direction of travel. Rotating at a fixed rate rather
             // than snapping avoids a visible pop when the player reverses.
             var target = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(

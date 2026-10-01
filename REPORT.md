@@ -37,6 +37,12 @@ TODO - see specification for details
 
 ## References and External Resources
 
+### Models and animations
+
+| Where | Asset | Author / pack | License | Source |
+| ----- | ----- | ------------- | ------- | ------ |
+| Leo (all episodes) | Suit head, body and feet with the Worker legs, recoloured by the team to the concept sheet; Idle, Walk, Run, Death, Sword_Slash (spear throw), Punch_Right (drones) and the first two-thirds of Interact (forcing the train doors) animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
+
 ### Music
 
 | Where | Track | Author | License | Source |

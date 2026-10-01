@@ -35,6 +35,7 @@ public class CarriageDoor : MonoBehaviour, IInteractable
 
     private float progress;
     private bool open;
+    private bool pushing;
     private Vector3 shut;
 
     public string Prompt => this.open
@@ -75,6 +76,8 @@ public class CarriageDoor : MonoBehaviour, IInteractable
             // also what stops the struggle mash from opening doors for free.
             && (this.leo == null || !this.leo.Held);
 
+        SetPushing(holding);
+
         if (!holding)
         {
             // Bleeds back rather than snapping to zero, so stepping aside to
@@ -92,6 +95,7 @@ public class CarriageDoor : MonoBehaviour, IInteractable
     private System.Collections.IEnumerator Slide()
     {
         this.open = true;
+        SetPushing(false);
         Play(this.openedClip);
 
         var to = this.shut + transform.right * this.slideBy;
@@ -103,6 +107,16 @@ public class CarriageDoor : MonoBehaviour, IInteractable
         }
 
         transform.position = to;
+    }
+
+    // Only passed on when it changes. Every door runs this each frame, so
+    // sending it unconditionally would have the doors Leo isn't at switching
+    // his arm back down under the one he is.
+    private void SetPushing(bool value)
+    {
+        if (value == this.pushing) return;
+        this.pushing = value;
+        if (this.leo != null) this.leo.SetPushing(value, transform.position);
     }
 
     private void Play(AudioClip clip)

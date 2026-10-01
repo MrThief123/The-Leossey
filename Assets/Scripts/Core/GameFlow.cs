@@ -176,8 +176,29 @@ public class GameFlow : MonoBehaviour
     {
         if (this.failing) return;
         this.failing = true;
+        this.failReason = reason;
 
-        DiedScreen.Play(reason, Reload);
+        // The died screen freezes time the moment it starts, so Leo's fall
+        // has to play out first or nobody would ever see it.
+        var leo = Object.FindFirstObjectByType<PlayerController>();
+        if (leo == null)
+        {
+            ShowDiedScreen();
+            return;
+        }
+
+        leo.Die();
+        Invoke(nameof(ShowDiedScreen), this.deathBeat);
+    }
+
+    // Seconds of Leo's death animation before the died screen covers it.
+    [SerializeField] private float deathBeat = 1.0f;
+
+    private string failReason;
+
+    private void ShowDiedScreen()
+    {
+        DiedScreen.Play(this.failReason, Reload);
     }
 
     private void Reload()
