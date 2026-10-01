@@ -35,7 +35,7 @@ To evaluate the game, we chose two evaluation techniques from the lectures: **Th
 
 **Why this technique**
 
--This technique was chosen as it best aligned with our game. Each episode is unique, with different ways to fail and different gameplay mechanics.
+- This technique was chosen as it best aligned with our game. Each episode is unique, with different ways to fail and different gameplay mechanics.
 - The camera's vision cone works differently to the passengers grabbing you, and the casino games and drones could confuse a new player.
 - The goals are shown but the exact details on how to achieve them are not, and the player is expected to work them out. This technique lets us see whether a player can really work out the game from the context given, and where that breaks down.
 
@@ -52,7 +52,7 @@ To evaluate the game, we chose two evaluation techniques from the lectures: **Th
 
 #### Technique 2: Questionnaire
 
-**Protocol**
+**Methodology**
 
 - The other group will play the game on their own, and then answer a set of written questions.
 
@@ -85,12 +85,12 @@ TODO — Sean.
 
 ### Timeline
 
-The Evaluation plan and Game demo are due on the 9th of October, and the final deliverable is due on the 4th of November. This gives us three and a half weeks to recruit, test, analyse, and improve the game based on evaluation, as well as making the gameplay video. We will run testing after the build is submmited on gradescope so we have a deployed link to share, with a stable build, and all testers play the same consistent version.
+The Evaluation plan and Game demo are due on the 9th of October, and the final deliverable is due on the 4th of November. This gives us three and a half weeks to recruit, test, analyse, and improve the game based on evaluation, as well as making the gameplay video. We will run testing after the build is submitted on Gradescope so we have a deployed link to share, with a stable build, and all testers play the same consistent version.
 
 - **Fri 9 Oct.** Demo and this plan submitted. The interactive orals in weeks 11–12 only need the plan completed.
 - **5–12 Oct.** Recruiting. Schedule five people for an in-person think aloud and send out surveys to five others for the questionnaire method. Starts sooner for more time to recruit.
 - **13–19 Oct.** Run the sessions. We're leaving Friday 16 Oct clear because the gameplay video is due that night and the team needs to be finalizing editing it.
-- **20–22 Oct.** Turn the notes and scores into a clear issue list, roughly ranked by how many people hit it and how severe each issue is evaluated to be
+- **20–22 Oct.** Turn the notes and scores into a clear issue list, roughly ranked by how many people hit it and how severe each issue is evaluated to be.
 - **23 Oct – 1 Nov.** Each episode owner fixes the issues for their chapter, hopefully all clarity and polish fixes. Any large mechanic fixes only done if the chapter is broken for multiple users.
 - **2–4 Nov.** Write up what we found and what we changed and fixed.
 
@@ -113,15 +113,15 @@ This timeline and tasks are provided in our group Linear (project management sof
 
 ### Responsibilities
 
-Each of us owns one part of this plan, everyone sits in on at least one think-aloud session ( facilitating and taking notes), and everyone reads the whole plan before we submit. That last bit matters because the IOA asks each of us individually to explain the plan, not just our own section.
+Each of us owns one part of this plan, everyone sits in on at least one think-aloud session (facilitating and taking notes), and everyone reads the whole plan before we submit. That last bit matters because the IOA asks each of us individually to explain the plan, not just our own section.
 
 
-| Person | Before the sessions                                                                                                           | During                                     | After                                                                         |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------- |
-| Skanda | Techniques, the timeline, and this table. Combines everyone's sections together in `REPORT.md` (handles merges and conflicts) | Facilitates and takes notes at least once. | Merges the issue list. Fixes Episode 4, and any shared audio issues.          |
-| Ishan  | Goals, and the tasks we ask people to do.                                                                                     | Same.                                      | Fixes Episode 1 and `StartScene` /shared asset issues..                       |
-| Shweth | Who we recruit and how. Books the five think-aloud slots.                                                                     | Same.                                      | Fixes Episode 2, and any shared UI issues.                                    |
-| Sean   | What we record, the questionnaire itself, and how we analyse it.                                                              | Same.                                      | First pass on the notes and scores. Fixes Episode 3, and any cutscene issues. |
+| Person | Before the sessions | After |
+| ------ | ------------------- | ----- |
+| Skanda | Techniques, the timeline, and this table. Combines everyone's sections together in `REPORT.md` (handles merges and conflicts). | Fixes Episode 4, and any shared audio issues. |
+| Ishan | Goals, and the tasks we ask people to do. | Builds the issue list with Sean. Fixes Episode 1 and `StartScene`/shared asset issues. |
+| Shweth | Who we recruit and how. Books the five think-aloud slots. | Fixes Episode 2, and any shared UI issues. |
+| Sean | What we record, the questionnaire itself, and how we analyse it. | First pass on the notes and scores, and builds the issue list with Ishan. Fixes Episode 3, and any cutscene issues. |
 
 
 ## Evaluation Report
