@@ -77,6 +77,7 @@ public class PlayerController : MonoBehaviour
     public static bool InputSuspended { get; set; }
 
     private CharacterController controller;
+    private Animator animator;
     private Transform view;
     private float verticalVelocity;
 
@@ -87,6 +88,7 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         this.controller = GetComponent<CharacterController>();
+        this.animator = GetComponentInChildren<Animator>();
 
         // A static outlives scene loads, so a reload mid-overlay would
         // otherwise leave the new Leo frozen.
@@ -137,6 +139,18 @@ public class PlayerController : MonoBehaviour
         {
             this.Current.Interact();
         }
+    }
+
+    // Drives the idle/walk/run blend from how fast Leo actually moved this
+    // frame, not from the keys. That way being dragged by a grab still walks
+    // him, and a minigame or pause that eats the input drops him to idle.
+    private void LateUpdate()
+    {
+        if (this.animator == null) return;
+
+        var velocity = this.controller.velocity;
+        velocity.y = 0.0f;
+        this.animator.SetFloat("Speed", velocity.magnitude / this.speed);
     }
 
     // Held: no steering, no interacting. Leo is dragged toward whoever has
@@ -233,8 +247,7 @@ public class PlayerController : MonoBehaviour
 
         if (direction.sqrMagnitude > 0.0f)
         {
-            // Turn to face the direction of travel, so a featureless capsule
-            // still reads as having a front. Rotating at a fixed rate rather
+            // Turn to face the direction of travel. Rotating at a fixed rate rather
             // than snapping avoids a visible pop when the player reverses.
             var target = Quaternion.LookRotation(direction);
             transform.rotation = Quaternion.RotateTowards(
