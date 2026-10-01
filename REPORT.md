@@ -25,7 +25,7 @@ To evaluate the game, we chose two evaluation techniques from the lectures: **Th
 
 #### Technique 1: Think Aloud
 
-**Protocol**
+**Methodology**
 
 - Each participant will play a WebGL build of The Leossey on their own, speaking out loud as they play through.
 - They will walk us through what they are thinking, what they are trying, what they think will happen, and where they get stuck or confused.
@@ -35,7 +35,7 @@ To evaluate the game, we chose two evaluation techniques from the lectures: **Th
 
 **Why this technique**
 
-- We picked this technique because it fits our game best. Each episode is unique, with different ways to fail and different gameplay mechanics.
+-This technique was chosen as it best aligned with our game. Each episode is unique, with different ways to fail and different gameplay mechanics.
 - The camera's vision cone works differently to the passengers grabbing you, and the casino games and drones could confuse a new player.
 - The goals are shown but the exact details on how to achieve them are not, and the player is expected to work them out. This technique lets us see whether a player can really work out the game from the context given, and where that breaks down.
 
