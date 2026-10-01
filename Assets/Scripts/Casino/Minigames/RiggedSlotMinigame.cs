@@ -2,9 +2,9 @@
 //
 // Station 3 - EVA's Rigged Slot (~90s). The machine pretends to be random but
 // its middle reel follows a hidden cycle. Read the pattern off the history
-// strip, then call the next symbol four times. A wrong call is logged and the
-// same call is asked for again, so the pattern keeps revealing itself; there
-// is no fail state.
+// strip, then call the next symbol four times. A wrong call counts as a
+// mistake and the same call is asked for again, so the pattern keeps
+// revealing itself.
 //
 // The cycle changes once mid-game ("THE MACHINE SHIFTS"). The second cycle is
 // longer and its second pass swaps one symbol for the eye, so the player
@@ -225,6 +225,7 @@ public class RiggedSlotMinigame : CasinoMinigame
             }
             else
             {
+                Mistake();
                 status.color = MinigameUI.Red;
                 status.text = $"IT WAS {SymbolNames[outcome]}. AGAIN.";
             }

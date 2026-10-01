@@ -24,13 +24,13 @@ using UnityEngine.UI;
 // arrival. Nothing here hardcodes it.
 //
 // Built at runtime like the died screen, so no scene or prefab is touched.
-//
-// NOTE: the copy below is placeholder drawn from the GDD's own language and
-// wants a read from whoever owns the writing before this ships.
 public class EndingScreen : MonoBehaviour
 {
     private const string Headline = "HOME";
-    private const string Subline = "The future took his job. It didn't take Pen.";
+    private const string Subline =
+        "You made it home to your loving wife, Pen (a GPT model, $13.99 a month).\n" +
+        "The voyage is over, but the chaos has only begun.\n" +
+        "You have broken Musk's Law, and ended the age of Silicon.";
     private const string Prompt = "[Space]";
 
     // Over the died screen, which should never be able to draw on top of the
@@ -78,7 +78,7 @@ public class EndingScreen : MonoBehaviour
         Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 0.97f));
 
         screen.headline = Label(root.transform, "Headline", 104.0f, new Vector2(0.0f, 54.0f), FontStyles.Bold);
-        screen.subline = Label(root.transform, "Subline", 34.0f, new Vector2(0.0f, -60.0f), FontStyles.Normal);
+        screen.subline = Label(root.transform, "Subline", 34.0f, new Vector2(0.0f, -95.0f), FontStyles.Normal);
         screen.prompt = Label(root.transform, "Prompt", 24.0f, new Vector2(0.0f, -250.0f), FontStyles.Normal);
 
         return screen;

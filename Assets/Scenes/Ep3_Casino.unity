@@ -889,7 +889,7 @@ MonoBehaviour:
   station3Transform: {fileID: 948150797}
   clearWorldRadius: 3.5
   claritySpeed: 0.4
-  startClarity: 0
+  startClarity: 0.5
   thickenRate: 0.015
   solveBoost: 0.2
   wrongPenalty: 0.1

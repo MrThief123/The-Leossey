@@ -31,6 +31,20 @@ public abstract class CasinoMinigame : MonoBehaviour
     // Size of the content area the host hands over, for layout maths.
     public static readonly Vector2 ContentSize = new Vector2(1440.0f, 730.0f);
 
+    // Mistakes allowed per game before the fog takes Leo. The host then
+    // starts that game over; solved stations are never lost.
+    public const int MaxMistakes = 4;
+
+    public int Mistakes { get; private set; }
+    public bool FoggedOut => Mistakes >= MaxMistakes;
+
+    // A wrong answer: the fog closes in a little for this game.
+    protected void Mistake()
+    {
+        Mistakes++;
+        if (Fog != null) Fog.PulseClarity(-0.2f);
+    }
+
     public abstract void Build(RectTransform root);
     public abstract IEnumerator Play();
 

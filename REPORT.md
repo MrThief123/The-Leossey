@@ -41,7 +41,7 @@ TODO - see specification for details
 
 | Where | Track | Author | License | Source |
 | ----- | ----- | ------ | ------- | ------ |
-| Main menu and pause menu | Sirens in Darkness (first 2.6s of chimes trimmed) | cynicmusic (The Cynic Project) | CC0 | [OpenGameArt](https://opengameart.org/content/sirens-in-darkness) |
+| Main menu | Ethereal Realms, from Ethereal Gospel (Full Soundtrack) | Trevor Lentz | CC-BY-SA 3.0 | [OpenGameArt](https://opengameart.org/content/ethereal-gospel-full-soundtrack) |
 | Ep1 Office | When the Shadows Gather | Tsorthan Grove | CC0 | [OpenGameArt](https://opengameart.org/content/when-the-shadows-gather) |
 | Ep2 Train | Catchy | Spring Spring | CC0 | [OpenGameArt](https://opengameart.org/content/catchy) |
 | Ep3 Casino | Jazz Aug 30 | Alex McCulloch (Pro Sensory) | CC0 | [OpenGameArt](https://opengameart.org/content/jazz-aug-30) |
@@ -53,6 +53,7 @@ TODO - see specification for details
 | Where | Clip | Author / pack | License | Source |
 | ----- | ---- | ------------- | ------- | ------ |
 | Leo's footsteps (all episodes) | footstep_concrete_000 to 004 | Kenney, Impact Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/impact-sounds) |
+| Opening story cards knock (`Audio/Menu/OpeningKnock.mp3`) | Wooden Thud (Mono), arranged into a double knock by the team in AudioMass | Breviceps | CC0 | [Freesound](https://freesound.org/people/Breviceps/sounds/449955/) |
 | Ep4 drone hum | engineCircular_004 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
 | Ep4 drone shatter | explosionCrunch_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |
 | Ep4 wave arrives | forceField_000 | Kenney, Sci-fi Sounds | CC0 | [kenney.nl](https://kenney.nl/assets/sci-fi-sounds) |

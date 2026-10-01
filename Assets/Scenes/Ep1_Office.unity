@@ -3109,17 +3109,6 @@ MonoBehaviour:
   blurSize: 1.5
   blurIterations: 2
   downsample: 2
---- !u!114 &370965411 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8900716755019284871, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &372677954
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4491,7 +4480,6 @@ GameObject:
   - component: {fileID: 502063096}
   - component: {fileID: 502063095}
   - component: {fileID: 502063094}
-  - component: {fileID: 800000030}
   m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
@@ -8398,29 +8386,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c718e56386aee4b41ace9fc269a202f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &800000030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 502063093}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b73e36093303041818a0eb5dc25d99fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HUD
-  objectivePill: {fileID: 811215921}
-  objectiveLabel: {fileID: 999900001}
-  interactPill: {fileID: 1265258765}
-  interactLabel: {fileID: 999900002}
-  titleCard: {fileID: 1016484754}
-  titleLabel: {fileID: 370965411}
-  episodeTitle: EPISODE 1 - OFFICE
-  objective: Find spear pieces
-  accent: {r: 0.8784314, g: 0.2, b: 0.16862746, a: 1}
-  hold: 2
-  fade: 1
 --- !u!1001 &802038718
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8831,11 +8796,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 564b11e19a6641ea8c39927474567355, type: 3}
---- !u!1 &811215921 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3874487417972405842, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &842754228
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10313,28 +10273,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3496989142919310813, guid: 339ad25b38f965d45b64222d38f3eabd, type: 3}
   m_PrefabInstance: {fileID: 5807159807412447613}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &999900001 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3335955216720350005, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &999900002 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7809889095446659813, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1002535669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10412,11 +10350,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
   m_PrefabInstance: {fileID: 412068508}
-  m_PrefabAsset: {fileID: 0}
---- !u!225 &1016484754 stripped
-CanvasGroup:
-  m_CorrespondingSourceObject: {fileID: 776036356244780011, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1022010618 stripped
 Transform:
@@ -12371,11 +12304,6 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
   m_PrefabInstance: {fileID: 1070402978}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1265258765 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3103463856635610112, guid: be4db3cd15cb14ca4b3a8101b55cec99, type: 3}
-  m_PrefabInstance: {fileID: 673750727}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1270749393
 PrefabInstance:

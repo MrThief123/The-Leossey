@@ -8,8 +8,8 @@ public class GameFlow : MonoBehaviour
     // Left empty in StartScene: the main menu has nothing to pause.
     [SerializeField] private GameObject pauseMenu;
 
-    // Menu music while paused.
-    [SerializeField] private AudioSource pauseMusic;
+    // The knock under the opening's story cards. StartScene only.
+    [SerializeField] private AudioSource openingKnock;
 
     private bool isPaused;
 
@@ -17,9 +17,6 @@ public class GameFlow : MonoBehaviour
     {
         // Leaving from the pause menu would otherwise keep the new scene muted.
         AudioListener.pause = false;
-
-        // Keeps playing while everything else is paused. Not saved by Unity, so set here.
-        if (this.pauseMusic != null) this.pauseMusic.ignoreListenerPause = true;
 
         SetPaused(false);
     }
@@ -52,17 +49,16 @@ public class GameFlow : MonoBehaviour
         // input, so it can sit there indefinitely with the game live under it.
         if (this.failing || this.finishing) return;
 
+        // Same for the story cards: skipping from the pause menu keeps the
+        // episode frozen until the next scene loads.
+        if (StoryCard.IsPlaying) return;
+
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
         this.isPaused = paused;
 
-        // Pauses all game music and SFX, then plays the menu track over them.
+        // The pause menu is silent: all game music and SFX stop with it.
         AudioListener.pause = paused;
-        if (this.pauseMusic != null)
-        {
-            if (paused) this.pauseMusic.Play();
-            else this.pauseMusic.Stop();
-        }
     }
 
     public void Resume()
@@ -86,16 +82,37 @@ public class GameFlow : MonoBehaviour
         SceneManager.LoadScene("StartScene");
     }
 
+    // Start plays the opening, then Episode 1's card.
     public void StartGame()
     {
         Time.timeScale = 1.0f;
-        SceneManager.LoadScene("Ep1_Office");
+
+        var pages = new System.Collections.Generic.List<string>(StoryCard.Opening);
+        pages.Add(StoryCard.ChapterFor("Ep1_Office"));
+        StoryCard.Play(pages.ToArray(), () => SceneManager.LoadScene("Ep1_Office"), this.openingKnock);
     }
 
+    // Shows the controls card first. timeScale is left alone until the load,
+    // so an episode paused behind the pause menu stays paused under the card.
     public void LoadEpisode(string sceneName)
     {
-        Time.timeScale = 1.0f;
-        SceneManager.LoadScene(sceneName);
+        StoryCard.Play(new[] { StoryCard.Controls, StoryCard.ChapterFor(sceneName) }, () =>
+        {
+            Time.timeScale = 1.0f;
+            SceneManager.LoadScene(sceneName);
+        });
+    }
+
+    // The next episode's card, then the episode. The finished one is frozen
+    // behind the card so nothing can fail Leo on the way out.
+    private void LoadWithCard(string sceneName)
+    {
+        Time.timeScale = 0.0f;
+        StoryCard.Play(new[] { StoryCard.ChapterFor(sceneName) }, () =>
+        {
+            Time.timeScale = 1.0f;
+            SceneManager.LoadScene(sceneName);
+        });
     }
 
     // Called by episode owners when their chapter is finished.
@@ -108,15 +125,15 @@ public class GameFlow : MonoBehaviour
         switch (currentScene)
         {
             case "Ep1_Office":
-                SceneManager.LoadScene("Ep2_Train");
+                LoadWithCard("Ep2_Train");
                 break;
 
             case "Ep2_Train":
-                SceneManager.LoadScene("Ep3_Casino");
+                LoadWithCard("Ep3_Casino");
                 break;
 
             case "Ep3_Casino":
-                SceneManager.LoadScene("Ep4_House");
+                LoadWithCard("Ep4_House");
                 break;
 
             // Ep4 is the last episode. The reunion card plays, then the run
@@ -167,6 +184,7 @@ public class GameFlow : MonoBehaviour
     {
         this.failing = false;
         Time.timeScale = 1.0f;
+        HUD.SkipNextIntro = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
