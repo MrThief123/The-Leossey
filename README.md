@@ -218,14 +218,16 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 Controls stay identical across all four episodes
 
 
-| Input              | Action         | Notes                                                                                                      |
-| ------------------ | -------------- | ---------------------------------------------------------------------------------------------------------- |
-| WASD / Arrow keys  | Move Leo       | 2.5D movement along the room's walkable plane                                                              |
-| Left click / Space | Interact / Use | Context-sensitive: pick up / throw a spear piece, pull a lever, play a casino game, punch a drone. |
-| Esc                | Pause menu     | Includes the skip-to-episode tutor menu (see User Interface).                                              |
+| Input                  | Action           | Notes                                                                                                      |
+| ---------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| WASD / Arrow keys      | Move Leo         | 2.5D movement along the room's walkable plane. Spear pieces are picked up by walking over them.             |
+| Space / E / Left click | Interact / Use   | Context-sensitive: open a casino game, punch a drone. Throwing the spear and holding a train door open take Space or E. |
+| Space / Enter          | Continue         | Advances the story cards.                                                                                   |
+| Esc                    | Pause menu       | Includes the skip-to-episode tutor menu and volume sliders (see User Interface).                           |
+| Casino game keys       | Play a game      | Shell game `1`–`3`; blackjack `H` hit, `S` stand, `Space` next hand; slot machine `Space` pull, `1`–`5` predict; `Q` walks away. Each game shows its keys on its hint bar. |
 
 
-Every mechanic in *The Leossey* is reachable with move & interact. Same inputs across episodes so we do not invent new controls per chapter (see Possible Challenges).
+Outside the casino games, every mechanic in *The Leossey* is reachable with move & interact. Same inputs across episodes so we do not invent new controls per chapter (see Possible Challenges); the casino games are the one place with their own keys, and they are always shown on screen.
 
 ### Progression
 
@@ -518,7 +520,7 @@ No health bar/score HUD — failure is binary per episode (caught/grabbed/out of
 | -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Main menu            | Game launch                 | Start, Skip-to-Episode, Quit                                                                                                                                                  |
 | Skip-to-Episode menu | Main menu, or pause menu    | Direct entry into Office / Train / Casino / House — required so a tutor can review all content inside the 10-minute mark without a full playthrough (see Possible Challenges) |
-| Pause menu           | In-episode, Esc/pause input | Resume, Skip-to-Episode, Quit to main menu                                                                                                                                    |
+| Pause menu           | In-episode, Esc/pause input | Resume, Skip-to-Episode, Master / Music / SFX volume sliders (saved between scenes), Quit to main menu. All game audio pauses while it is open.                              |
 
 
 ### Wireframes
@@ -604,7 +606,7 @@ Low-fi structural renders. Full interactive version: [ui-wireframes.html](https:
 ### Timeline
 
 
-| Deliverable                               | Owner      | W6 (now–30 Aug) | W7 (31 Aug–6 Sep) | W8 (7–13 Sep) | W9 (14–20 Sep) | P2 (21 Sep–3 Nov) |
+| Deliverable                               | Owner      | W6 (now–30 Aug) | W7 (31 Aug–6 Sep) | W8 (7–13 Sep) | W9 (14–20 Sep) | P2 (21 Sep–4 Nov) |
 | ----------------------------------------- | ---------- | --------------- | ----------------- | ------------- | -------------- | ----------------- |
 | GDD sections                              | All        | ████            | ██                |               |                |                   |
 | GDD assembly + **M2 submit (6 Sep)**      | Ishan      |                 | ████              |               |                |                   |
@@ -614,8 +616,8 @@ Low-fi structural renders. Full interactive version: [ui-wireframes.html](https:
 | Peer evaluation **(20 Sep)**              | All        |                 |                   |               | █              |                   |
 | Full game + user testing                  | All        |                 |                   |               | ██             | ████              |
 | **P2 eval demo (9 Oct)**                  | All        |                 |                   |               |                | █                 |
-| **P2 gameplay video (18 Oct)**            | All        |                 |                   |               |                | █                 |
-| **P2 final prototype + report (3 Nov)**   | All        |                 |                   |               |                | ████              |
+| **P2 gameplay video (16 Oct)**            | All        |                 |                   |               |                | █                 |
+| **P2 final prototype + report (4 Nov)**   | All        |                 |                   |               |                | ████              |
 
 
 `████` = primary focus that week. Dates match LMS deadlines and our [Linear board](https://linear.app/graphicsinteractions).
