@@ -51,6 +51,13 @@ public class StoryCard : MonoBehaviour
         "Men have spent 10 years on voyages - can you make it home in ten minutes?"
     };
 
+    // Mid-Episode 1, once the camera is destroyed, before the walk to the
+    // train station.
+    public static readonly string JourneyBegins =
+        Heading("THE JOURNEY BEGINS") +
+        "After escaping from the office, Leo stumbles to the train station.\n" +
+        "But his voyage home has only just begun.";
+
     // One card before each episode, whichever way the player arrives.
     public static string ChapterFor(string sceneName)
     {
