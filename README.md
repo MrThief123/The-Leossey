@@ -25,7 +25,7 @@
 
 ### Core Concept
 
-*The Leossey* is a short 2.5D game: an employee gets laid off from their job in 2177, in the city of Mythica, and must journey back home to their AI wife **Pen**, after they retaliate against their company. Play starts when the player crashes his car near the dark, empty office tower he used to work in, and follows the player through 4 chapters, a darkened office building, a train, a casino, and a battle at home, in ten minutes of gameplay.
+*The Leossey* is a short 2.5D game: an employee gets laid off from their job in 2177, in the city of Mythica, and must journey back home to their AI wife **Pen**, after they retaliate against their company. Play starts inside the dark, empty office tower he used to work in, and follows the player through 4 chapters, a darkened office building, a train, a casino, and a battle at home, in ten minutes of gameplay.
 
 The city seeks to find and kill Leo for his actions. The obstacles and enemies are a modern retelling of the Odyssey, cameras for cyclopses, ads for sirens, drones for suitors, casinos for lotus flowers. A simple win state exists throughout the game - get back to your wife.
 
@@ -83,7 +83,7 @@ The game is a modern retelling of the Odyssey, set in an AI future where technol
 
 ### How the story unfolds
 
-The story runs linearly. A short text scrawl opens the story and sets the scene, then three stills, then four playable chapters. These chapters bring him to his house, with a short closing of the reunion with his wife. Failure by death resets the character within the chapter, it has no bearing on the overall story.
+The story runs linearly. A short text scrawl opens the story and sets the scene, then two stills, then four playable chapters. These chapters bring him to his house, with a short closing of the reunion with his wife. Failure by death resets the character within the chapter, it has no bearing on the overall story.
 
 The scrawl is title-card copy over black, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image. No separate firing illustration.
 
@@ -91,12 +91,11 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | --- | ------ | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 1   | Office | ![Office](Images/still-01-office.jpg) | Leo at his workstation. The room is ordinary; the systems are all AI.                           |
 | 2   | Desk   | ![Desk](Images/still-03-desk.png)     | He clears the desk before plugging in a USB marked **Virus** into his computer.                 |
-| 3   | Drive  | ![Drive](Images/still-04-drive.jpg)   | He drives toward home, and Pen. The company has realized what he has done and wants to hunt him down. |
 
 
-> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the drive home, the crash). The full scrawl-and-stills cutscene replaces them for the final build. Likewise, the reunion with Pen is an ending text card over the closing music in M1; the reunion cinematic comes with the final build.*
+> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the company hunting him). The full scrawl-and-stills cutscene replaces them for the final build. Likewise, the reunion with Pen is an ending text card over the closing music in M1; the reunion cinematic comes with the final build.*
 
-These three stills plus the scrawl set the scene. From this point, the car crash triggers the gameplay: fleeing the company, Leo crashes near the dark office tower he used to work in, and has to duck inside, straight into the same building, and the same camera network, that watched over the job he just lost.
+These two stills plus the scrawl set the scene. Gameplay starts with Leo still inside the dark office tower he used to work in, now powered down for the night, with the company hunting him through the same camera network that watched over the job he just lost.
 
 From there, the story continues along the voyage:
 
@@ -111,16 +110,14 @@ There is one win: he gets home to his AI wife, Pen.
 ```mermaid
 flowchart TD
   skip["Skip-to-episode menu<br/>tutor / 10-minute path"]
-  stills["Cinematic: text scrawl, then stills<br/>office, desk, drive"]
-  crash["Cinematic: crash outside the old office tower"]
+  stills["Cinematic: text scrawl, then stills<br/>office, desk"]
   office["Playable: Episode 1 Office<br/>flashlight, spear, giant camera"]
   station["Playable: transit line<br/>boards the train"]
   train["Playable: Episode 2 Train<br/>phone-grabbers and billboards"]
   casino["Playable: Episode 3 Casino<br/>EVA lure and game-fog"]
-  street["Playable: street to the house"]
   house["Playable: closing House<br/>enforcement drones"]
   reunion["Cinematic: reunion with Pen"]
-  stills --> crash --> office --> station --> train --> casino --> street --> house --> reunion
+  stills --> office --> station --> train --> casino --> house --> reunion
   skip -.-> office
   skip -.-> train
   skip -.-> casino
@@ -240,7 +237,7 @@ Each of the four episodes gates progress behind one clear, escalating challenge.
 
 | Episode / Segment           | Target Length | Player Progression / What the Player Is Doing                                                                                                                         | Main Challenge                                                                                                                                    | Difficulty / Pressure Increase                                                                                                                                                   |
 | --------------------------- | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Opening scrawl + stills** |          ~45s | Title-card copy, then office / desk / drive. Not playable.                                                                                                            | —                                                                                                                                                 | —                                                                                                                                                                                |
+| **Opening scrawl + stills** |          ~45s | Title-card copy, then office / desk. Not playable.                                                                                                                  | —                                                                                                                                                 | —                                                                                                                                                                                |
 | **1 — Office**              |        ~3 min | Find four scattered spear pieces made from office scrap, assemble the spear, and destroy the Camera-Cyclops built into the building's security hub to open the exit. | Navigate the darkened office floor while avoiding the camera's sweeping vision cone; once the spear is assembled, throw it to destroy the camera. | Limited visibility from a flashlight and flickering emergency lighting, with increasing risk of detection by the camera.                                                         |
 | **Transit**                 |          ~20s | Walk from the office exit to the platform and board the train. No combat.                                                                                             | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
 | **2 — Train**               |        ~2 min | Move through the train carriages and reach the front before time runs out.                                                                                            | Weave past phone-obsessed passengers; a single grab restarts the episode.                                                                          | More passengers and narrower gaps toward the front, against a 90-second clock.                                                                                                   |
@@ -343,7 +340,7 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
   <img src="Images/office-floorplan.jpg" alt="Episode 1 office floor plan, top-down sketch" width="1000">
 </div>
 
-*Episode 1, top-down. Leo enters at the crash site (left) through the smashed lobby window and has one main corridor to travel. The two side offices off that corridor are the spear-piece pockets; the other pieces sit in the cubicle rows, which double as cover from the camera's sweep. The camera hub occupies the far end and its vision cone sweeps back down the corridor, so the corridor is both the only route and the only exposure. The exit stairwell down to transit sits beyond the hub and only unlocks when the lens is destroyed — the player can see the way out long before they can use it.*
+*Episode 1, top-down. Leo starts in the lobby (left) and has one main corridor to travel. The two side offices off that corridor are the spear-piece pockets; the other pieces sit in the cubicle rows, which double as cover from the camera's sweep. The camera hub occupies the far end and its vision cone sweeps back down the corridor, so the corridor is both the only route and the only exposure. The exit out to the train station sits beyond the hub and only unlocks when the lens is destroyed — the player can see the way out long before they can use it.*
 
 #### Episode 3 — Casino ring
 
@@ -351,7 +348,7 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
   <img src="Images/casino-floorplan.jpg" alt="Episode 3 casino ring layout, top-down sketch" width="900">
 </div>
 
-*Episode 3, top-down. EVA holds the centre dais and the three match stations sit on a ring around her, so every walk between stations passes her lure. Clearing a station rolls the mind-fog back within a radius (dashed circles), which is why the three are spaced rather than clustered: the cleared pockets never quite join up until all three are done. One entrance, one exit, and the exit stays locked until 3/3.*
+*Episode 3, top-down. EVA holds the centre dais and the three game stations (shell game, blackjack, rigged slot) sit on a ring around her, played in order, so every walk between stations passes her lure. Winning a game rolls the mind-fog back within a radius (dashed circles), which is why the three are spaced rather than clustered: the cleared pockets never quite join up until all three are done. One entrance, one exit, and the exit stays locked until 3/3.*
 
 #### Episode 4 — House doorstep arena
 
@@ -363,8 +360,8 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
 
 | Episode                 | Space                                                                                | Critical path                                                                       | Width of play space                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **1 — Office**          | Dark, powered-down office building at night, entered from the car crash site outside | Explore → find spear pieces → assemble → throw at camera → building exit opens      | Narrow cubicle rows and side offices as branching pockets for spear pieces off a main corridor |
-| **Transit**             | Short connector — stairwell/lobby down from the office into a train station          | Walk to platform → board train (~20s). Not a chapter.                               | Linear, single corridor, no combat                                                             |
+| **1 — Office**          | Dark, powered-down office building at night; Leo starts inside, in the lobby          | Explore → find spear pieces → assemble → throw at camera → building exit opens      | Narrow cubicle rows and side offices as branching pockets for spear pieces off a main corridor |
+| **Transit**             | Short connector — out of the office to the train station platform                    | Walk to platform → board train (~20s). Not a chapter.                               | Linear, single corridor, no combat                                                             |
 | **2 — Train**           | Moving train carriages, windows show a passing holographic-billboard cityscape       | Enter rear carriage → move car-to-car toward the front, dodging grabbing passengers | Long linear strip, carriage-by-carriage gating                                                 |
 | **3 — Casino**          | Casino floor: **three** game stations on a ring — shell game, dealer's deck, slot machine — with EVA centred on the dais | Accept EVA's invite → win all three games → mind-fog rolls back → single exit opens | Semi-open floor, one entrance and one exit, the exit gated by the three stations               |
 | **4 — House (closing)** | Street approach to the house, then the house doorstep/interior                       | Three waves (3, then 5, then 10 drones) → reunion cinematic                         | Larger fenced doorstep arena broken up by solid cover (car, crates, planters) to kite drones around; still a clear-out, not a boss arena |
@@ -372,7 +369,7 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
 
 ```mermaid
 flowchart LR
-  office["Office\n(cubicles, branching pockets)"] --> transit["Transit\n(linear connector)"] --> train["Train\n(carriage-by-carriage)"] --> casino["Casino\n(ring of stations)"] --> street["Street"] --> house["House\n(doorstep arena)"]
+  office["Office\n(cubicles, branching pockets)"] --> transit["Transit\n(linear connector)"] --> train["Train\n(carriage-by-carriage)"] --> casino["Casino\n(ring of stations)"] --> house["House\n(doorstep arena)"]
 ```
 
 
@@ -383,7 +380,7 @@ flowchart LR
 | Episode | Key objects                                                               | Behaviour                                                                                                                   |
 | ------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Office  | Four spear piece pickups, assembled spear, the camera hub (Cyclops) | Pickups trigger on overlap and the last one assembles the spear; the spear flies straight into the lens when thrown in range; the hub is destroyed on hit and the exit unlocks. The camera's vision cone is the only fail volume — it resets the episode when Leo is caught in the red cone. |
-| Transit | Office stairwell door, platform, train doors                              | Set dressing on a ~20-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
+| Transit | Office exit, station platform, parked trains                              | Set dressing on a ~20-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
 | Train   | Grabbing passengers (**a fail volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then the episode restarts. **The 90-second timer is the other way to fail.** The billboards outside the windows are non-interactive background — they are the surface-shader showcase (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
 | Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** on the centre dais          | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
 | House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; last drone of wave 3 triggers the reunion cinematic. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
@@ -526,7 +523,7 @@ No health bar/score HUD — failure is binary per episode (caught/grabbed/out of
 
 ### Wireframes
 
-Low-fi structural renders. Full interactive version: [docs/wireframes/ui-wireframes.html](docs/wireframes/ui-wireframes.html).
+Low-fi structural renders. Full interactive version: [ui-wireframes.html](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/wireframes/ui-wireframes.html) (in the Project 1 repo).
 
 
 | Main Menu                                              | In-Episode HUD                             |
@@ -704,13 +701,12 @@ Every use of an AI tool **in producing this document** is itemised below, per th
 | --------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Possible Challenges section | ChatGPT | Reformatting a team-written list of risks into a cohesive Markdown table. The content — every risk and every mitigation — was authored by the team; the tool only restructured the existing list into table form and did not add, remove or reword any risk. |
 | Mermaid diagrams (Story flow, Core Loop, Levels connectivity) | Claude (Cursor chat) | Turned the team's locked chapter order and per-episode challenge loops into Mermaid flowchart markdown. Episode list and mechanics were already decided in Story / Gameplay; the tool only wrote the diagram syntax. Prompt: *"Turn this chapter order into Mermaid flowchart markdown."* |
-| User Interface — wireframes (`Images/wireframe-*.png`) | Claude Opus 5 | The UI structure — which screens exist, what is on each, the paper-and-ink aesthetic — is the team's design, written up in *User Interface*. AI was used only to write `docs/wireframes/render_wireframes.py`, which screenshots the wireframe frames out of `docs/wireframes/ui-wireframes.html` so the PNGs cannot drift from the interactive version. Not an image generator — the script is in the repo. |
-| Episode Layouts — `Images/office-floorplan.jpg`, `Images/casino-floorplan.jpg` | Claude Opus 5, rendering through Matplotlib | The two layouts are team design decisions, taken from the locked Levels and Gameplay text (corridor + two spear-piece pockets + camera hub at the far end; EVA centred with three stations on a ring, one exit). AI was used only to draw them: it wrote the plotting script, which renders both sketches deterministically. Not an image generator — no AI-generated pixels, and the script is in the repo. Prompt: *"Draw a paper-style top-down sketch of Episode 1: crash site at one end, main corridor, two side offices as spear-piece pockets, camera hub at the far end, exit beyond it. Then a second sketch of the casino ring: EVA centre, three stations, one exit."* |
+| User Interface — wireframes (`Images/wireframe-*.png`) | Claude Opus 5 | The UI structure — which screens exist, what is on each, the paper-and-ink aesthetic — is the team's design, written up in *User Interface*. AI was used only to write [`render_wireframes.py`](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/wireframes/render_wireframes.py), which screenshots the wireframe frames out of [`ui-wireframes.html`](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/wireframes/ui-wireframes.html) so the PNGs cannot drift from the interactive version. Not an image generator — the script and page are in the Project 1 repo. |
+| Episode Layouts — `Images/office-floorplan.jpg`, `Images/casino-floorplan.jpg`, `Images/house-floorplan.jpg` | Claude Opus 5, rendering through Matplotlib; updated with Claude Opus 5.5 (Claude Code) | The layouts are team design decisions, taken from the locked Levels and Gameplay text (corridor + spear-piece pockets + camera hub at the far end; EVA centred with three stations on a ring, one exit; fenced doorstep arena with cover). AI was used only to draw them: it wrote the [plotting script](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/floorplans/make_floorplans.py), which renders the sketches deterministically. Not an image generator — no AI-generated pixels, and the script is in the Project 1 repo. For M1, Claude Code edited a local copy of that script so the office and casino sketches match the build (Leo starts in the lobby, four spear pieces, exit to the train station; the three shipped casino games and the four-mistake rule) and re-rendered them; the House sketch is unchanged. Prompt: *"Draw a paper-style top-down sketch of Episode 1: crash site at one end, main corridor, two side offices as spear-piece pockets, camera hub at the far end, exit beyond it. Then a second sketch of the casino ring: EVA centre, three stations, one exit."* |
 | Art and Audio — *Art Style* and *Sound and Music* subsections | Claude Opus 5 (Claude Code) | Drafted the prose for these two subsections from decisions the team had already locked elsewhere in this GDD: the per-episode light colours stated in *User Interface*, the low-poly / smooth-shaded style target stated in *Assets*, and the team-written per-episode list of sound events. The tool proposed the palette hex values and the shape-language wording; both were reviewed and confirmed by the team before commit. Also used to check this GDD against the project specification and list defects to fix. No design decision originated with the tool. |
 | Story Stills | MetaAI | Generating Images for intro exposition story beats |
 | Story still 1 — office (`Images/still-01-office.jpg`) | MetaAI | Initial Prompt:  New Scene, opening game exposition 2D comic panel: LEO (from the reference) at his workstation at his office. A seemingly completely regular beige cubicle office. except all the other coworkers are AI, he works as a data janitor. |
 | Story still 2 — desk / USB (`Images/still-03-desk.png`) | MetaAI | Used for initial generation but had to be further edited with Canva. Prompt (same message thread as first still): LEO inserting a black plain USB, make his expression such that he is looking over his shoulder / trying to be sneaky. keep all else constant. |
-| Story still 3 — drive home (`Images/still-04-drive.jpg`) | MetaAI | Prompt: New Scene: LEO is driving toward home, and Pen in his flying car. The company has realized what he has done, is actively hunting him down with drones |
 | Leo concept art (`Images/concept-leo.png`) | MetaAI | Prompt: I am creating concept art for a game design document, main character: LEO, Human salaryman white shirt tucked into green pants, red tie, brown breifcase, he's crouched behind a box hiding from lights/machines. setting: Dystopian cyberpunk world surveillance state. |
 | Pen concept art (`Images/concept-pen.png`) | MetaAI | Prompt:  New Concept: PEN Leo's AI Girlfriend/wife waiting for him at home. Domestic AI embodied at the house: warm, still, waiting. relationship to leo: Partner. Sincere. The only goal of the game. red dress, bob cut, hologram. include smaller icons / holograms of her that could be included in other levels, on leo's watch, or in his car. She talks to LEO and it appears in on screen pink text |
 | The Camera / Cyclops concept art (`Images/concept-camera.jpg`) | MetaAI | Prompt: Concept art for new character: The Camera (Cyclops). A giant surveillance lens in a dystopian shut down office (backrooms esque). Motivation: Watch, detain, keep the Leo Trapped. Destroying it with an assembled spear is how Leo beats Episode 1. the camera casts an arcing red spotlight, if LEO is caught by it he loses the level. setting: dark room lit only by Leo's torch |

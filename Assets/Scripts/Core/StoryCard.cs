@@ -10,9 +10,9 @@ using UnityEngine.UI;
 // Plain text cards that tell the story between Start and Episode 1.
 //
 // Stand-in for the evaluation build: the GDD's opening is a text scrawl over
-// three stills, which replaces this for the final build. Until then the
-// player still gets the setup -- fired by the AI, the virus, the drive home,
-// the crash -- before being dropped into the dark office.
+// two stills, which replaces this for the final build. Until then the
+// player still gets the setup -- fired by the AI, the virus, the company
+// hunting him -- before being dropped into the dark office.
 //
 // Built at runtime like the died and ending screens, so no scene or prefab
 // is touched. It survives the scene load so the last card can fade out over
