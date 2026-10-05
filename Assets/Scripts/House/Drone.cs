@@ -106,6 +106,8 @@ public class Drone : MonoBehaviour, IInteractable
     {
         this.Punched?.Invoke(this);
 
+        if (this.leo != null) this.leo.GetComponent<PlayerController>().Punch(transform.position);
+
         if (this.shatterPrefab != null)
         {
             Instantiate(this.shatterPrefab, transform.position, Quaternion.identity);
