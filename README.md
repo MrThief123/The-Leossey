@@ -221,7 +221,7 @@ Controls stay identical across all four episodes
 | Input                  | Action           | Notes                                                                                                      |
 | ---------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | WASD / Arrow keys      | Move Leo         | 2.5D movement along the room's walkable plane. Spear pieces are picked up by walking over them.             |
-| Space / E / Left click | Interact / Use   | Context-sensitive: open a casino game, punch a drone. Throwing the spear and holding a train door open take Space or E. |
+| Space / E / Left click | Interact / Use   | Context-sensitive: throw the spear at the camera, hold to open a train carriage door, open a casino game, punch a drone. |
 | Space / Enter          | Continue         | Advances the story cards.                                                                                   |
 | Esc                    | Pause menu       | Includes the skip-to-episode tutor menu and volume sliders (see User Interface).                           |
 | Casino game keys       | Play a game      | Shell game `1`–`3`; blackjack `H` hit, `S` stand, `Space` next hand; slot machine `Space` pull, `1`–`5` predict; `Q` walks away. Each game shows its keys on its hint bar. |
@@ -518,7 +518,7 @@ No health bar/score HUD — failure is binary per episode (caught/grabbed/out of
 
 | Menu                 | Access                      | Contents                                                                                                                                                                      |
 | -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Main menu            | Game launch                 | Start, Skip-to-Episode, Quit                                                                                                                                                  |
+| Main menu            | Game launch                 | Start, Skip-to-Episode, Quit (desktop and editor only; hidden in the browser build, where quitting does nothing)                                                             |
 | Skip-to-Episode menu | Main menu, or pause menu    | Direct entry into Office / Train / Casino / House — required so a tutor can review all content inside the 10-minute mark without a full playthrough (see Possible Challenges) |
 | Pause menu           | In-episode, Esc/pause input | Resume, Skip-to-Episode, Master / Music / SFX volume sliders (saved between scenes), Quit to main menu. All game audio pauses while it is open.                              |
 

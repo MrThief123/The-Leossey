@@ -98,7 +98,7 @@ public class Drone : MonoBehaviour, IInteractable
 
         // This is a fail, not a kill, so don't let DroneWaves count it.
         this.Punched = null;
-        if (this.flow != null) this.flow.RestartEpisode();
+        if (this.flow != null) this.flow.RestartEpisode("A drone caught you.");
     }
 
     // Called by PlayerController on the interact press.

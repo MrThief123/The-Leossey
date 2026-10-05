@@ -24,7 +24,7 @@ public class StoryCard : MonoBehaviour
     public const string Controls =
         "CONTROLS\n" +
         "Move - WASD / Arrow keys\n" +
-        "Interact / Use - Space\n" +
+        "Interact / Use - Space / E / Left click\n" +
         "Pause - Esc";
 
     // The opening: the GDD's setup (fired by the AI, the virus, the chase)
