@@ -50,6 +50,8 @@ MonoBehaviour:
   closeSpeed: 110
   detectionRadius: 2
   playerTag: Player
+  openClip: {fileID: 8300000, guid: 82d7b31fdb4374b5d8ed940a98373768, type: 3}
+  closeClip: {fileID: 8300000, guid: 709522d6608774cbdb4cfd5f0682819f, type: 3}
 --- !u!1001 &6896336727340659660
 PrefabInstance:
   m_ObjectHideFlags: 0

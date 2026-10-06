@@ -24,14 +24,27 @@ public class SwingDoor : MonoBehaviour
     [SerializeField] private float detectionRadius = 1.8f;
     [SerializeField] private string playerTag = "Player";
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip openClip;
+    [SerializeField] private AudioClip closeClip;
+
     private Quaternion closedRotation;
     private float currentAngle;
     private float targetAngle;
     private Transform player;
+    private AudioSource audioSource;
 
     private void Start()
     {
         this.closedRotation = transform.localRotation;
+
+        this.audioSource = GetComponent<AudioSource>();
+        if (this.audioSource == null)
+        {
+            this.audioSource = gameObject.AddComponent<AudioSource>();
+            this.audioSource.playOnAwake = false;
+            this.audioSource.spatialBlend = 1.0f;
+        }
     }
 
     private void Update()
@@ -58,8 +71,29 @@ public class SwingDoor : MonoBehaviour
             this.targetAngle = 0.0f;
         }
 
+        // currentAngle, not targetAngle, drives the sounds: that's what
+        // actually leaves/reaches the closed pose, so a sound fires exactly
+        // once per swing even if the player loiters at the detection edge.
+        var wasClosed = Mathf.Approximately(this.currentAngle, 0.0f);
+
+        if (wasClosed && this.targetAngle != 0.0f)
+        {
+            this.PlayClip(this.openClip);
+        }
+
         var speed = this.targetAngle == 0.0f ? this.closeSpeed : this.openSpeed;
         this.currentAngle = Mathf.MoveTowards(this.currentAngle, this.targetAngle, speed * Time.deltaTime);
         transform.localRotation = this.closedRotation * Quaternion.Euler(0.0f, this.currentAngle, 0.0f);
+
+        if (!wasClosed && Mathf.Approximately(this.currentAngle, 0.0f))
+        {
+            this.PlayClip(this.closeClip);
+        }
+    }
+
+    private void PlayClip(AudioClip clip)
+    {
+        if (clip == null || this.audioSource == null) return;
+        this.audioSource.PlayOneShot(clip);
     }
 }
