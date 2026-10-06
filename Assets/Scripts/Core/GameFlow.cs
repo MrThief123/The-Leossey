@@ -11,12 +11,18 @@ public class GameFlow : MonoBehaviour
     // The knock under the opening's story cards. StartScene only.
     [SerializeField] private AudioSource openingKnock;
 
+    // Main menu Quit. Hidden in the browser, where Application.Quit does nothing.
+    [SerializeField] private GameObject quitButton;
+
     private bool isPaused;
 
     private void Awake()
     {
         // Leaving from the pause menu would otherwise keep the new scene muted.
         AudioListener.pause = false;
+
+        if (this.quitButton != null && Application.platform == RuntimePlatform.WebGLPlayer)
+            this.quitButton.SetActive(false);
 
         SetPaused(false);
     }

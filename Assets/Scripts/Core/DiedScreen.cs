@@ -124,8 +124,8 @@ public class DiedScreen : MonoBehaviour
         this.headline.color = HUD.Accent;
 
         this.subline.text = string.IsNullOrEmpty(reason)
-            ? "Restarting the episode. You keep everything."
-            : $"{reason}\nRestarting the episode. You keep everything.";
+            ? "Restarting the episode."
+            : $"{reason}\nRestarting the episode.";
         this.subline.color = new Color(0.86f, 0.88f, 0.91f, 1.0f);
 
         // Freeze the world for the beat. Without this the timer keeps ticking

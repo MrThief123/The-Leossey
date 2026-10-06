@@ -76,14 +76,15 @@ public class OfficeCyclops : MonoBehaviour
         if (InCone() && CanSee())
         {
             this.over = true;
-            if (this.flow != null) this.flow.RestartEpisode();
+            if (this.flow != null) this.flow.RestartEpisode("The camera saw you.");
         }
     }
 
     private static bool ThrowPressed()
     {
         var keyboard = Keyboard.current;
-        return keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame);
+        var clicked = Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+        return clicked || (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame));
     }
 
     private Vector3 Chest => this.player.position + Vector3.up * 1.0f;
@@ -149,7 +150,14 @@ public class OfficeCyclops : MonoBehaviour
         if (this.coneLight != null) this.coneLight.enabled = false;
         if (this.exitMarker != null) this.exitMarker.SetActive(true);
 
-        HUD.SetObjective("Camera destroyed - reach the exit");
+        // The eye is down: one card for the walk out, frozen so nothing moves
+        // behind it, then the objective points at the platform.
+        Time.timeScale = 0.0f;
+        StoryCard.Play(new[] { StoryCard.JourneyBegins }, () =>
+        {
+            Time.timeScale = 1.0f;
+            HUD.SetObjective("Reach the train station");
+        });
     }
 
     private void CheckExit()

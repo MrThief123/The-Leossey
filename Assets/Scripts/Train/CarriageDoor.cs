@@ -69,9 +69,10 @@ public class CarriageDoor : MonoBehaviour, IInteractable
         var near = offset.sqrMagnitude <= this.reach * this.reach;
         var keyboard = Keyboard.current;
 
+        var clicking = Mouse.current != null && Mouse.current.leftButton.isPressed;
+
         var holding = near
-            && keyboard != null
-            && (keyboard.spaceKey.isPressed || keyboard.eKey.isPressed)
+            && (clicking || (keyboard != null && (keyboard.spaceKey.isPressed || keyboard.eKey.isPressed)))
             // Being dragged away by a passenger is not opening a door. This is
             // also what stops the struggle mash from opening doors for free.
             && (this.leo == null || !this.leo.Held);

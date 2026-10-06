@@ -10,9 +10,9 @@ using UnityEngine.UI;
 // Plain text cards that tell the story between Start and Episode 1.
 //
 // Stand-in for the evaluation build: the GDD's opening is a text scrawl over
-// three stills, which replaces this for the final build. Until then the
-// player still gets the setup -- fired by the AI, the virus, the drive home,
-// the crash -- before being dropped into the dark office.
+// two stills, which replaces this for the final build. Until then the
+// player still gets the setup -- fired by the AI, the virus, the company
+// hunting him -- before being dropped into the dark office.
 //
 // Built at runtime like the died and ending screens, so no scene or prefab
 // is touched. It survives the scene load so the last card can fade out over
@@ -24,7 +24,7 @@ public class StoryCard : MonoBehaviour
     public const string Controls =
         "CONTROLS\n" +
         "Move - WASD / Arrow keys\n" +
-        "Interact / Use - Space\n" +
+        "Interact / Use - Space / E / Left click\n" +
         "Pause - Esc";
 
     // The opening: the GDD's setup (fired by the AI, the virus, the chase)
@@ -50,6 +50,13 @@ public class StoryCard : MonoBehaviour
         Heading("DEFY THE OVERLORDS") +
         "Men have spent 10 years on voyages - can you make it home in ten minutes?"
     };
+
+    // Mid-Episode 1, once the camera is destroyed, before the walk to the
+    // train station.
+    public static readonly string JourneyBegins =
+        Heading("THE JOURNEY BEGINS") +
+        "After escaping from the office, Leo stumbles to the train station.\n" +
+        "But his voyage home has only just begun.";
 
     // One card before each episode, whichever way the player arrives.
     public static string ChapterFor(string sceneName)
