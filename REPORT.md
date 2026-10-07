@@ -77,7 +77,68 @@ TODO — Ishan.
 
 ### Participants
 
-TODO — Shweth.
+**Who we are looking for**
+
+We are recruiting to the audience named in the GDD: student players aged roughly **18–25 who play short indie and narrative games**, and who enjoy stories and puzzles. Familiarity with the Odyssey or an interest in AI is a bonus rather than a requirement, since the game has to stand up for a player who brings neither.
+
+**Ten participants, in two separate groups of five**
+
+- Five for think aloud, five for the questionnaire, with **nobody doing both**.
+- This is deliberate rather than a scheduling accident. What we are testing is whether a *first-time* player can work the game out from the context it gives them. Someone who has already played once is no longer a first-time player, so running the same person through both techniques would destroy the thing the think aloud is for, and would quietly flatter the questionnaire results as well.
+- It also keeps the two data sets independent: the questionnaire group plays unobserved, so it acts as a check on how much the think-aloud instruction changed the way people played.
+
+**Who we exclude**
+
+- **Team members.** We know where everything is and cannot un-know it.
+- **Anyone who has already played a build, read the GDD, or seen the gameplay video.** Again, no longer a first-time player.
+- No exclusion on gaming experience. We want a spread from people who play a lot to people who play occasionally, because the GDD assumes some familiarity with short indie games but the game still has to be learnable without it.
+
+**A bias we are aware of**
+
+Part of our reach is other computing students, who are the easiest people for us to find on campus. They read interfaces differently from a general player — they are more willing to experiment with controls and more forgiving of rough edges. To stop that skewing the results we are **capping computing students at roughly half of each group** and filling the rest from non-computing friends, housemates and university club channels. Where a participant is a computing student we note it, so we can check during analysis whether their feedback diverges from the rest.
+
+**Practical requirements**
+
+Participants need a laptop with a current browser that runs the WebGL build, and a keyboard, since the game is keyboard-only. For the think-aloud sessions we confirm the build loads on their machine before the session proper begins, so that setup problems do not eat into the play time or get recorded as gameplay issues.
+
+**Consent and recording**
+
+Think-aloud sessions are captured as written notes **plus an audio recording**, which the lecture notes is the capture method best suited to think aloud, and which lets us quote participants accurately in the Evaluation Report rather than relying on paraphrase. Before each session we tell the participant that the audio is recorded and transcribed, what it will be used for, and that they can stop at any point or ask us to stop recording. We take their consent explicitly and do not begin until we have it. Recordings and transcripts are used only for this subject and are deleted after the final submission. Questionnaire responses are collected without names.
+
+### Recruitment
+
+**Where we find people**
+
+| Channel | Who it reaches | Why we use it |
+| ------- | -------------- | ------------- |
+| Friends and housemates | Mixed disciplines, 18–25 | Fastest to book and most likely to show up to a scheduled slot |
+| COMP30019 and other computing students | Student players on campus | Easy to reach in person, but capped at about half of each group for the bias reason above |
+| University club group chats | Non-computing students who still fit the GDD audience | Broadest reach outside our own degree, and the group with the least reason to be polite about the game |
+
+**Qualifying criteria**
+
+Before booking anyone we check, in a short message, that they:
+
+1. are a student, roughly 18–25;
+2. play games at least occasionally, with some exposure to short indie or narrative games;
+3. have not played *The Leossey*, read our GDD, or seen our gameplay video;
+4. are not on the team; and
+5. for think aloud only, can commit to a single **30-minute in-person slot** in the testing window.
+
+**How the two groups are run**
+
+- **Think aloud (5 people, in person).** Sessions are booked in advance as individual slots. We use a bookable library or study room where we can get one, because it is quiet enough for a clean audio recording; otherwise we run the session on the participant's own laptop somewhere quiet. Running across different machines means WebGL performance will vary, so we record the device and browser in the session notes and treat any stutter as a property of that session rather than as a design issue.
+- **Questionnaire (5 people, remote).** We send the deployed Gradescope WebGL link together with the form, so everyone plays the same build as the think-aloud group. These are asynchronous with a stated return-by date, and are chased once if they have not come back within three days.
+
+**Timing, and allowing for drop-out**
+
+Recruiting runs **5–12 Oct** and sessions **13–19 Oct**, per the timeline above, with Friday 16 Oct kept clear for the gameplay video deadline.
+
+No-shows and silent drop-outs are normal, so we confirm **13–14 people** rather than exactly 10, and send a reminder the day before each booked slot. If the think-aloud group still falls short, the fallback is to move a confirmed questionnaire participant into a think-aloud slot — never the reverse, since the in-person sessions are the harder ones to re-book and the richer source of data.
+
+**Owner**
+
+Shwethan books the five think-aloud slots, collects consent from each participant, sends the questionnaire link to the other five, and chases responses, as set out in [Responsibilities](#responsibilities).
 
 ### Data collection and analysis
 
