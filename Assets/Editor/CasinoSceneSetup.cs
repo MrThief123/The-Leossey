@@ -3,6 +3,9 @@
 // Run this once from Unity: COMP30019 → Setup Casino Scene
 // Open Ep3_Casino first, then run. Idempotent — re-running cleans up and
 // re-creates all casino objects, so run it any time the layout needs resetting.
+// All coordinates below are arena-local: if a "Casino_Arena" root exists (made
+// by COMP30019 → Place Casino On Rooftop) the stations, diamond and door are
+// built under it and move with it; otherwise they are placed at the world origin.
 //
 // Layout (Leo starts at z = -6, facing +Z):
 //
@@ -25,7 +28,8 @@ using UnityEngine.UI;
 
 public static class CasinoSceneSetup
 {
-    private const string MaterialPath = "Assets/Materials/CasinoMindFog.mat";
+    private const string MaterialPath  = "Assets/Materials/CasinoMindFog.mat";
+    private const string ArenaRootName = "Casino_Arena";
 
     // Casino accent colour: purple #8A4FD1
     private static readonly Color Accent      = new Color(0.54f, 0.31f, 0.82f);
@@ -78,6 +82,14 @@ public static class CasinoSceneSetup
         WireStation(s1, ctrl, 0);
         WireStation(s2, ctrl, 1);
         WireStation(s3, ctrl, 2);
+
+        // If the arena has been placed on the rooftop (COMP30019 → Place Casino
+        // On Rooftop), the layout above is in arena-local space.
+        AdoptIntoArena(s1);
+        AdoptIntoArena(s2);
+        AdoptIntoArena(s3);
+        AdoptIntoArena(GameObject.Find("Casino_Diamond"));
+        AdoptIntoArena(GameObject.Find("Casino_Door"));
 
         UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(
             UnityEngine.SceneManagement.SceneManager.GetActiveScene());
@@ -329,6 +341,15 @@ public static class CasinoSceneSetup
         var r = go.GetComponent<Renderer>();
         if (r != null) r.sharedMaterial = new Material(r.sharedMaterial)
             { color = colour };
+    }
+
+    // Parents a freshly built object under Casino_Arena, keeping its current
+    // position as the arena-local position. No-op if there is no arena root.
+    private static void AdoptIntoArena(GameObject go)
+    {
+        var arena = GameObject.Find(ArenaRootName);
+        if (arena == null || go == null) return;
+        go.transform.SetParent(arena.transform, false);
     }
 
     private static void RemoveExisting()
