@@ -23,6 +23,15 @@ public class OfficeCyclops : MonoBehaviour
     [SerializeField] private float throwRange = 16.0f;
     [SerializeField] private float throwTime = 0.35f;
 
+    [Header("Spear")]
+    [SerializeField] private GameObject spearPrefab;
+
+    [Header("Sounds")]
+    [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip spottedClip;
+    [SerializeField] private AudioClip throwClip;
+    [SerializeField] private AudioClip destroyedClip;
+
     [Header("Exit")]
     [SerializeField] private GameObject exitMarker;
     [SerializeField] private float exitRadius = 1.5f;
@@ -34,6 +43,7 @@ public class OfficeCyclops : MonoBehaviour
     private bool over;
 
     private GameObject spear;
+    private GameObject heldSpear;
     private Vector3 spearStart;
     private float spearTimer;
 
@@ -58,6 +68,8 @@ public class OfficeCyclops : MonoBehaviour
             return;
         }
 
+        UpdateHeldSpear();
+
         if (this.destroyed)
         {
             CheckExit();
@@ -76,6 +88,7 @@ public class OfficeCyclops : MonoBehaviour
         if (InCone() && CanSee())
         {
             this.over = true;
+            Play(this.spottedClip);
             if (this.flow != null) this.flow.RestartEpisode("The camera saw you.");
         }
     }
@@ -116,12 +129,39 @@ public class OfficeCyclops : MonoBehaviour
         return hit.transform == this.player || hit.transform.IsChildOf(this.player);
     }
 
+    // Leo carries the finished spear in his right hand until he throws it.
+    private void UpdateHeldSpear()
+    {
+        if (Episode1HUD.HasSpear && this.heldSpear == null)
+        {
+            var hand = FindChild(this.player, "Wrist.R");
+            if (hand == null) return;
+
+            this.heldSpear = Instantiate(this.spearPrefab, hand);
+            this.heldSpear.transform.localPosition = Vector3.zero;
+            // Leo's rig is imported at 100x, so undo the hand's scale or the
+            // spear comes out a hundred times too big.
+            this.heldSpear.transform.localScale = Vector3.one / hand.lossyScale.x;
+            // Held upright at his side, then it moves with the hand.
+            this.heldSpear.transform.rotation = Quaternion.LookRotation(this.player.forward, Vector3.up);
+        }
+    }
+
+    private static Transform FindChild(Transform parent, string childName)
+    {
+        foreach (var t in parent.GetComponentsInChildren<Transform>())
+        {
+            if (t.name == childName) return t;
+        }
+        return null;
+    }
+
     private void ThrowSpear()
     {
-        this.spear = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        Destroy(this.heldSpear);
+        this.spear = Instantiate(this.spearPrefab);
         this.spear.name = "ThrownSpear";
-        Destroy(this.spear.GetComponent<Collider>());
-        this.spear.transform.localScale = new Vector3(0.12f, 0.6f, 0.12f);
+        Play(this.throwClip);
 
         // The spear has left Leo's hands, so the corner slot empties now
         // rather than when it lands.
@@ -145,6 +185,7 @@ public class OfficeCyclops : MonoBehaviour
         Destroy(this.spear);
         this.spear = null;
         this.destroyed = true;
+        Play(this.destroyedClip);
 
         this.head.gameObject.SetActive(false);
         if (this.coneLight != null) this.coneLight.enabled = false;
@@ -158,6 +199,11 @@ public class OfficeCyclops : MonoBehaviour
             Time.timeScale = 1.0f;
             HUD.SetObjective("Reach the train station");
         });
+    }
+
+    private void Play(AudioClip clip)
+    {
+        if (this.sfx != null && clip != null) this.sfx.PlayOneShot(clip);
     }
 
     private void CheckExit()
