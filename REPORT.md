@@ -161,7 +161,63 @@ TODO - Shweth.
 
 ### Data collection and analysis
 
-TODO - Sean.
+We collect numbers (times, restarts, ratings) to check against the targets above, and what people say and write to explain those numbers. Each person gets a code: **T1–T5** for think aloud, **Q1–Q5** for the questionnaire.
+
+#### What we record
+
+| Data | Group | How | Tool | Goals |
+| ---- | ----- | --- | ---- | ----- |
+| Time on each episode and the full game | Think aloud | Facilitator notes the time each episode loads | Shared log sheet (Google Sheets) | G3 |
+| Episode restarts, casino game resets, hints, and moments stuck for 2+ minutes | Think aloud | One row per event | Same shared log sheet | G1, G2, G3 |
+| What the player says and does at each logged moment | Think aloud | Short notes, key quotes word for word | Same log sheet, plus screen and audio | G1, G2, G4, G6, G7 |
+| Bugs, glitches, frame drops | Both | Facilitator notes, or the bug question on the form | Same log sheet, survey on Google Forms | G5 |
+| Ratings, the mechanic checklist, and written answers | Questionnaire | Filled in straight after playing | Same survey on Google Forms | G1–G7 |
+
+Each log row is: time, episode, event type, note. Types are `episode restart`, `game reset`, `hint`, `stuck`, `bug` and `quote`. A house row also gets the wave (1, 2 or 3). A casino row also gets the game (shell, blackjack or slots). A `game reset` is the fog taking that one game, which the GDD keeps separate from an episode restart. Same columns every session, so all four of us count them the same way.
+
+Notes miss things when a lot is happening, so with consent we also record the think-aloud screen and audio in OBS. The questionnaire group plays alone and is not recorded. We only use a recording to check a time or a quote. It stays in the team, and we delete it once the report is submitted.
+
+#### The questionnaire
+
+Questions ask one thing at a time. We say "the camera", not "the Cyclops". Most answers are closed so five people can be lined up; the open ones are for the why.
+
+| # | Question | Answer format | Goal |
+| - | -------- | ------------- | ---- |
+| 1 | What is your age range? | 18–21 / 22–25 / 26+ | Background |
+| 2 | How often do you play video games? | Daily / Weekly / Monthly / Rarely | Background |
+| 3 | How well do you know the story of the Odyssey? | Not at all / A little / Well | Background |
+| 4 | For each episode: how clear was what you had to do? | 1 (not clear) to 5 (very clear) | G1 |
+| 5 | For each episode: how difficult was it? | 1 (far too easy), 3 (about right), 5 (far too hard) | G3 |
+| 6 | For each episode: roughly how many times did you restart? On the casino row: how many times did a game reset? | 0 / 1–2 / 3–5 / 6+ | G3 |
+| 7 | How easy were the controls to learn? | 1 to 5 | G1 |
+| 8 | When you failed, did you know why? | Never / Rarely / Sometimes / Usually / Always | G2 |
+| 9 | How easy were the menus to use? | 1 to 5 | G6 |
+| 10 | How clear were the on-screen prompts (the objective, and the Interact prompt)? | 1 (not clear) to 5 (very clear) | G6 |
+| 11 | Roughly how long did your playthrough take? | Under 10 / 10–15 / 15–20 / 20+ min | G3 |
+| 12 | Did anything break, glitch or run slowly? If so, where? | Yes / No, then where | G5 |
+| 13 | Which of these did you work out on your own? Tick any that apply. | Throw the spear at the camera / Hold Interact to open the train doors / Play the casino games in order / Punch the drones once they were in range | G1 |
+| 14 | In a sentence or two, what was the story about? | Open | G4 |
+| 15 | Did the game remind you of any other story? If so, which? | Open | G4 |
+| 16 | How satisfying was the ending? | 1 (not at all) to 5 (very) | G7 |
+| 17 | What was the most frustrating moment, and is there anything else you want to tell us? | Open | All |
+
+Questions 4–6 are one grid. The rows are Office, Train, Casino and House. Opening cards and the walk to the train are short, so they stay in the think-aloud notes. Questions 14 and 15 check whether the story and the Odyssey link came across, without telling players what to look for. Asking "did you understand the story?" would mostly get a polite yes.
+
+#### How we analyse it
+
+1. **Check the targets.** For each episode we take the median and longest think-aloud time, plus the restart counts, and check them against the acceptable times, the expected restarts and the pass conditions above. Median, not mean: with five people, one bad run skews an average. Episode restarts are checked against the table (office 2, train 4, house 2). Casino game resets are counted per game, against about 2 each. House restarts are split by wave, so wave 3 is visible on its own. Someone who misses a time but was never stuck and never needed a hint is the cost of thinking aloud. We look at the questionnaire brackets (questions 6 and 11) before calling that a design problem.
+2. **Summarise the ratings.** For each rated question we report the median and range. With five people, we don't run statistics. An episode is flagged if its clarity median is 3 or lower, or its difficulty median is 2 or lower (too easy) or 4 or higher (too hard). Question 10 uses the same clarity rule. The ending (question 16) is flagged if its median is 3 or lower. On the checklist (question 13), a mechanic is flagged if fewer than 4 of 5 people ticked it. The build under test shows the reunion as a text card; the cinematic in the GDD comes later. A low ending score is about that card. What we can still act on now is whether players say the story landed.
+3. **Score the story.** Each answer to question 14 is checked against three beats: AI took Leo's job, the company is hunting him, and he is heading home to Pen. The target is at least 4 of 5 players naming two or more beats. For question 15 we count mentions of the Odyssey, next to question 3, since someone who doesn't know it can't be expected to spot it. Of the people who know it a little or well, we want at least half to mention it. Question 1 is the audience check. The GDD is aimed at students 18–25, so if a 26+ answer disagrees with that group, we follow the students. Question 2 is context only. Five people is too few to split by how often they play.
+4. **Group the comments.** Every note, quote and open answer gets an episode and a goal, then joins others describing the same problem (for example, "didn't know to hold Interact at the doors"). We count how many of the ten people hit it. The checklist, the prompts and the ending line up with things the facilitator is already logging, so those can back each other up. Anything the form doesn't ask still counts when two or more think-aloud players hit it. A problem only one person had is checked against the recording first. Talking can change how someone plays.
+5. **Rank and fix.** Severity decides the fix:
+
+| Severity | Meaning | Fix rule |
+| -------- | ------- | -------- |
+| **Blocker** | Needed a hint, stuck for 2+ minutes, or a bug that stops play | Always fix that moment: a prompt, feedback, or the bug |
+| **Major** | Repeated restarts, or an episode past its acceptable time | Fix if 2+ people hit it |
+| **Minor** | Brief confusion they solved alone, or cosmetic | Fix if time allows |
+
+Sorted by severity, then by how many people hit it. Each issue becomes a Linear ticket for that episode's owner. A mechanic (the throw, the door hold, the game order, the punch, the size of wave 3) only changes if it blocked two or more people. One person's blocker is a clearer prompt or a tuning change.
 
 ### Timeline
 
@@ -256,3 +312,10 @@ TODO - see specification for details
 | Ep1 camera spots Leo                                      | alarm_0                                                                   | yd, Short alarm          | CC0     | [OpenGameArt](https://opengameart.org/content/short-alarm)                     |
 
 
+### Use of AI tools
+
+Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, techniques, tasks, questionnaire, targets, analysis method, timeline and responsibilities are the team's own decisions. AI was used only to improve the clarity and structure of text the team had already written. It was not used to conduct the evaluation, analyse results, or produce any participant data.
+
+| Where | Tool | Exactly how it was used |
+| ----- | ---- | ----------------------- |
+| Evaluation Plan (all subsections) | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
