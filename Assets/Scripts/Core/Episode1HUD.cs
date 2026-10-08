@@ -16,6 +16,10 @@ public class Episode1HUD : MonoBehaviour
     [SerializeField] private int totalSpearPieces = 4;
     [SerializeField] private string nextObjective = "Spear assembled - throw it at the camera [Space]";
 
+    [Header("Sounds")]
+    [SerializeField] private AudioSource sfx;
+    [SerializeField] private AudioClip pickupClip;
+
     private static Episode1HUD current;
 
     private int spearPiecesFound = 0;
@@ -78,6 +82,9 @@ public class Episode1HUD : MonoBehaviour
             return;
 
         this.spearPiecesFound++;
+
+        if (this.sfx != null && this.pickupClip != null)
+            this.sfx.PlayOneShot(this.pickupClip);
 
         // Only on the piece that completes it -- the badge shows an assembled
         // spear, so there is nothing to show while it is still in parts.
