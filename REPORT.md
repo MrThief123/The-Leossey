@@ -73,15 +73,104 @@ To evaluate the game, we chose two evaluation techniques from the lectures: **Th
 
 ### Goals and tasks
 
-TODO — Ishan.
+#### Evaluation goals
+
+Our evaluation aims to answer wether : **a first-time player** can work out *The Leossey* from the context and instructions the game provides. And does it feel the way our GDD intends?** The game has four  different episodes with no tutorial, so the goals below are split into game-wide goals and episode-specific goals. Each goal specifies what we want to learn and how we will get this information
+
+**Game-wide goals**
+
+| # | Goal | What we want to find out | Mainly answered by |
+| - | ---- | ------------------------ | ------------------ |
+| G1 | **Learnability** | Can players understand the controls (move, interact, throw, punch) and each episode's objective without help? | Think aloud (where they hesitate, and what they say they expect), objective prompt reactions. |
+| G2 | **Clarity of failure** | When players fail (caught, grabbed, out of time, overrun), do they understand *why* and know what to change on the retry? | Think aloud (reaction after a restart), questionnaire.| 
+| G3 | **Difficulty and pacing** | Is the difficulty fair across the four episodes, and does any episode feel too hard, too easy or too long? | Number of restarts per episode, time per episode, questionnaire |
+| G4 | **Intended experience and theme** | Do players pick up the story (AI took Leo's job, the company is hunting him, he is trying to reach Pen), the Odyssey retelling, and the mood of each chapter? Does the reunion land emotionally? | Questionnaire, comments made at the ending of think out loud |
+| G5 | **Technical stability** | Does the Web build run without crashes, glitches and bugs on participants' machines? | Session notes, questionnaire |
+| G6 | **Menu and UI navigation** | Can players find their way around the Main Menu and Pause Menu (start, resume, quit to main menu) and read the on-screen prompts (objective and interact) without help? | Think aloud (hesitation at menus, whether they menu buttons), questionnaire |
+| G7 | **Satisfying ending** | Is the stroy easy to follow, make sense and the reunion with Pen feel like a worthwhile payoff for the journey? Is the ending clear, emotionally satisfying, and not abrupt or anticlimactic? | Think aloud (reaction at the ending, final comments), questionnaire |
+
+**Episode-specific goals**
+
+| Episode | What could go wrong for a new player | What we are testing |
+| ------- | ------------------------------------ | ------------------- |
+| **Opening cards** | The story cards could be skipped or misread or unclear | Do players understand who Leo is, why he is running and the game objective before they start playing? |
+| **1 - Office** | The room is dark by design. Players may not notice the spear pieces. Fail to realise the red security camera is a fail condition, or not understand what to do with the spear. | Can players find all four pieces, read the camera's detection pattern, and discover the throw without being told? Is the flashlight view sufficient? |
+| **Transit** | It is a short walk with no hazards, so it should be trivial. | Is it clear what to do after the security camera falls, or does it feel like dead time? |
+| **2 - Train** | One grab restarts the episode, and the doors need Interact held for about a second while the player stays within reach. | Do players discover that they must hold Interact for doors? Is the 90-second timer fair? Do players understand why they restart the level? |
+| **3 - Casino** | • The three games have their own keys and must be played in order.<br>• Player are confused by the fog.<br>• Players may not know how to play each game (shell game, blackjack, rigged slot machine).<br>• The games could feel too hard, boring or too slow. | • Can players work out the controls from the hint bar?<br>• Do they understand the order and the four-mistake rule?<br>• Can they figure out how to play each game without help?<br>• Is each game too difficult, too easy, boring or time consuming?<br>• Can a player solve each challenge given enough time? |
+| **4 - House** | • Players may not realise they can punch drones, or that Interact is the attack button.<br>• Players may not work out that a drone has to be in range to be hit.<br>• Players may only run from the drones, or not understand why they fail the level. | • Can players work out how to eliminate the drones without being told?<br>• How long does it take them to find the punch, and do they find it at all?<br>• Do they discover that cover can be used to split the swarm?<br>• Is wave 3 (ten drones) a fair final challenge? |
+
+#### Measurable targets (timing and completion)
+
+We time each episode from the moment it loads to the moment the next one begins. Think-aloud sessions are timed by the facilitator, or  timer for the questionnaire group where possible.
+| Segment | Design target | Expected restarts |
+| ------- | ------------- | --------------------------------- |
+| Opening cards | ~30 sec | n/a |
+| 1 - Office | ~3 min | 2 |
+| Transit | ~20 sec | n/a |
+| 2 - Train | ~2 min | 4 |
+| 3 - Casino | ~3 min | 2 mistakes-resets per mini game |
+| 4 - House | ~2 min | 2 |
+| **Whole game** | **~10 min**| n/a |
+
+**Pass conditions**
+
+- **At least 4 of 5** think-aloud participants finish **each episode** within its acceptable time
+- The **average full-run time** across all participants is below 10 minutes
+- **No participant** takes more than **twice** the design target on any single episode. If someone does, we treat it as a design problem  identify the cause (e.g. unclear objective, confusing mechanic).
+- **At least 4 of 5** think-aloud participants **complete the whole game in a single sitting
+- **No  moment** holds a participant for **more than 2 minutes without progress** 
+
+
+
+#### Tasks for participants
+
+Both groups do the **same task**: **play The Leossey from the title screen to the ending, in one sitting** 
+We give **no instructions about how to play**. The only things we say are:
+
+> "You are playing a short game about a man trying to get home. Play it from start to finish. There is no right or wrong way to play, and we are testing the game, not you."
+
+
+**What the facilitator watches for (think-aloud sessions)**
+
+The facilitator logs the time and the event for each of the following, and notes whatever the participant says at that moment and asks follow up questions:
+
+| Episode | Moments we log |
+| ------- | -------------- |
+| Menus and UI | • Time to start the game from the Main Menu and find the Pause Menu (Esc)• Is the objective and interact prompts understandable |
+| Opening cards | • Time spent on the cards and if the participant can summarise and understand the story |
+| 1 - Office | • Time to find the first spear piece, and whether all four are found<br>• Whether they notice the camera's red cone before being caught, and number of times caught<br>• then know where to go with the spear, and where / how to throw it • Evalute darkness of the room<br>
+| Transit | • Any confusion about where to go |
+| 2 - Train | • Time to discover that doors need Interact held<br>• Whether they understand the passengers' pattern and how to dodge them<br>• Do passengers feel predictable, or the player gets stuck often<br>• Number of grabs, and whether they understand why they were grabbed<br>• Whether the 90-second clock runs out<br>• Reaction to the billboards |
+| 3 - Casino | • If palying games out of order<br>• Understanding how each mini-game works, and how long it takes them to work out the rules<br>• Time spent on each puzzle, and number of mistakes per game<br>• How difficult each game feels relative to the others<br>• Can they figure out slot machine's pattern<br>• Do they understand what the fog does |
+| 4 - House | • Intial reaction to drones<br>• Time from the first drone appearing to the first punch, and whether they find the punch at all<br>• Number of restarts per wave |
+| Ending | • Reaction to reunion with Pen<br>• Is the ending satisfying with a sense of closure |
+
+**Hint policy**
+
+- We do not help unless a participant is completely blocked and has been stuck long enough that the session would stall.
+- Before hinting, the facilitator asks one neutral prompt (for example, "What are you thinking right now?"), then waits a moment longer.
+- If a hint is needed, it is the **smallest hint that unblocks them** (for example, pointing to the objective text rather than explaining the mechanic).
+- **Every hint is recorded**: the time,  episode and exact reason the participant was stuck. A hint counts as a participant failing that goal.
+
+**Session structure (think aloud, about 20–25 minutes)**
+
+1. **Consent and setup (about 3 min).** Explain the recording, collect consent, and confirm the build loads on their device and browser.
+2. **Think-aloud instruction (about 30 sec).** Explain how to think aloud, with a short practice of speaking while doing something simple.
+3. **Playthrough (about 10–15 min).** Participant plays start to finish while the facilitator observes and takes notes.
+4. **Wrap-up (about 2 min).** Thank them and ask if there is anything they wanted to say that they did not mention while playing.
+
+
+**Session structure (questionare, about 20 minutes)** 
+The questionnaire group plays the same task alone then completes the written questions.
 
 ### Participants
 
-TODO — Shweth.
+TODO - Shweth.
 
 ### Data collection and analysis
 
-TODO — Sean.
+TODO - Sean.
 
 ### Timeline
 
