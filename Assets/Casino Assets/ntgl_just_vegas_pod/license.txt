@@ -1,0 +1,11 @@
+Model Information:
+* title:	NTGL Just Vegas POD
+* source:	https://sketchfab.com/3d-models/ntgl-just-vegas-pod-a3f897322b7046e28438a1c3cb49441c
+* author:	Neberkenezer (https://sketchfab.com/neberkenezer)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "NTGL Just Vegas POD" (https://sketchfab.com/3d-models/ntgl-just-vegas-pod-a3f897322b7046e28438a1c3cb49441c) by Neberkenezer (https://sketchfab.com/neberkenezer) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

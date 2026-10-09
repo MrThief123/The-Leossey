@@ -81,11 +81,13 @@ public class ShellGameMinigame : CasinoMinigame
                 SyncChip();
 
                 feedback.text = "WATCH";
+                CasinoSfxBank.Play(CasinoSfxBank.Sfx.ShellStart);
                 yield return LiftAll(true, 0.3f);
                 yield return new WaitForSeconds(0.9f);
                 yield return LiftAll(false, 0.4f);
 
                 feedback.text = "";
+                CasinoSfxBank.Play(CasinoSfxBank.Sfx.ShellShuffle);
                 yield return Shuffle(SwapsPerRound[round], SecondsPerSwap[round]);
                 yield return new WaitForSeconds(0.3f);
 
@@ -102,6 +104,8 @@ public class ShellGameMinigame : CasinoMinigame
 
                 if (!won) Mistake();
 
+                CasinoSfxBank.Play(won ? CasinoSfxBank.Sfx.Chaching : CasinoSfxBank.Sfx.Buzzer);
+
                 feedback.color = won ? MinigameUI.Success : MinigameUI.Red;
                 feedback.text = won ? "CORRECT" : "AGAIN";
                 yield return new WaitForSeconds(1.1f);
@@ -110,6 +114,7 @@ public class ShellGameMinigame : CasinoMinigame
 
         feedback.color = MinigameUI.Success;
         feedback.text = "THE CON IS BROKEN";
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.GoodJobVoice);
         yield return new WaitForSeconds(1.2f);
 
         Solved = true;

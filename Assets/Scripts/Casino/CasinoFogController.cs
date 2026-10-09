@@ -174,7 +174,10 @@ public class CasinoFogController : MonoBehaviour
         currentClarity = Mathf.Min(1f, currentClarity + solveBoost);
 
         if (completedCount >= 3)
+        {
             episodeComplete = true;
+            CasinoSfxBank.Play(CasinoSfxBank.Sfx.WinLevel);
+        }
 
         WriteObjective();
         return true;

@@ -139,6 +139,7 @@ public class CasinoMinigameHost : MonoBehaviour
     {
         subtitle.color = MinigameUI.Red;
         subtitle.text = "THE FOG TAKES YOU. THE HOUSE DEALS AGAIN.";
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.LoseMinigame);
         if (fog != null) fog.PulseClarity(-0.4f);
 
         yield return new WaitForSeconds(2.0f);

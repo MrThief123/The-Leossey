@@ -219,6 +219,7 @@ public class RiggedSlotMinigame : CasinoMinigame
                 done++;
                 correctCalls++;
                 UpdateProgress();
+                CasinoSfxBank.Play(CasinoSfxBank.Sfx.Payout);
                 if (Fog != null) Fog.PulseClarity(0.35f);
                 status.color = MinigameUI.Success;
                 status.text = "CORRECT";
@@ -226,6 +227,7 @@ public class RiggedSlotMinigame : CasinoMinigame
             else
             {
                 Mistake();
+                CasinoSfxBank.Play(CasinoSfxBank.Sfx.Buzzer);
                 status.color = MinigameUI.Red;
                 status.text = $"IT WAS {SymbolNames[outcome]}. AGAIN.";
             }
@@ -269,6 +271,7 @@ public class RiggedSlotMinigame : CasinoMinigame
     private IEnumerator SpinReels(int middleResult)
     {
         if (Fog != null) Fog.PulseClarity(-0.25f);
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.SlotCrank);
 
         var stopAt = new[] { 0.75f, 1.30f, 1.00f };
         var final = new[] { Random.Range(0, SymbolCount), middleResult, Random.Range(0, SymbolCount) };

@@ -93,7 +93,7 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | 2   | Desk   | ![Desk](Images/still-03-desk.png)     | He clears the desk before plugging in a USB marked **Virus** into his computer.                 |
 
 
-> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the company hunting him). The full scrawl-and-stills cutscene replaces them for the final build. Likewise, the reunion with Pen is an ending text card over the closing music in M1; the reunion cinematic comes with the final build.*
+> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the company hunting him). The full scrawl-and-stills cutscene replaces them for the final build. Likewise, the reunion with Pen is an ending text card over the closing music in M1; the reunion cinematic comes with the final build. In Episode 3, EVA is a placeholder capsule with her pulsing spotlight; her holographic model replaces it for the final build.*
 
 These two stills plus the scrawl set the scene. Gameplay starts with Leo still inside the dark office tower he used to work in, now powered down for the night, with the company hunting him through the same camera network that watched over the job he just lost.
 
@@ -288,7 +288,7 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 
 **Episode 3 — Casino (Calypso / Lotus).**
 
-- Three numbered games sit around EVA, not an open floor of games.
+- The casino sits on a neon rooftop above the city skyline. Three numbered games sit around EVA, not an open floor of games.
 - Games must be played in order (1, 2, 3). Interact opens a full-screen game; trying one out of turn is refused and thickens the fog.
 - The three games, each with rounds that get harder:
   1. **Shell game** — follow the chip under three cups through faster and longer shuffles, then pick with `1`–`3`.
@@ -298,7 +298,7 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 - `Q` walks away from a game at any time; walking back in starts it fresh.
 - Winning a game rolls the fog back in a radius around that station, and winning all three clears the room and opens the exit.
 - The fog is a screen-space effect, not a HUD meter; although EVA's sheet shows a 0–100% bar, the shipped model uses the screen-space effect instead.
-- The fog slowly thickens while Leo walks the floor, and pauses while he plays, so reading a game is never punished.
+- The fog slowly thickens while Leo walks the rooftop, and pauses while he plays, so reading a game is never punished.
 - EVA draws focus with a pulsing spotlight. She's a lure, not a threat, and can't touch Leo.
 
 <div>
@@ -344,13 +344,13 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
 
 *Episode 1, top-down. Leo starts in the lobby (left) and has one main corridor to travel. The two side offices off that corridor are the spear-piece pockets; the other pieces sit in the cubicle rows, which double as cover from the camera's sweep. The camera hub occupies the far end and its vision cone sweeps back down the corridor, so the corridor is both the only route and the only exposure. The exit out to the train station sits beyond the hub and only unlocks when the lens is destroyed — the player can see the way out long before they can use it.*
 
-#### Episode 3 — Casino ring
+#### Episode 3 — Casino rooftop ring
 
 <div>
-  <img src="Images/casino-floorplan.jpg" alt="Episode 3 casino ring layout, top-down sketch" width="900">
+  <img src="Images/casino-floorplan.jpg" alt="Episode 3 casino rooftop ring layout, top-down sketch" width="900">
 </div>
 
-*Episode 3, top-down. EVA holds the centre dais and the three game stations (shell game, blackjack, rigged slot) sit on a ring around her, played in order, so every walk between stations passes her lure. Winning a game rolls the mind-fog back within a radius (dashed circles), which is why the three are spaced rather than clustered: the cleared pockets never quite join up until all three are done. One entrance, one exit, and the exit stays locked until 3/3.*
+*Episode 3, top-down. The casino is a square rooftop deck above the city skyline, dressed with a Vegas sign pod and a neon lounge in the near corners. EVA stands in a low diamond enclosure at the centre and the three game stations (shell game, blackjack, rigged slot) sit on a ring around her, played in order, so every walk between stations passes her lure. Winning a game rolls the mind-fog back within a radius (dashed circles), which is why the three are spaced rather than clustered: the cleared pockets never quite join up until all three are done. Leo arrives at the near edge; the single exit is a doorway in the far wall that stays blocked until 3/3. The sketch predates the move to the rooftop, but the ring of stations around EVA is unchanged.*
 
 #### Episode 4 — House doorstep arena
 
@@ -365,13 +365,13 @@ Top-down sketches of the three spaces the player has to read to survive. They ar
 | **1 — Office**          | Dark, powered-down office building at night; Leo starts inside, in the lobby          | Explore → find spear pieces → assemble → throw at camera → building exit opens      | Narrow cubicle rows and side offices as branching pockets for spear pieces off a main corridor |
 | **Transit**             | Short connector — out of the office to the train station platform                    | Walk to platform → board train (~10s). Not a chapter.                               | Linear, single corridor, no combat                                                             |
 | **2 — Train**           | Moving train carriages, windows show a passing holographic-billboard cityscape       | Enter rear carriage → move car-to-car toward the front, dodging grabbing passengers | Long linear strip, carriage-by-carriage gating                                                 |
-| **3 — Casino**          | Casino floor: **three** game stations on a ring — shell game, dealer's deck, slot machine — with EVA centred on the dais | Accept EVA's invite → win all three games → mind-fog rolls back → single exit opens | Semi-open floor, one entrance and one exit, the exit gated by the three stations               |
+| **3 — Casino**          | Casino rooftop above the city skyline: **three** game stations on a ring — shell game, dealer's deck, slot machine — with EVA centred in a diamond enclosure | Accept EVA's invite → win all three games → mind-fog rolls back → single exit opens | Semi-open rooftop deck, one entrance and one exit, the exit gated by the three stations               |
 | **4 — House (closing)** | Street approach to the house, then the house doorstep/interior                       | Three waves (3, then 5, then 10 drones) → reunion cinematic                         | Larger fenced doorstep arena broken up by solid cover (car, crates, planters) to kite drones around; still a clear-out, not a boss arena |
 
 
 ```mermaid
 flowchart LR
-  office["Office\n(cubicles, branching pockets)"] --> transit["Transit\n(linear connector)"] --> train["Train\n(carriage-by-carriage)"] --> casino["Casino\n(ring of stations)"] --> house["House\n(doorstep arena)"]
+  office["Office\n(cubicles, branching pockets)"] --> transit["Transit\n(linear connector)"] --> train["Train\n(carriage-by-carriage)"] --> casino["Casino\n(rooftop ring of stations)"] --> house["House\n(doorstep arena)"]
 ```
 
 
@@ -384,7 +384,7 @@ flowchart LR
 | Office  | Four spear piece pickups, assembled spear, the camera hub (Cyclops) | Pickups trigger on overlap and the last one assembles the spear; the spear flies straight into the lens when thrown in range; the hub is destroyed on hit and the exit unlocks. The camera's vision cone is the only fail volume — it resets the episode when Leo is caught in the red cone. |
 | Transit | Office exit, station platform, parked trains                              | Set dressing on a ~20-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
 | Train   | Grabbing passengers (**a fail volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then the episode restarts. **The 90-second timer is the other way to fail.** The billboards outside the windows are non-interactive background — they showcase our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
-| Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** on the centre dais          | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
+| Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** in the centre diamond       | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
 | House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, and Leo walks in and interacts with Pen to trigger the reunion. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
 
 Objects & layout mood board
@@ -553,6 +553,7 @@ Low-fi structural renders. Full interactive version: [ui-wireframes.html](https:
 | `com.unity.inputsystem`    | 1.19.0  | All keyboard and mouse input: movement, interact/throw, casino game keys, story cards, pause menu    |
 | `com.unity.ai.navigation`  | 2.0.13  | Ep 4 drones path around cover and each other on a baked NavMesh                                      |
 | `com.unity.timeline`       | 1.8.12  | Planned for the final build: opening still-image sequence and reunion cinematic (M1 uses text cards) |
+| `com.unity.cloud.gltfast`  | 6.16.0  | Imports the Ep 3 Sketchfab props and rooftop (`.gltf` / `.glb`)                                       |
 
 The fixed angled camera (`EpisodeCamera`) and every visual effect (flashlight, bloom, holographic billboards, mind-fog, drones) are our own scripts and Cg/HLSL shaders rather than package features.
 
@@ -658,7 +659,7 @@ Candidate and shipped asset sources. This list is updated to reflect what is act
 | [Sketchfab](https://sketchfab.com/3d-models?features=downloadable)                                                                                                                                                                                                                                | CC0 / CC-BY only                | One-off hero props                                           |
 | [OpenGameArt](https://opengameart.org) — [3D models](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=10), [audio](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13) | CC0 / CC-BY / CC-BY-SA (GPL avoided) | Fallback props; music loops and fallback SFX                 |
 | [Freesound](https://freesound.org)                                                                                                                                                                                                                                                                | CC0 / CC-BY — verified per clip | Office ambience, servos, rail noise, casino floor, crowd (see [Sound and Music](#sound-and-music)) |
-| [Pixabay — Sound Effects](https://pixabay.com/sound-effects/)                                                                                                                                                                                                                                     | Pixabay Content License         | UI stings, impacts, notification and jingle beds             |
+| [Pixabay — Sound Effects](https://pixabay.com/sound-effects/)                                                                                                                                                                                                                                     | Pixabay Content License         | UI stings, impacts, notification and jingle beds; Ep 3 casino sound effects (some clips edited by the team) |
 | [Kenney — Audio packs](https://kenney.nl/assets/category:Audio)                                                                                                                                                                                                                                   | CC0                             | Interface, impact and interaction SFX                        |
 | [Unity Asset Store](https://assetstore.unity.com)                                                                                                                                                                                                                                                 | Per-asset                       | Artistic imports only                                        |
 | [Low-Poly Office Set #1 \[+140 Models\]](https://assetstore.unity.com/packages/slug/327126) (v1.1.0) by [VNB (Leo)](https://vnbp.itch.io/) — Unity Asset Store | Free for commercial and non-commercial use (pack readme); Standard Unity Asset Store EULA | Ep 1 office walls, door frames and furniture |
@@ -666,6 +667,13 @@ Candidate and shipped asset sources. This list is updated to reflect what is act
 | [pixel horror abandoned rural train station (Modular)](https://assetstore.unity.com/packages/slug/218424) (v2.1) by little dog creations — Unity Asset Store | Standard Unity Asset Store EULA | Ep 1 train station, platform, shelter and tracks |
 | [Simple Train Pack](https://assetstore.unity.com/packages/slug/313190) (v1.0) by Polyeler — Unity Asset Store | Free for commercial and non-commercial use, no redistribution (pack readme) | Train and rail models |
 | [Free-FlashLight](https://assetstore.unity.com/packages/slug/293680) (v1.0) by kuropen — Unity Asset Store | Standard Unity Asset Store EULA | Leo's flashlight model and materials |
+| ["NTGL Just Vegas POD"](https://sketchfab.com/3d-models/ntgl-just-vegas-pod-a3f897322b7046e28438a1c3cb49441c) by [Neberkenezer](https://sketchfab.com/neberkenezer) — Sketchfab | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) | Ep 3 casino prop |
+| ["Experimental Neon Room"](https://sketchfab.com/3d-models/experimental-neon-room-5afbea235d5647c9b5a3ff4dca5695d6) by [jimbogies](https://sketchfab.com/jimbogies) — Sketchfab | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) | Ep 3 casino floor material |
+| ["Objetos Cyberpunk"](https://sketchfab.com/3d-models/objetos-cyberpunk-1c41565ff0c04bbebf08d2ea36650238) by [Darien.V](https://sketchfab.com/Darien.V) — Sketchfab | [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) | Ep 3 casino props |
+| ["Jazz Aug 30"](https://opengameart.org/content/jazz-aug-30) by Alex McCulloch (Pro Sensory) — OpenGameArt | CC0 | Ep 3 casino music |
+| ["Procedural Cityscape"](https://www.fab.com/listings/8892206d-a98f-4eb3-83f3-93f766bf476a) by Gerardo Justel — Fab | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Ep 3 casino city backdrop (textures downscaled to 2K) |
+| ["Rooftop 1 HD JFG - Roblox Showcase Prop"](https://sketchfab.com/3d-models/rooftop-1-hd-jfg-roblox-showcase-prop-a1bc290c55ee4d93b220b45bf3a6ae8a) by [Jesus Fernandez Garcia](https://sketchfab.com/jamyzgenius) — Sketchfab | [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/) | Ep 3 casino rooftop |
+| [freeSFX](https://www.freesfx.co.uk/) | [freeSFX End User License](https://www.freesfx.co.uk/) (credit with site URL required) | Ep 3 casino SFX: shellStart, Shell, flip1, Flip2, shuffle, winBlackJackHand, PlayerLoseBJ, SlotCrank, Payout, loseMinigame, winWholeLevel, chaching (trimmed and edited by the team) |
 
 *Individual asset entries with direct URLs are added here as each is imported.*
 
@@ -715,7 +723,7 @@ Every use of an AI tool **in producing this document** is itemised below, per th
 | Drones concept art (`Images/concept-drones.jpg`) | MetaAI | Prompt: New Concept: Drone Swarm Drones (Suitors), clear them to unite with PEN. PEN in the window of the house, LEO attacking a drone outside the house with a cyberpunk city backdrop |
 | Gameplay image — Episode 1 Office | ChatGPT | Prompt: Gameplay image of **LEO avoiding a sweeping red spotlight** in a dark room, using his torch to find safe areas. Show the danger zone and game-over effect if caught. |
 | Gameplay image — Episode 2 Train (`Images/train_gameplay.png`) | ChatGPT | Prompt: Gameplay image of **LEO moving through a crowded cyberpunk train**, avoiding distractions from glowing phones and holographic billboards that stop his progress. |
-| Gameplay image — Episode 3 Casino (`Images/casino_gameplay.png`) | ChatGPT | Generated from the locked Episode 3 design in this GDD: EVA holographic on a centre dais, three match stations around her, mind-fog across the floor. Illustration only — the shipped episode is low-poly 3D. |
+| Gameplay image — Episode 3 Casino (`Images/casino_gameplay.png`) | ChatGPT | Generated from the locked Episode 3 design in this GDD: EVA holographic at the centre, three match stations around her, mind-fog across the floor. Illustration only: the shipped episode is low-poly 3D and set on a rooftop rather than an indoor floor. |
 | Gameplay image — Episode 4 House (`Images/drone_gameplay.png`) | ChatGPT | Generated from the locked Episode 4 design: enforcement drones at the doorstep, Pen visible inside the house. Illustration only. |
 | Title poster (`Images/game_poster.png`) | ChatGPT | Cover image for this GDD, generated from the team's own premise and the four Odyssey mappings (camera / sirens / lotus casino / suitors). Presentation art for the document; not a game asset. |
 | Objects and layout mood board (`Images/object_mood_board.png`) | ChatGPT | Four panels illustrating the key objects and layout of each episode, generated from the object tables the team wrote in *Levels and World Design*. Illustration only. |

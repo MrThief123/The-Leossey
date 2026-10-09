@@ -114,6 +114,7 @@ public class DealersDeckMinigame : CasinoMinigame
 
         status.color = MinigameUI.Success;
         status.text = "WIN THREE HANDS. THE SHOE SHOWS WHAT COMES NEXT.";
+        CasinoSfxBank.PlayTrimmed(CasinoSfxBank.Sfx.ShuffleLong, 3.0f);
         yield return new WaitForSeconds(2.6f);
 
         while (wins < HandsToWin)
@@ -124,6 +125,7 @@ public class DealersDeckMinigame : CasinoMinigame
 
         status.color = MinigameUI.Success;
         status.text = "THE HOUSE FOLDS";
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.CongratsVoice);
         yield return new WaitForSeconds(1.2f);
 
         Solved = true;
@@ -215,10 +217,12 @@ public class DealersDeckMinigame : CasinoMinigame
         if (win)
         {
             wins++;
+            CasinoSfxBank.Play(CasinoSfxBank.Sfx.HandWin);
             if (Fog != null) Fog.PulseClarity(0.2f);
         }
         else if (!push)
         {
+            CasinoSfxBank.Play(CasinoSfxBank.Sfx.HandLose);
             Mistake();
         }
 
@@ -234,7 +238,18 @@ public class DealersDeckMinigame : CasinoMinigame
 
     private void PrepareShoe()
     {
-        if (shoe.Count < 10) NewShoe();
+        if (shoe.Count < 10)
+        {
+            NewShoe();
+
+            // The opening shuffle already played over the intro text.
+            if (handNumber > 1)
+                CasinoSfxBank.PlayTrimmed(CasinoSfxBank.Sfx.ShuffleLong, 2.0f);
+        }
+        else if (handNumber > 1)
+        {
+            CasinoSfxBank.Play(CasinoSfxBank.Sfx.ShuffleShort);
+        }
 
         // Deal order is player, dealer, player, dealer(hole), then draws.
         if (handNumber == 1)
@@ -299,6 +314,7 @@ public class DealersDeckMinigame : CasinoMinigame
         hand.Add(card);
         views.Add(view);
         Layout(views, toPlayer ? PlayerRowY : DealerRowY);
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.Flip);
 
         yield return Tween(0.15f, t => view.Root.localScale = Vector3.one * (view.Scale * Smooth(t)));
         yield return new WaitForSeconds(0.15f);
@@ -316,6 +332,7 @@ public class DealersDeckMinigame : CasinoMinigame
     {
         var view = dealerViews[1];
 
+        CasinoSfxBank.Play(CasinoSfxBank.Sfx.Flip);
         yield return Tween(0.12f, t =>
             view.Root.localScale = new Vector3(view.Scale * (1.0f - t), view.Scale, view.Scale));
 
