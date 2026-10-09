@@ -278,6 +278,16 @@ TODO - see specification for details
 | ----- | ----- | ------------- | ------- | ------ |
 | Leo (all episodes) | Suit head, body and feet with the Worker legs, recoloured by the team to the concept sheet; Idle, Walk, Run, Death, Sword_Slash (spear throw), Punch_Right (drones) and the first two-thirds of Interact (forcing the train doors) animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
 | Ep1 spear (held, thrown and the four pickups) | Spear2H_Basic model and materials | Blink, FREE - RPG Weapons | Standard Unity Asset Store EULA | [Unity Asset Store](https://assetstore.unity.com/packages/3d/props/weapons/free-rpg-weapons-199738) |
+| Ep2 train passengers | The same Quaternius Suit and Worker parts as Leo, cloned per passenger and recoloured into six shirt palettes by `Assets/Editor/TrainPassengerModels.cs`; Idle and Push (reaching for Leo) animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
+| Ep1 office interior (desks, office chairs, shelves, drawers, kitchen module, vending machine, water dispenser, printer, PC, desk light, clock, coffee pot, book piles, sofa, conference table, trash can) | 29 prefabs and meshes from OfficeEssentialsPack | nappin, Office Pack - Free | Standard Unity Asset Store EULA | [Unity Asset Store](https://assetstore.unity.com/packages/3d/props/interior/office-interior-essentials-258600) |
+| Ep1 office shell and the reception, meeting, lounge and storage furniture prefabs | wall_small, wall_medium, wall_medium_door_frame, whiteboard_wall, small_whiteboard, counter_a_1, door_a, door_b, desk_1, desk_2, office_chair, modern_chair, stool_1, stool_2, bookshelf, shelf, file_cabinet_medium, small_trash_bin, coffee_table, rug_a, new_monitor, new_keyboard | VNB (Leo), Low Poly Office Set 1.1.0 | Free for commercial and non-commercial use; resale of the models prohibited | [vnbp.itch.io](https://vnbp.itch.io/) |
+| Ep1 train station at the end of the office level (cement platform, long track, abandoned carriage, benches, fencing, rusted metal walls, roof and entryway, vending machines, window frames) | 15 prefabs from the modular set | little dog creations, pixel horror abandoned rural train station(Modular) | Standard Unity Asset Store EULA | [Unity Asset Store](https://assetstore.unity.com/packages/3d/environments/urban/pixel-horror-abandoned-rural-train-station-modular-218424) |
+| Ep1 flashlight prop | FlashLight model, materials and textures | kuropen, Free-FlashLight | Standard Unity Asset Store EULA | [Unity Asset Store](https://assetstore.unity.com/packages/3d/props/electronics/free-flashlight-293680) |
+| Ep1 and Ep4 street and street lights | road-straight, light-curved | Kenney, City Kit (Roads) 2.1 | CC0 | [kenney.nl](https://kenney.nl/assets/city-kit-roads) |
+| Ep1 and Ep4 background buildings; Ep4 fences and planters | building-type-a, -e, -h, -k, -o, fence, planter | Kenney, City Kit (Suburban) 2.0 | CC0 | [kenney.nl](https://kenney.nl/assets/city-kit-suburban) |
+| Ep4 car in the driveway | suv | Kenney, Car Kit 3.1 | CC0 | [kenney.nl](https://kenney.nl/assets/car-kit) |
+| Ep4 Pen (`Pen_Model`) | character-female-d | Kenney, Mini Characters 1.0 | CC0 | [kenney.nl](https://kenney.nl/assets/mini-characters) |
+| Ep4 yard crates | box, placed four times | Kenney, Survival Kit 2.0 | CC0 | [kenney.nl](https://kenney.nl/assets/survival-kit) |
 
 ### Music
 
@@ -310,6 +320,11 @@ TODO - see specification for details
 | Ep1 spear throw                                           | swish-9                                                                   | artisticdude, Swishes Sound Pack | CC0 | [OpenGameArt](https://opengameart.org/content/swishes-sound-pack)          |
 | Ep1 camera destroyed                                      | machinedeath_hq (Machine Death Sound; mixes "Machine Shutting Down" by Cough-E, CC0, with sounds from Little Robot Sound Factory, [littlerobotsoundfactory.com](https://www.littlerobotsoundfactory.com)) | OptimusGnu | CC-BY 3.0 | [OpenGameArt](https://opengameart.org/content/machine-death-sound) |
 | Ep1 camera spots Leo                                      | alarm_0                                                                   | yd, Short alarm          | CC0     | [OpenGameArt](https://opengameart.org/content/short-alarm)                     |
+| Ep2 a passenger gets hold of Leo                          | `Audio/Ep2/grab.wav`                                                      | Made by the team         | Original | No external source; synthesised with a Python and NumPy script             |
+| Ep2 carriage cleared                                      | `Audio/Ep2/complete.wav`                                                  | Made by the team         | Original | No external source; synthesised with a Python and NumPy script             |
+| Ep2 Leo forces a carriage door                            | `Audio/Ep2/door_force.wav`                                                | Made by the team         | Original | No external source; synthesised with a Python and NumPy script             |
+| Ep2 carriage door slides open                             | `Audio/Ep2/door_open.wav`                                                 | Made by the team         | Original | No external source; synthesised with a Python and NumPy script             |
+| Ep2 passenger phone ping (the tell before a grab)         | `Audio/Ep2/phone_ping.wav`                                                | Made by the team         | Original | No external source; synthesised with a Python and NumPy script             |
 
 
 ### Use of AI tools
