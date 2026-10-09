@@ -21,15 +21,11 @@ public static class CasinoAssetStaging
 
     private static readonly (string name, string path)[] Packs =
     {
-        ("gameready_casino_scene", PackDir + "gameready_casino_scene/scene.gltf"),
-        ("cyberpunk_assets",       PackDir + "cyberpunk_assets/scene.gltf"),
         ("objetos_cyberpunk",      PackDir + "objetos_cyberpunk/scene.gltf"),
         ("experimental_neon_room", PackDir + "experimental_neon_room/scene.gltf"),
         ("ntgl_just_vegas_pod",    PackDir + "ntgl_just_vegas_pod/scene.gltf"),
-        ("japan_casino_sign",      PackDir + "japan_casino_sign/scene.gltf"),
         ("procedural_cityscape",   PackDir + "procedural-cityscape/source/p_100_city_sf.fbx"),
         ("rooftop_prop",           PackDir + "rooftop_1_hd_jfg_roblox_showcase_prop.glb"),
-        ("treasure_chest",         PackDir + "treasure_chest_challenge_knowledge.glb"),
     };
 
     [MenuItem("COMP30019/Stage Casino Asset Packs")]

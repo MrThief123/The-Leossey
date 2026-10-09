@@ -222,6 +222,11 @@ TODO - see specification for details
 | ----- | ----- | ------------- | ------- | ------ |
 | Leo (all episodes) | Suit head, body and feet with the Worker legs, recoloured by the team to the concept sheet; Idle, Walk, Run, Death, Sword_Slash (spear throw), Punch_Right (drones) and the first two-thirds of Interact (forcing the train doors) animations | Quaternius, Ultimate Modular Men Pack | CC0 | [quaternius.com](https://quaternius.com/packs/ultimatemodularcharacters.html) |
 | Ep1 spear (held, thrown and the four pickups) | Spear2H_Basic model and materials | Blink, FREE - RPG Weapons | Standard Unity Asset Store EULA | [Unity Asset Store](https://assetstore.unity.com/packages/3d/props/weapons/free-rpg-weapons-199738) |
+| Ep3 casino carpet and Las Vegas sign pod | NTGL Just Vegas POD | Neberkenezer | CC-BY-4.0 | [Sketchfab](https://sketchfab.com/3d-models/ntgl-just-vegas-pod-a3f897322b7046e28438a1c3cb49441c) |
+| Ep3 casino lounge sofa and table | Objetos Cyberpunk | Darien.V | CC-BY-4.0 | [Sketchfab](https://sketchfab.com/3d-models/objetos-cyberpunk-1c41565ff0c04bbebf08d2ea36650238) |
+| Ep3 casino rooftop floor material | Experimental Neon Room | jimbogies | CC-BY-4.0 | [Sketchfab](https://sketchfab.com/3d-models/experimental-neon-room-5afbea235d5647c9b5a3ff4dca5695d6) |
+| Ep3 casino rooftop | Rooftop 1 HD JFG - Roblox Showcase Prop | Jesus Fernandez Garcia | CC-BY-4.0 | [Sketchfab](https://sketchfab.com/3d-models/rooftop-1-hd-jfg-roblox-showcase-prop-a1bc290c55ee4d93b220b45bf3a6ae8a) |
+| Ep3 city skyline | Procedural Cityscape (`p_100_city_sf`), textures downscaled to 2K | Gerardo Justel | CC-BY-4.0 | [Fab](https://www.fab.com/listings/8892206d-a98f-4eb3-83f3-93f766bf476a) |
 
 ### Music
 
@@ -254,5 +259,10 @@ TODO - see specification for details
 | Ep1 spear throw                                           | swish-9                                                                   | artisticdude, Swishes Sound Pack | CC0 | [OpenGameArt](https://opengameart.org/content/swishes-sound-pack)          |
 | Ep1 camera destroyed                                      | machinedeath_hq (Machine Death Sound; mixes "Machine Shutting Down" by Cough-E, CC0, with sounds from Little Robot Sound Factory, [littlerobotsoundfactory.com](https://www.littlerobotsoundfactory.com)) | OptimusGnu | CC-BY 3.0 | [OpenGameArt](https://opengameart.org/content/machine-death-sound) |
 | Ep1 camera spots Leo                                      | alarm_0                                                                   | yd, Short alarm          | CC0     | [OpenGameArt](https://opengameart.org/content/short-alarm)                     |
+| Ep3 blackjack shuffle (new shoe)                          | shuffling cards                                                           | RobertWulfman (Freesound), via freesound_community | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/shuffling-cards-74757/) |
+| Ep3 wrong pick or call                                    | BUZZER OR WRONG ANSWER                                                    | eritnhut1992             | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/buzzer-or-wrong-answer-20582/) |
+| Ep3 shell game won                                        | You're doing a good job (female, spoken)                                  | faespencer               | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/youx27re-doing-a-good-job-femalespoken-212818/) |
+| Ep3 blackjack won                                         | Congratulations (Deep Voice)                                              | VoiceBosch               | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/congratulations-deep-voice-172193/) |
+| Ep3 casino games (`Casino Assets/Sound/`)                 | shellStart, Shell, flip1, Flip2, shuffle, winBlackJackHand, PlayerLoseBJ, SlotCrank, Payout, loseMinigame, winWholeLevel, chaching (trimmed and edited by the team) | freeSFX | freeSFX End User License (credit with site URL) | [freesfx.co.uk](https://www.freesfx.co.uk/) |
 
 
