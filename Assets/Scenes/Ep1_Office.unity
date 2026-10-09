@@ -541,6 +541,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee48099361c14fd79d1f10d69bc58e97, type: 2}
     - target: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       propertyPath: m_Name
       value: Spear2h
@@ -555,6 +559,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       insertIndex: -1
       addedObject: {fileID: 114461633}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 114461637}
   m_SourcePrefab: {fileID: 100100000, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
 --- !u!4 &31351317 stripped
 Transform:
@@ -1855,6 +1862,22 @@ CapsuleCollider:
   m_Height: 1.8482347
   m_Direction: 1
   m_Center: {x: -0.0010416768, y: 0.04466805, z: 0.00000009313226}
+--- !u!114 &114461637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114461631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c25b3524c6ee4aab93e045212b78599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpearPieceGlow
+  baseEmission: {r: 0.6, g: 0.15, b: 0.15, a: 0.6}
+  minMultiplier: 0.35
+  maxMultiplier: 0.35
+  pulseSpeed: 2
 --- !u!4 &121401335 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7405235075765228569, guid: 9be99ee0c2686ef44bf420ce960b6598, type: 3}
@@ -4348,6 +4371,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee48099361c14fd79d1f10d69bc58e97, type: 2}
     - target: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       propertyPath: m_Name
       value: Spear2h (3)
@@ -4362,6 +4389,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       insertIndex: -1
       addedObject: {fileID: 997976113}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 997976117}
   m_SourcePrefab: {fileID: 100100000, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
 --- !u!4 &325409344 stripped
 Transform:
@@ -13759,6 +13789,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee48099361c14fd79d1f10d69bc58e97, type: 2}
     - target: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       propertyPath: m_Name
       value: Spear2h (1)
@@ -13773,6 +13807,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1825079653}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1825079657}
   m_SourcePrefab: {fileID: 100100000, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
 --- !u!4 &962042766 stripped
 Transform:
@@ -14224,6 +14261,22 @@ CapsuleCollider:
   m_Height: 1.8482347
   m_Direction: 1
   m_Center: {x: -0.0010416768, y: 0.04466805, z: 0.00000009313226}
+--- !u!114 &997976117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997976111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c25b3524c6ee4aab93e045212b78599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpearPieceGlow
+  baseEmission: {r: 0.6, g: 0.15, b: 0.15, a: 0.6}
+  minMultiplier: 0.35
+  maxMultiplier: 0.35
+  pulseSpeed: 2
 --- !u!1001 &1002535669
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21448,6 +21501,10 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ee48099361c14fd79d1f10d69bc58e97, type: 2}
     - target: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       propertyPath: m_Name
       value: Spear2h (2)
@@ -21462,6 +21519,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1998651008}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1998651012}
   m_SourcePrefab: {fileID: 100100000, guid: b8429e260a2f3c2489982da2e0f2c575, type: 3}
 --- !u!4 &1588170324 stripped
 Transform:
@@ -24011,6 +24071,22 @@ CapsuleCollider:
   m_Height: 1.8482347
   m_Direction: 1
   m_Center: {x: -0.0010416768, y: 0.04466805, z: 0.00000009313226}
+--- !u!114 &1825079657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825079651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c25b3524c6ee4aab93e045212b78599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpearPieceGlow
+  baseEmission: {r: 0.6, g: 0.15, b: 0.15, a: 0.6}
+  minMultiplier: 0.35
+  maxMultiplier: 0.35
+  pulseSpeed: 2
 --- !u!1001 &1826907979
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26219,6 +26295,22 @@ CapsuleCollider:
   m_Height: 1.8482347
   m_Direction: 1
   m_Center: {x: -0.0010416768, y: 0.04466805, z: 0.00000009313226}
+--- !u!114 &1998651012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998651006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c25b3524c6ee4aab93e045212b78599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpearPieceGlow
+  baseEmission: {r: 0.6, g: 0.15, b: 0.15, a: 0.6}
+  minMultiplier: 0.35
+  maxMultiplier: 0.35
+  pulseSpeed: 2
 --- !u!4 &2002703059 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6547977003745114080, guid: 46364dce0e99c4741a52eb8521d48e6e, type: 3}
