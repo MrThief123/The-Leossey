@@ -3,7 +3,8 @@ Ep2 sound effects
 All five clips in this folder were made for this project. They have no
 external source: each was synthesised from scratch with a short Python and
 NumPy script (additive sine partials, filtered noise, exponential envelopes)
-and written straight to 44.1 kHz mono WAV.
+and written straight to 44.1 kHz mono WAV. The script is not included in
+the repository.
 
   grab.wav        a passenger gets hold of Leo
   complete.wav    carriage cleared

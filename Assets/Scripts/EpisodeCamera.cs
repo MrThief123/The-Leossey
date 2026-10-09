@@ -9,6 +9,7 @@ using UnityEngine;
 // This extends the "track the protagonist" component from workshop 3: rather
 // than sitting still and rotating to look at the target, the rig holds a
 // constant orientation and moves to keep the target framed.
+// https://github.com/feit-comp30019/workshop-3
 public class EpisodeCamera : MonoBehaviour
 {
     [Header("Framing")]

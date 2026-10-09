@@ -9,6 +9,7 @@ using UnityEngine.InputSystem;
 //
 // Input is read by polling the Input System's Keyboard/Mouse devices, the same
 // approach used in workshop 3, rather than the legacy Input.GetAxis API.
+// https://github.com/feit-comp30019/workshop-3
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {

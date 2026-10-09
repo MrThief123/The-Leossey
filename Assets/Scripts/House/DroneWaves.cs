@@ -195,7 +195,8 @@ public class DroneWaves : MonoBehaviour
         StartCoroutine(NextWaveAfterGap());
     }
 
-    // A coroutine rather than a timer variable, as in workshop 7.
+    // A coroutine rather than a timer variable, as in workshop 7:
+    // https://github.com/feit-comp30019/workshop-7
     private IEnumerator NextWaveAfterGap()
     {
         yield return new WaitForSeconds(this.waveGap);
