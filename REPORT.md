@@ -1,6 +1,6 @@
 # Project 2 Report
 
-The Game Design Document (GDD) for *The Leossey* is maintained in `[README.md](README.md)`.
+The Game Design Document (GDD) for *The Leossey* is maintained in [`README.md`](README.md).
 
 ## Table of Contents
 
@@ -119,83 +119,18 @@ Consent/setup 3 min; script 2 min; practice 1–2 min; play 10–15 min; debrief
 
 ### Participants
 
-**Who we are looking for**
+Shwethan recruits through student networks. Eligible participants are students aged 18–25 who play games at least sometimes, have not played or watched a full run of *The Leossey*, and can use a laptop/desktop browser and keyboard. Team members are excluded. We record age range, gaming frequency and relevant puzzle/narrative-game experience for all ten, then alternate eligible recruits between T and Q groups. This remains a small convenience sample.
 
-We're recruiting the audience from our GDD: students aged roughly 18–25 who play short indie and narrative games, and who like stories and puzzles. Knowing the Odyssey or being interested in AI is a bonus, not a requirement. The game needs to work for someone who brings neither.
+- **T1–T5:** live think-aloud sessions in a quiet room or by screen share, with consent for screen/audio recording.
+- **Q1–Q5:** silent play through the deployed link followed by the form; not observed or recorded.
 
-**Ten participants, in two groups of five**
+Consent covers purpose, voluntary participation, pseudonymisation, recording, withdrawal and retention. A restricted code key allows withdrawal until analysis begins, then is deleted. Recordings, Forms and Sheets are stored in the team's restricted Google Drive and deleted after final marking. T participants use a clean browser window so personal content is not recorded.
 
-Five people do the think aloud and five do the questionnaire. Nobody does both.
-
-We split them on purpose. We're testing whether a first-time player can work the game out from what it shows them. Once someone has played, they aren't a first-time player anymore, so putting the same person through both would ruin what the think aloud is for, and it would make the questionnaire results look better than they really are.
-
-Keeping the groups separate also means the two sets of data are independent. The questionnaire group plays without us watching, so we can compare the two and see how much the think-aloud instruction changed the way people played.
-
-We record age range, gaming frequency and relevant puzzle/narrative-game experience for all ten participants, then alternate eligible recruits between the T and Q groups to reduce allocation bias.
-
-**Who we don't include**
-
-- Team members. We already know where everything is.
-- Anyone who has played a build, read the GDD, or seen the gameplay video.
-
-We don't rule anyone out based on gaming experience. We want a mix of people who play a lot and people who play now and then. The GDD assumes some familiarity with short indie games, but the game still has to be learnable without it.
-
-**A bias we know about**
-
-A lot of the people we can reach are other computing students, since they're the easiest for us to find on campus. They use interfaces differently to a general player. They're more willing to try random controls, and more forgiving of rough edges. To stop this affecting the results, no more than half of each group will be computing students, and the rest come from non-computing friends, housemates and uni club chats. We also note who is a computing student, so we can check later whether their feedback is different to everyone else's. This remains a small convenience sample.
-
-**What participants need**
-
-A laptop with a current browser that runs the WebGL build, and a keyboard, since the game is keyboard only. For the think-aloud sessions we check the build loads on their machine before we start, so setup problems don't eat into play time or get written down as gameplay issues.
-
-**Consent and recording**
-
-We capture the think-aloud sessions as written notes plus screen and audio recordings. The lecture says audio suits think aloud best, and it means we can quote people properly in the Evaluation Report instead of paraphrasing them. We record only screen behaviour available in that mode, not unrecorded body language. Questionnaire participants play alone and are not recorded.
-
-Before each session we explain the purpose, voluntary participation, pseudonymisation, recording, withdrawal and data retention. We tell the participant that we're recording and transcribing the session, what we'll use it for, and that they can stop at any time or ask us to turn the recording off. We ask for consent and don't start until we have it. Recordings and transcripts are only used for this subject, and we delete them after final marking. Questionnaire responses don't have names on them.
-
-### Recruitment
-
-**Where we find people**
-
-| Channel | Who it reaches | Why we use it |
-| ------- | -------------- | ------------- |
-| Friends and housemates | Mixed degrees, 18–25 | Quickest to book, and most likely to actually turn up |
-| COMP30019 and other computing students | Student players on campus | Easy to reach in person, but capped at half of each group for the reason above |
-| Uni club group chats | Non-computing students who still fit the GDD audience | Widest reach outside our own degree, and the people with no reason to go easy on us |
-
-**Qualifying criteria**
-
-Before we book anyone, we check in a short message that they:
-
-1. are a student, roughly 18–25;
-2. play games at least sometimes, including some short indie or narrative games;
-3. haven't played *The Leossey*, read our GDD, or seen our gameplay video;
-4. aren't on the team; and
-5. for think aloud only, can do a 30-minute in-person session during the testing window.
-
-**How we run the two groups**
-
-- **Think aloud (5 people, in person).** We book each session as its own slot. We use a library or study room when we can get one, since it's quiet enough for a clean recording. If we can't, we run the session on the participant's own laptop somewhere quiet. Using different machines means WebGL performance will vary, so we write down the device and browser in the notes, and treat any stutter as a problem with that session rather than with the game.
-- **Questionnaire (5 people, remote).** We send the deployed Gradescope WebGL link along with the form, so everyone plays the same build as the think-aloud group. People do these in their own time with a return-by date, and we chase once if we haven't heard back within three days.
-
-**Timing and drop-outs**
-
-Recruiting runs 5–12 Oct and the sessions run 13–19 Oct, matching the timeline above. Friday 16 Oct stays clear for the gameplay video deadline.
-
-People drop out or don't show up, so we confirm 13–14 people rather than exactly 10, and send a reminder the day before each booked session. If the think-aloud group is still short, we move a confirmed questionnaire participant across. We don't do it the other way round, since the in-person sessions are harder to re-book and give us better data.
-
-**Owner**
-
-Shwethan books the five think-aloud slots, gets consent from each participant, sends the questionnaire link to the other five, and chases up responses. This is set out in [Responsibilities](#responsibilities).
-
-Data is stored in the team's restricted Google Drive. A separate code key lets us locate data for withdrawal and is deleted when analysis begins. Recordings, Forms and Sheets are deleted after final marking; participants may request withdrawal before analysis begins. T participants use a clean browser window to avoid recording personal content.
-
-Everyone receives the same deployed build. A load failure is recorded separately as a G5 device/browser incident before a replacement is recruited to preserve five completed sessions.
+Everyone receives the same build. Device and browser are logged for T sessions. A load failure is recorded separately under G5 before a replacement is recruited to preserve five completed sessions per method.
 
 ### Data collection and analysis
 
-Participant codes keep the datasets anonymous and separate. We report T and Q findings as separate `n/5` counts.
+Participant codes keep the datasets pseudonymised and separate. We report T and Q findings as separate `n/5` counts.
 
 
 | Group | Data and tools                                                                                                                                                                          |
