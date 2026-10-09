@@ -3,6 +3,6 @@ Background music. All CC0 (public domain) except the menu track, which is CC-BY-
 MainMenu_EtherealRealms.mp3       menu          Trevor Lentz (CC-BY-SA 3.0)      https://opengameart.org/content/ethereal-gospel-full-soundtrack
 Ep1_WhenTheShadowsGather.ogg      office        Tsorthan Grove                   https://opengameart.org/content/when-the-shadows-gather
 Ep2_Catchy.ogg                    train         Spring Spring                    https://opengameart.org/content/catchy
-Ep3_JazzAug30.mp3                 casino        Alex McCulloch (Pro Sensory)     https://opengameart.org/content/jazz-aug-30
+Ep3_JazzNCas.mp3                  casino        Alex McCulloch (Pro Sensory)     https://opengameart.org/content/jazz-aug-30 (trimmed and re-encoded by the team)
 Ep4_CynicBattleLoop.ogg           drone fight   Ferk, from cynicmusic            https://opengameart.org/content/cynic-battle-loop
 Ending_Together.mp3               reunion       hothxcc (WAV converted to MP3)   https://opengameart.org/content/together
