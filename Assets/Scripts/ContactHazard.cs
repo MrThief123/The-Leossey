@@ -42,6 +42,19 @@ public class ContactHazard : MonoBehaviour
     private Transform target;
     private Quaternion rest;
 
+    // True across the telegraph, before the reach lands. Additive and read-only
+    // from outside: Ep2 hangs a phone notification on the rising edge so a
+    // passenger is audible just before it lunges. Nothing else in the game
+    // reads it, and nothing here depends on anyone doing so.
+    public bool Telegraphing { get; private set; }
+
+    // 0 while idle, ramping to 1 across the telegraph, held at 1 through the
+    // reach. The same value that drives the lean, exposed so Ep2's passengers
+    // can drive an arms-out animation from it: Telegraphing alone drops back
+    // to false the instant the reach starts, which would snap them to idle at
+    // the exact moment they are grabbing someone.
+    public float Extension { get; private set; }
+
     // One catch per reach window, otherwise a player standing still is caught
     // on every frame of it and the episode restarts several times over.
     private bool spent;
@@ -82,9 +95,12 @@ public class ContactHazard : MonoBehaviour
                 ? Mathf.InverseLerp(telegraphStart, reachStart, cycle)
                 : 1.0f;
 
-        Pose(Mathf.Max(extension, this.lingered / this.linger));
+        this.Extension = Mathf.Clamp01(Mathf.Max(extension, this.lingered / this.linger));
+        Pose(this.Extension);
 
         var reaching = cycle >= reachStart;
+        this.Telegraphing = !reaching && cycle >= telegraphStart;
+
         if (!reaching) this.spent = false;
 
         if (!inside || this.spent) return;
