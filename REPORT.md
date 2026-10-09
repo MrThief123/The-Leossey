@@ -80,11 +80,11 @@ The remaining GUESS-18 subscales describe experience quality; they are not addit
 
 #### Measurable targets (timing and completion)
 
-For T1–T5, the facilitator checks episode times and restarts against these internal design benchmarks. Q-group time is self-reported and analysed separately. Think aloud may slow play, so crossing a benchmark triggers investigation rather than automatically proving a defect.
+The design requirement is an unassisted full run of about 10 minutes. Because speaking can slow play, T1–T5 also have a 1.5× think-aloud investigation allowance. Q-group time is self-reported and analysed separately.
 
 
-| Segment        | Design target | Acceptable time | Expected restarts               |
-| -------------- | ------------- | --------------- | ------------------------------- |
+| Segment        | Design target | T-session allowance | Expected restarts               |
+| -------------- | ------------- | ------------------- | ------------------------------- |
 | Opening cards  | ~20 sec       | ~30 sec         | n/a                             |
 | 1 - Office     | ~3 min        | ~4.5 min        | 2                               |
 | Transit        | ~10 sec       | ~15 sec         | n/a                             |
@@ -96,9 +96,9 @@ For T1–T5, the facilitator checks episode times and restarts against these int
 
 **Design benchmarks**
 
-- At least 4/5 T participants complete each episode within its acceptable time and finish the game in one sitting.
+- At least 4/5 T participants complete each episode within its T-session allowance and finish the game in one sitting.
 - Median T-group full-run time is at most 15 minutes; report every result and the full range.
-- More than twice an episode target is a Major issue; two minutes without progress is a Blocker.
+- Exceeding the T-session allowance is a Major issue; two minutes without progress is a Blocker.
 - Expected restarts define "repeated": more than 2 Office/House restarts, 4 Train restarts, or 2 resets per Casino game.
 
 
@@ -111,7 +111,9 @@ Both groups **play *The Leossey* from title screen to ending in one sitting**, w
 
 **Hint policy**
 
-The KEEP TALKING cue is a verbalisation reminder, not gameplay help. After two minutes without progress, the facilitator records a blocker and gives the smallest standard hint: read the objective; use the spear on the camera; hold Interact at the train door; follow the displayed Casino order; or press Interact near a drone. The exact hint and time are logged. All later measures that the hint could plausibly influence are marked **assisted/exposed** and are not treated as independent discovery.
+This policy applies only to T sessions. The KEEP TALKING cue is a verbalisation reminder, not gameplay help. After two minutes without progress, the facilitator records a blocker and gives the smallest standard hint: read the objective; use the spear on the camera; hold Interact at the train door; follow the displayed Casino order; or press Interact near a drone. The exact hint and time are logged. All later measures that the hint could plausibly influence are marked **assisted/exposed** and are not treated as independent discovery.
+
+Q participants are told not to seek gameplay help. If they cannot continue, they stop and record the last segment reached and the reason in S0; they remain one of Q1–Q5 and are reported as an incomplete playthrough. If they did receive help, they record it and affected mechanic/time answers are marked assisted. A build-load failure is instead recorded under G5 and replaced because no gameplay occurred.
 
 **Session structure (think aloud, about 19–25 minutes)**
 
@@ -168,7 +170,8 @@ These appear after GUESS-18 and are never included in its score. We use plain ga
 
 | #   | Question                                                                                                            | Answer format                                                                                                                                                        | Goal           |
 | --- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| S1  | What is your age range?                                                                                             | 18–21 / 22–25 / 26+                                                                                                                                                  | Audience check |
+| S0  | Did you reach the ending without help? If not, what was the last segment reached, why did you stop, and what help did you receive? | Yes / No, then details | G1, G5 |
+| S1  | What is your age range?                                                                                             | 18–21 / 22–25                                                                                                                                                        | Audience check |
 | S2  | How often do you play video games?                                                                                  | Daily / Weekly / Monthly / Rarely                                                                                                                                    | Audience check |
 | S3  | How well do you know the story of the Odyssey?                                                                      | Not at all / A little / Well                                                                                                                                         | Context for S8 |
 | S4  | Which of these did you work out without help? Tick any that apply. What, if anything, stayed unclear?               | Throw the spear at the camera / Hold Interact to open the train doors / Play the casino games in order / Punch the drones once they were in range; then an open line | G1             |
@@ -187,7 +190,7 @@ These appear after GUESS-18 and are never included in its score. We use plain ga
 
 1. **Think aloud:** code each incident by episode, goal, type, severity and assisted/exposed status. The facilitator and Sean reconcile their coding. Report participant-level times/restarts, median and full range against the design benchmarks. Debrief comments remain retrospective.
 2. **GUESS-18:** reverse-score boredom as `8 − response`; average each subscale's two items. If either is N/A/missing, leave that subscale unscored. Sum all nine subscales to 9–63 only when all are scorable. Report individual scores, median, range and denominator—no pass mark, norms, reliability or inferential tests.
-3. **Supplement:** report closed responses as `n/5` and group open answers by concrete issue. Check story recall for three beats: job lost to AI, company pursuit and journey home to Pen. Odyssey recognition is interpreted alongside prior familiarity.
+3. **Supplement:** report completion/help status from S0, closed responses as `n/5`, and open answers by concrete issue. Check story recall for three beats: job lost to AI, company pursuit and journey home to Pen. Odyssey recognition is interpreted alongside prior familiarity.
 4. **Triangulation:** describe matching T and Q findings together but never pool them. For example, `3/5 T` observed and, separately, `2/5 Q` self-reported.
 5. **Prioritisation:** investigate every blocker. Fix technical blockers; make design changes when corroborated by at least two participants or when one severe incident clearly prevents progress.
 
@@ -195,7 +198,7 @@ These appear after GUESS-18 and are never included in its score. We use plain ga
 | Severity    | Meaning                                                      | Fix rule                                                             |
 | ----------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **Blocker** | Hint/two-minute stall, load failure or progress-stopping bug | Investigate always; fix if reproducible or clearly progress-stopping |
-| **Major**   | Repeated restarts or episode beyond acceptable time          | Fix when corroborated by 2+ participants                             |
+| **Major**   | Repeated restarts or episode beyond its T-session allowance  | Fix when corroborated by 2+ participants                             |
 | **Minor**   | Brief self-resolved confusion or cosmetic issue              | Fix if time allows                                                   |
 
 
@@ -261,7 +264,7 @@ TODO - see specification for details
 
 ### Evaluation methods
 
-Keebler, J. R., Shelstad, W. J., Smith, D. C., Chaparro, B. S., & Phan, M. H. (2020). Validation of the GUESS-18: A short version of the Game User Experience Satisfaction Scale (GUESS). *Journal of Usability Studies, 16*(1), 49–62. [https://doi.org/10.5555/3532747.3532752](https://doi.org/10.5555/3532747.3532752)
+Keebler, J. R., Shelstad, W. J., Smith, D. C., Chaparro, B. S., & Phan, M. H. (2020). Validation of the GUESS-18: A short version of the Game User Experience Satisfaction Scale (GUESS). *Journal of Usability Studies, 16*(1), 49–62. DOI: 10.5555/3532747.3532752. [ACM record](https://dl.acm.org/doi/abs/10.5555/3532747.3532752) · [Open full text](https://commons.erau.edu/cgi/viewcontent.cgi?article=2647&context=publication)
 
 The 18 statements in this plan are reproduced unchanged from Appendix B of that paper, for this coursework report. Scoring follows the paper: reverse-code the boredom statement, average the two statements in a subscale, and sum the nine subscale means for a total from 9 to 63 when every subscale has a score.
 
@@ -270,6 +273,8 @@ Evans, V. (2022, August 23). *Using think-aloud methods for student usability te
 The think-aloud script, the request to say thoughts as they occur, the KEEP TALKING reminder, the decision to stay quiet during play, and the debrief straight after the session follow this guidance. The two-minute hint rule is ours, and the plan says so.
 
 RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [https://www.ruxresearch.com/the-guess](https://www.ruxresearch.com/the-guess)
+
+Genay, A. (2026). *Lecture 9: Evaluation Techniques and Project 1 Feedback*. COMP30019 Graphics and Interaction, The University of Melbourne. [Lecture slides](spec/2026-Lecture09-GDDFeedback-Evaluation-1.pdf)
 
 ### Fonts
 
