@@ -101,3 +101,6 @@ InitTestScene*.unity*
 # VS Code and solution files
 .vscode/
 *.slnx
+
+# Archived video production files from M3
+/GoatsUnite_Video_Recovery_2026-10-12/
