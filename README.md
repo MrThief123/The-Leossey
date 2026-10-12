@@ -673,6 +673,17 @@ Asset sources that ship in the build. Every individual model, music track and so
 
 *Per-clip music and sound effect credits are in REPORT.md's References.*
 
+### EVA and Cyclops assets
+
+These assets were first used for the M3 video and are now connected to the gameplay scenes. The Cyclops camera prefab follows the existing office head sweep and is hidden when the spear destroys it. EVA replaces the casino host capsule visually; the existing collider, pulsing spotlight and puzzle progression remain in place.
+
+| Asset | Source and licence | Files and gameplay use |
+| ----- | ------------------ | -------------- |
+| EVA host | [Quaternius, Ultimate Modular Men Pack](https://quaternius.com/packs/ultimatemodularcharacters.html), CC0 1.0 | `Assets/Art/EVA/EVA_Host.prefab` and `Art/`: Formal character, adapted hair/skirt meshes, materials and holographic overlay. Licence: `Assets/Art/EVA/Art/License.txt`. |
+| Cyclops security camera | [Chafmere, Low Poly Rigged Security Camera](https://chafmere.itch.io/low-poly-security-camera), CC0 | `Assets/Art/Chafmere/SecurityCamera/`: OBJ, albedo texture, materials and `SecurityCameraVisual.prefab` with a red emissive optic. Licence: `LICENSE.txt` in that folder. |
+
+Codex / Unity MCP use for the video is recorded in [REPORT.md — Use of AI tools](REPORT.md#use-of-ai-tools).
+
 ### Visual reference material
 
 Third-party imagery used **inside this document only**, as tone and gameplay reference. None of it ships in the game, and nothing here is imported into `Assets/`.
