@@ -23,6 +23,12 @@ using UnityEngine.UI;
 // the palette reserves amber for this scene precisely so arrival reads as
 // arrival. Nothing here hardcodes it.
 //
+// Plays over Trailer_Home, frozen on the embrace (see IntroCutscene.PlayEnding),
+// so the scrim is translucent rather than the died screen's near-opaque
+// panel -- Pen and Leo should still read behind the card -- with a second,
+// smaller panel just behind the text to keep it legible over whatever the
+// shot's lighting happens to be doing there.
+//
 // Built at runtime like the died screen, so no scene or prefab is touched.
 public class EndingScreen : MonoBehaviour
 {
@@ -73,9 +79,13 @@ public class EndingScreen : MonoBehaviour
         screen.group.interactable = false;
         screen.group.alpha = 0.0f;
 
-        // Darker and more opaque than the died screen's scrim: this one is
-        // meant to close the game down, not sit over a paused episode.
-        Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 0.97f));
+        // Just enough of a tint to read as a card rather than bare UI text
+        // floating over the shot -- the embrace behind it is the point.
+        Panel(root.transform, new Color(0.02f, 0.02f, 0.03f, 0.35f));
+
+        // A tighter, darker panel behind the text block alone, so it stays
+        // legible wherever the shot's own lighting lands.
+        TextBacking(root.transform);
 
         screen.headline = Label(root.transform, "Headline", 104.0f, new Vector2(0.0f, 54.0f), FontStyles.Bold);
         screen.subline = Label(root.transform, "Subline", 34.0f, new Vector2(0.0f, -95.0f), FontStyles.Normal);
@@ -97,6 +107,23 @@ public class EndingScreen : MonoBehaviour
 
         var image = holder.AddComponent<Image>();
         image.color = colour;
+        image.raycastTarget = false;
+    }
+
+    private static void TextBacking(Transform parent)
+    {
+        var holder = new GameObject("TextBacking", typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(1500.0f, 520.0f);
+        rect.anchoredPosition = new Vector2(0.0f, -45.0f);
+
+        var image = holder.AddComponent<Image>();
+        image.color = new Color(0.02f, 0.02f, 0.03f, 0.55f);
         image.raycastTarget = false;
     }
 
@@ -140,7 +167,11 @@ public class EndingScreen : MonoBehaviour
         Time.timeScale = 0.0f;
 
         yield return Fade(a => this.group.alpha = a, 0.0f, 1.0f, 0.9f);
-        yield return new WaitForSecondsRealtime(0.35f);
+
+        // Longer than the died screen's beat: the embrace behind the card
+        // is the pay-off the whole run has been building to, so it gets a
+        // moment on its own before any text arrives over it.
+        yield return new WaitForSecondsRealtime(1.1f);
 
         yield return Fade(a => this.headline.alpha = a, 0.0f, 1.0f, 0.7f);
         yield return new WaitForSecondsRealtime(0.45f);

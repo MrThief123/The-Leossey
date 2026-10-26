@@ -27,6 +27,31 @@ public class GameFlow : MonoBehaviour
         SetPaused(false);
     }
 
+    // Each call is independent: one throwing shouldn't silently cancel the
+    // other (an uncaught exception aborts the rest of the method it came
+    // from), and a menu dress-up failing is a cosmetic bug, not one that
+    // should ever take down the rest of StartScene with it.
+    private void Start()
+    {
+        if (SceneManager.GetActiveScene().name != "StartScene") return;
+
+        TryInstall("MenuLook", MenuLook.Install);
+        TryInstall("MenuCityscape", MenuCityscape.Install);
+    }
+
+    private static void TryInstall(string name, System.Action install)
+    {
+        try
+        {
+            install();
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"{name}.Install() failed; continuing without it.");
+            Debug.LogException(e);
+        }
+    }
+
     // Esc is read by PlayerController and raised as an event, so the key is
     // bound in one place rather than polled here as well.
     private void OnEnable()
@@ -95,7 +120,22 @@ public class GameFlow : MonoBehaviour
 
         var pages = new System.Collections.Generic.List<string>(StoryCard.Opening);
         pages.Add(StoryCard.ChapterFor("Ep1_Office"));
-        StoryCard.Play(pages.ToArray(), () => SceneManager.LoadScene("Ep1_Office"), this.openingKnock);
+
+        // The knock only plays under the story cards, so it has to fire
+        // before they hand off into the cutscenes below -- by then StartScene
+        // (and this openingKnock) no longer exists.
+        StoryCard.Play(pages.ToArray(),
+            () => IntroCutscene.PlaySequence(IntroCutscene.Opening, () => LoadEpisodeScene("Ep1_Office")),
+            this.openingKnock);
+    }
+
+    // The trailer shot that introduces an episode, played once right before
+    // its scene loads. Only the paths that arrive at an episode fresh go
+    // through here -- Reload() deliberately bypasses this and reloads the
+    // episode directly, so dying doesn't replay the intro every time.
+    private static void LoadEpisodeScene(string sceneName)
+    {
+        IntroCutscene.Play(IntroCutscene.ForEpisode(sceneName), () => SceneManager.LoadScene(sceneName));
     }
 
     // Shows the controls card first. timeScale is left alone until the load,
@@ -105,7 +145,7 @@ public class GameFlow : MonoBehaviour
         StoryCard.Play(new[] { StoryCard.Controls, StoryCard.ChapterFor(sceneName) }, () =>
         {
             Time.timeScale = 1.0f;
-            SceneManager.LoadScene(sceneName);
+            LoadEpisodeScene(sceneName);
         });
     }
 
@@ -117,7 +157,7 @@ public class GameFlow : MonoBehaviour
         StoryCard.Play(new[] { StoryCard.ChapterFor(sceneName) }, () =>
         {
             Time.timeScale = 1.0f;
-            SceneManager.LoadScene(sceneName);
+            LoadEpisodeScene(sceneName);
         });
     }
 
@@ -165,7 +205,7 @@ public class GameFlow : MonoBehaviour
         if (this.finishing) return;
         this.finishing = true;
 
-        EndingScreen.Play(ReturnToMainMenu);
+        IntroCutscene.PlayEnding(() => EndingScreen.Play(ReturnToMainMenu));
     }
 
     // Set while the died screen is playing, so a second hazard landing during
