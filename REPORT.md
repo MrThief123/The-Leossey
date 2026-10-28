@@ -252,7 +252,152 @@ TODO - see specification for details
 
 ## Shaders and Special Effects
 
-TODO - see specification for details
+The game uses two custom Cg/HLSL shaders and one custom particle system. Both shaders were first written for Project 1. Their code is unchanged, but in Project 2 they now run in the final episodes during normal play rather than only in test scenes. The drone shader is used on every enemy in Episode 4. The billboard shader is used on the train in Episode 2, and its material was retuned for EVA in Episode 3. The particle system is new for Project 2.
+
+All GIFs below were recorded from the game camera during play, without the HUD.
+
+### Shader 1: Drone hull deformation
+
+**Source:** [`Assets/Shaders/DroneShader.shader`](Assets/Shaders/DroneShader.shader)
+
+#### What it does
+
+The shader makes the drone hull ripple, as if the skin over the machine is alive. The work is split between the two stages:
+
+- **Vertex stage.** Each vertex is pushed along its normal by a sum of three sine waves. Each wave runs in its own direction (`WAVE_DIR_0/1/2`); the directions are picked so they aren't parallel or axis-aligned, so the ripples cross each other instead of lining up. Each octave doubles the frequency and halves the amplitude (×1, ×2, ×4 and ×1, ×0.5, ×0.25), and each scrolls at a different speed (×1, ×1.6, ×2.3), so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the analytic gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
+- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look like the flat, undeformed hull. To fix this, the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
+
+This can't easily be done with the built-in features and C#. Doing the same deformation on the CPU would mean rewriting every vertex of every drone each frame and re-uploading the mesh, and the Standard shader can't bend its normals to match. On the GPU, each drone costs only a few sines per vertex.
+
+#### How it is used in the game
+
+In Episode 4, the house invasion, the drones are the enemies Leo has to punch. A wave of drones arrives through the gate, and the ripple is what makes them look like a threat rather than toy quadcopters. When a drone is hit, it shatters into the particle effect below; its copper debris matches the copper crests.
+
+| Episode 4 during play (drone waves arriving) | Follow camera on a single drone until it is punched |
+| --- | --- |
+| ![Drone waves in Episode 4](Images/shader-ep4-drone-gameplay.gif) | ![Close-up of the drone deformation](Images/shader-ep4-drone-closeup.gif) |
+
+The close-up shows the deformation changing over time. The ripples cross the hull in three directions, the copper tint follows the crests, and the specular highlight bends with the ripples because of the normal correction.
+
+#### Setup
+
+- **Material.** [`Assets/Materials/Drone.mat`](Assets/Materials/Drone.mat) sets the parameters below. It is applied to the `Body` mesh of [`Assets/Resources/Drone.prefab`](Assets/Resources/Drone.prefab). Only the body uses it; the arms and rotors stay on a plain material, so the moving parts stay rigid.
+
+  | Parameter | Value | Why |
+  | --- | --- | --- |
+  | `_Amplitude` | 0.12 | Big enough to see from the top-down camera, small enough that the hull keeps its shape |
+  | `_Frequency` | 6 | About two or three ripples across the body; higher looked like noise from gameplay distance |
+  | `_Speed` | 2 | Calm, breathing motion rather than vibration |
+  | `_NormalFix` | 1 | Full normal correction (0 shows the uncorrected lighting, for comparison) |
+  | `_MaxTilt` | 1 | Stops the normals flipping on the highest octave |
+  | `_BaseColour` / `_CrestColour` | grey-blue (0.42, 0.44, 0.48) / copper (0.62, 0.44, 0.34) | Cold machine colour in the troughs, warm stretched metal on the crests |
+  | `_AmbientColour` | (0.35, 0.37, 0.42) | `UNITY_LIGHTMODEL_AMBIENT` comes out black with Skybox ambient, so ambient is set on the material instead |
+  | `_Ka`, `_Kd`, `_Ks`, `_SpecN` | 1, 1, 1, 40 | Standard Blinn-Phong weights from workshop 5 |
+
+- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
+- **Spawning.** [`Assets/Scripts/House/DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs) loads the prefab from `Resources` and spawns waves of 3, 5 and 10 drones around the gate once Leo walks through it.
+
+#### Limitations
+
+- The shader only uses the main directional light (`ForwardBase`). There is no additional-light pass.
+- Shadows come from the `Fallback "Diffuse"` shadow caster, which uses the undeformed mesh, so the shadow doesn't ripple. From the top-down camera, this is hard to notice.
+
+#### External resources
+
+The code stub is © 2010–2012 SharpDX (Alexandre Mutel), adapted for COMP30019 by Jeremy Nicholson, Chris Ewin and Alex Zable. The shader also builds on the sine displacement from [workshop 4](https://github.com/feit-comp30019/workshop-4), Blinn-Phong from the [workshop 5 solution](https://github.com/feit-comp30019/workshop-5-solution), and layered sums of sines from [workshop 6](https://github.com/feit-comp30019/workshop-6). These are also listed under [Code and shader references](#code-and-shader-references).
+
+### Shader 2: Holographic billboard
+
+**Source:** [`Assets/Shaders/HolographicBillboard.shader`](Assets/Shaders/HolographicBillboard.shader)
+
+#### What it does
+
+The shader draws a see-through, glitching hologram without any texture. Everything on the surface is generated in the fragment stage from UVs, time and a one-line hash:
+
+- **Procedural ad content.** UV y is split into `_ContentRows` rows. For each row, the hash decides whether the row has a bar, where the bar starts and how long it is. A gutter is cut above and below each bar so the rows read as separate lines of text. The rows scroll slowly upwards.
+- **Scanlines.** `frac` gives a sawtooth up the panel, `sin(saw * PI)` rounds each tooth into a band, and `pow(…, _ScanSharpness)` tightens the bands. The bands scroll with time.
+- **Refresh sweep.** A bright band travels up the panel on its own cycle, like a projector redrawing.
+- **Rim and border.** A fresnel rim, `1 - |N·V|`, makes edges turning away from the camera glow. The `abs` is needed because the shader is two-sided (`Cull Off`), so back faces arrive with flipped normals. Seen head-on, the rim is almost zero, so a border drawn from the UVs keeps the frame visible.
+- **Glitch.** Time is cut into ticks. On about 20% of ticks (`step(0.80, Hash(tick))`), a glitch fires. The vertex stage shoves the whole panel sideways in object space, and the fragment stage tears horizontal bands sideways by different amounts. A flicker term dims the whole panel slightly at random.
+- **Transparency.** Alpha follows brightness, so the gaps between scanlines and rows are mostly clear and the city shows through. The pass uses `Blend SrcAlpha OneMinusSrcAlpha` and `ZWrite Off`, so near panels don't cut holes in far ones.
+
+None of this is possible with the Standard shader. Faking it in C# would need a render texture per panel redrawn every frame. Here it is roughly 30 lines of fragment code and no texture memory, which also helps with the 250 MB build limit.
+
+#### How it is used in the game
+
+- **Episode 2 (train).** 30 billboards line both sides of the track and scroll past the carriage windows. They are the main thing that sells the night-time future city outside the train, and they glitch out of sync with each other, so the skyline never looks static.
+- **Episode 3 (casino).** EVA, the casino host, is a hologram. The same shader is layered over her body and clothes as a second material, so she glows cyan at the edges and has scrolling data lines across her sleeves and skirt. This tells the player she isn't a real person before she says so.
+
+| Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
+| --- | --- |
+| ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
+
+![EVA hologram overlay in Episode 3](Images/shader-ep3-eva-hologram.gif)
+
+#### Setup
+
+- **Episode 2 material.** [`Assets/Materials/HologramBillboard.mat`](Assets/Materials/HologramBillboard.mat) is shared by all 30 panels in [`Assets/Scenes/Ep2_Train.unity`](Assets/Scenes/Ep2_Train.unity). It uses the default "advert" look:
+
+  | Parameter | Value | Why |
+  | --- | --- | --- |
+  | `_TintColour` / `_GlowColour` | cyan / pale cyan | Matches the cyan neon in the rest of the train episode |
+  | `_Brightness`, `_Opacity` | 1.4, 0.85 | Bright enough to read against the dark sky, still see-through |
+  | `_ContentRows`, `_ContentDensity`, `_ContentStrength` | 14, 0.62, 0.8 | Few, thick rows that read as text from the moving train |
+  | `_ScanDensity`, `_ScanStrength` | 140, 0.55 | Clear scanlines without hiding the content |
+  | `_GlitchRate`, `_GlitchTear`, `_GlitchPush` | 4, 0.09, 0.06 | Glitches roughly once per second per panel |
+  | `_FresnelStrength`, `_BorderStrength` | 1, 1.2 | The frame is visible even when the panel faces the camera |
+
+- **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
+- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
+
+#### Limitations
+
+- Because it uses `ZWrite Off`, overlapping transparent panels aren't sorted per pixel. Panels are sorted per object, which is fine with flat billboards spaced out along a row.
+- On EVA, cyan on her ivory outfit is low-contrast, so the effect is strongest on her outline and darker parts.
+
+#### External resources
+
+The hash one-liner is from [The Book of Shaders, chapter 10](https://thebookofshaders.com/10/), and the transparency and blending setup is from [workshop 6](https://github.com/feit-comp30019/workshop-6). These are also listed under [Code and shader references](#code-and-shader-references).
+
+### Particle system: Drone shatter
+
+**Prefab:** [`Assets/Prefabs/DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)
+
+#### What it does
+
+When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) removes the drone and spawns this prefab at its position. The drone then bursts into a cloud of tumbling copper cubes. The cubes fly outwards, fall, bounce off the floor and shrink away within about a second. This is the main hit feedback in Episode 4: it confirms the punch landed and that the drone is gone. A fast, readable burst matters because in the last wave there are 10 drones at once.
+
+| Shatter during play (Episode 4) | Same moment slowed down |
+| --- | --- |
+| ![Drone shatter](Images/particle-ep4-shatter.gif) | ![Drone shatter, slowed](Images/particle-ep4-shatter-slow.gif) |
+
+#### Attributes modified
+
+| Module / attribute | Value | Reasoning |
+| --- | --- | --- |
+| Duration / Looping | 1 s, off | One burst per hit, not a continuous emitter |
+| Stop action | Destroy | The prefab cleans itself up, so no script is needed to remove it |
+| Emission | one burst of 28–40 at t = 0, rate 0 | Everything appears at once, which reads as breaking apart rather than leaking |
+| Max particles | 60 | Covers the largest burst, and keeps 10 overlapping shatters cheap |
+| Start lifetime | 0.8–1.4 s | Long enough to see the pieces land, short enough not to clutter the next wave |
+| Start speed | 3–7 | Pieces leave the drone quickly, so it feels like a hard hit |
+| Start size | 0.08–0.25 | Small enough to look like pieces of the hull, not whole blocks |
+| 3D start rotation | 0–2π on each axis | Every cube starts at a different angle |
+| Rotation over lifetime | ±540°/s on each axis | Debris tumbles in the air instead of sliding |
+| Size over lifetime | holds at 1 until 70% of life, then shrinks to 0 | Pieces stay fully visible for most of the effect, then fade out without popping |
+| Gravity modifier | 1.2 | Slightly heavier than default, so the pieces arc down onto the floor quickly |
+| Shape | Sphere, radius 0.35, emit from volume | Roughly the size of the drone body, so pieces come from all over it, not one point |
+| Collision | World, dampen 0.5 | Pieces bounce off the floor and walls instead of falling through them |
+| Simulation space | World | Pieces keep flying on their own paths instead of moving with the spawner |
+| Renderer | Mesh (Cube) | Solid 3D chunks match the low-poly style better than flat sprites |
+| Material | [`Assets/Materials/DroneDebris.mat`](Assets/Materials/DroneDebris.mat): copper (0.62, 0.44, 0.34), smoothness 0.55, metallic 0.3, slight emission | Same colour as the drone shader's `_CrestColour`, so the debris looks like it came from the hull. The slight emission keeps it visible on the dark floor; the earlier dark grey frame material disappeared against it |
+
+#### Randomness
+
+- **Burst count:** 28–40 per burst, so no two shatters have the same number of pieces.
+- **Per-particle values:** lifetime, speed and size are each random between two constants. The pieces spread out unevenly, land at different times and differ in size.
+- **3D start rotation and rotation over lifetime:** random per particle on every axis, so the cubes tumble in different ways.
+- **Emit from the sphere volume:** each piece starts at a random point inside the drone body, with its direction pointing outwards from the centre.
 
 ## Summary of Contributions
 
@@ -375,4 +520,4 @@ Every use of an AI tool in this report is listed below, as the specification's A
 | Where                             | Tool            | Exactly how it was used                                                                                                                                                                                                                                                                                            |
 | --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | M3 Gameplay Video Captures | Codex (Unity MCP) | Codex was used through Unity MCP to adapt trailer assets, rig custom cameras and stage custom cutscene shots. The team selected and edited the captured custom footage, as well as capturing gameplay footage, mixing audio, and editing the video. |
-| Evaluation Plan (all subsections) | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
+| Evaluation Plan | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
