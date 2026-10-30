@@ -256,6 +256,16 @@ TODO - see specification for details
 
 ## Summary of Contributions
 
+Lim Ja Sean 1564225: 
+All Casino changes: 
+1. changed from basic greybox scene to fully completed scene with assets (casino rooftop scene)
+2. implemented sound effects to enhance gameplay (positive/negative feedback)
+3. used user testing to fix bugs:
+3.1. extended walls so players can't go around barriers
+3.2. Added new PulseGuideLight shader, pulses a light on the correct station when players interact with the wrong station
+
+Eval report section: made observational google form and excel template for speak aloud user testing.
+
 TODO - see specification for details
 
 ## References and External Resources
