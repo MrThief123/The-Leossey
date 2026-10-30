@@ -25,7 +25,7 @@ public class RiggedSlotMinigame : CasinoMinigame
 {
     public override string Title => "EVA'S SLOT MACHINE";
     public override string Subtitle => "It is not random. Break the pattern.";
-    public override string ControlHint => "[Space] Pull lever   [1-5] Predict";
+    public override string ControlHint => "Watch: learn the pattern   Predict: [1-5] then [Space] pull lever";
 
     private const int Seven = 0, Bell = 1, Cherry = 2, Bar = 3, Eye = 4;
     private const int SymbolCount = 5;
@@ -167,8 +167,8 @@ public class RiggedSlotMinigame : CasinoMinigame
     private IEnumerator ObserveSpin(int index, int total)
     {
         status.color = MinigameUI.Success;
-        status.text = $"[SPACE] PULL THE LEVER     WATCH  {index + 1} / {total}";
-        yield return WaitForAnyKey(Key.Space);
+        status.text = $"WATCH  {index + 1} / {total}  —  the machine is rigged, learn its pattern";
+        yield return new WaitForSeconds(1.5f);
 
         var outcome = NextOutcome();
         yield return SpinReels(outcome);
@@ -187,7 +187,7 @@ public class RiggedSlotMinigame : CasinoMinigame
             selection = -1;
             RefreshButtons(-1);
             status.color = MinigameUI.Success;
-            status.text = "CALL THE NEXT MIDDLE SYMBOL   [1-5]";
+            status.text = "PREDICT THE NEXT MIDDLE SYMBOL: press 1\u20135";
 
             while (true)
             {
@@ -345,7 +345,7 @@ public class RiggedSlotMinigame : CasinoMinigame
 
     private void UpdateProgress()
     {
-        progress.text = $"CALLS {correctCalls} / 4";
+        progress.text = $"Correct predictions: {correctCalls} / 4";
     }
 
     private void RefreshButtons(int selected)
