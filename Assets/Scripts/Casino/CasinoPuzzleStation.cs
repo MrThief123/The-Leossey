@@ -56,6 +56,7 @@ public class CasinoPuzzleStation : MonoBehaviour, IInteractable
         if (!fogController.IsNextStation(stationIndex))
         {
             fogController.RejectOutOfOrder();
+            fogController.GuideToNextStation(); // pulse a beacon on the correct station
             return;
         }
 
