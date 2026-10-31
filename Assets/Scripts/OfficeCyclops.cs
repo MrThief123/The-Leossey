@@ -1,7 +1,9 @@
 // COMP30019 - Graphics and Interaction
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 // The Episode 1 camera-Cyclops. It sweeps side to side, and if Leo is inside
 // its cone with nothing in the way, the episode restarts. Once Leo has all
@@ -35,6 +37,12 @@ public class OfficeCyclops : MonoBehaviour
     [Header("Exit")]
     [SerializeField] private GameObject exitMarker;
     [SerializeField] private float exitRadius = 1.5f;
+
+    // How long Leo keeps walking forward through the checkpoint, and how
+    // fast, before the screen fades out for the chapter card.
+    private const float BoardDuration = 1.4f;
+    private const float BoardSpeed = 2.0f;
+    private const float BoardFadeTime = 0.5f;
 
     private GameFlow flow;
     private Transform player;
@@ -233,6 +241,64 @@ public class OfficeCyclops : MonoBehaviour
 
         this.over = true;
         FollowArrow.Hide();
+        StartCoroutine(BoardTrain());
+    }
+
+    // A short scripted walk through the checkpoint rather than an instant
+    // cut: Leo keeps walking forward into the train and the screen fades to
+    // black around him before GameFlow's own chapter card takes over.
+    private IEnumerator BoardTrain()
+    {
+        PlayerController.InputSuspended = true;
+
+        var controller = this.player.GetComponent<PlayerController>();
+        var forward = this.player.forward;
+
+        var elapsed = 0.0f;
+        while (elapsed < BoardDuration)
+        {
+            if (controller != null) controller.MoveStep(forward * (BoardSpeed * Time.deltaTime));
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        yield return Fade(BuildScrim(), BoardFadeTime);
+
+        // Input stays suspended -- Ep1 is over and the next scene load
+        // (triggered below) will tear this player down anyway.
         if (this.flow != null) this.flow.CompleteEpisode();
+    }
+
+    // A plain black full-screen CanvasGroup, built fresh each time so this
+    // doesn't need a scene-wired overlay just for one short fade.
+    private static CanvasGroup BuildScrim()
+    {
+        var root = new GameObject("BoardingFade", typeof(RectTransform));
+        var canvas = root.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 500;
+
+        var rect = (RectTransform)root.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        root.AddComponent<Image>().color = Color.black;
+
+        var group = root.AddComponent<CanvasGroup>();
+        group.alpha = 0.0f;
+        return group;
+    }
+
+    private static IEnumerator Fade(CanvasGroup group, float duration)
+    {
+        for (var t = 0.0f; t < duration; t += Time.deltaTime)
+        {
+            group.alpha = Mathf.Clamp01(t / duration);
+            yield return null;
+        }
+
+        group.alpha = 1.0f;
     }
 }
