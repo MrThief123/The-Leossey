@@ -75,6 +75,18 @@ public class HUD : MonoBehaviour
         if (current != null) current.WriteObjective(text);
     }
 
+    // A brief line of Leo's own thought, for the moment a player tries
+    // something the episode isn't ready to let happen yet (throwing a spear
+    // that isn't assembled, say). Fades in, holds, fades out -- not a pill,
+    // because nothing about it should persist once it's made its point.
+    public static void ShowHint(string text)
+    {
+        if (current != null) current.DisplayHint(text);
+    }
+
+    private TMP_Text hintLabel;
+    private Coroutine hintRoutine;
+
     private void Awake()
     {
         current = this;
@@ -132,6 +144,36 @@ public class HUD : MonoBehaviour
         this.objective = text;
         this.objectiveLabel.text = text;
         this.objectivePill.SetActive(!this.introPlaying && !string.IsNullOrEmpty(text));
+    }
+
+    private void DisplayHint(string text)
+    {
+        if (this.hintRoutine != null) StopCoroutine(this.hintRoutine);
+        this.hintRoutine = StartCoroutine(PlayHint(text));
+    }
+
+    // Fade in, hold, fade out. Restarting on a fresh press (StopCoroutine
+    // above) rather than queuing means a player who keeps trying just keeps
+    // the same line on screen instead of stacking repeats.
+    private IEnumerator PlayHint(string text)
+    {
+        if (this.hintLabel == null)
+        {
+            this.hintLabel = Line((RectTransform)transform, "", 34.0f, -220.0f, this.objectiveLabel.font, this.accent);
+            this.hintLabel.gameObject.AddComponent<CanvasGroup>();
+        }
+
+        var group = this.hintLabel.GetComponent<CanvasGroup>();
+        this.hintLabel.text = text;
+        this.hintLabel.gameObject.SetActive(true);
+        group.alpha = 0.0f;
+
+        yield return Tween(0.2f, t => group.alpha = t);
+        yield return new WaitForSeconds(1.6f);
+        yield return Tween(0.3f, t => group.alpha = 1.0f - t);
+
+        this.hintLabel.gameObject.SetActive(false);
+        this.hintRoutine = null;
     }
 
     // Scaled time throughout, so pausing on entry holds the intro rather

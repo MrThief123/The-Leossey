@@ -256,7 +256,12 @@ TODO - see specification for details
 
 ## Summary of Contributions
 
-TODO - see specification for details
+| Name | Contributions |
+| ---- | -------------- |
+| Ishan | Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen. |
+| Skanda | TODO |
+| Shwethan | TODO |
+| Sean | TODO |
 
 ## References and External Resources
 

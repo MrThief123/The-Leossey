@@ -79,10 +79,22 @@ public class OfficeCyclops : MonoBehaviour
         var yaw = this.baseYaw + this.sweepAngle * Mathf.Sin(Time.time * this.sweepSpeed);
         this.head.rotation = Quaternion.Euler(0.0f, yaw, 0.0f);
 
+        // Spear's assembled: point Leo at the camera rather than its sweeping
+        // head, or the arrow would wobble side to side with every sweep.
+        if (Episode1HUD.HasSpear) FollowArrow.PointTo(this.transform);
+
         if (Episode1HUD.HasSpear && ThrowPressed() && InRange(this.throwRange) && CanSee())
         {
             ThrowSpear();
             return;
+        }
+
+        // Tried to throw within range but the spear isn't assembled yet --
+        // tell him why nothing happened rather than leaving the button feel
+        // broken.
+        if (!Episode1HUD.HasSpear && ThrowPressed() && InRange(this.throwRange) && CanSee())
+        {
+            HUD.ShowHint("Hmm... I need to collect all the pieces first.");
         }
 
         if (InCone() && CanSee())
@@ -189,7 +201,12 @@ public class OfficeCyclops : MonoBehaviour
 
         this.head.gameObject.SetActive(false);
         if (this.coneLight != null) this.coneLight.enabled = false;
-        if (this.exitMarker != null) this.exitMarker.SetActive(true);
+        if (this.exitMarker != null)
+        {
+            this.exitMarker.SetActive(true);
+            // Camera's down -- same arrow, new destination: the train platform.
+            FollowArrow.PointTo(this.exitMarker.transform);
+        }
 
         // The eye is down: one card for the walk out, frozen so nothing moves
         // behind it, then the objective points at the platform.
@@ -215,6 +232,7 @@ public class OfficeCyclops : MonoBehaviour
         if (offset.magnitude > this.exitRadius) return;
 
         this.over = true;
+        FollowArrow.Hide();
         if (this.flow != null) this.flow.CompleteEpisode();
     }
 }
