@@ -31,6 +31,8 @@ public class SwingDoor : MonoBehaviour
     private Quaternion closedRotation;
     private float currentAngle;
     private float targetAngle;
+    // Which way the door is swinging (+1 / -1), or 0 while it's shut.
+    private float openSide;
     private Transform player;
     private AudioSource audioSource;
 
@@ -54,17 +56,33 @@ public class SwingDoor : MonoBehaviour
             var found = GameObject.FindGameObjectWithTag(this.playerTag);
             if (found == null) return;
             this.player = found.transform;
+
+            // Leo walks through the leaf instead of colliding with it. A
+            // swinging collider can pin his CharacterController against the
+            // frame (playtest T4 got stuck holding W + D). Raycasts still hit
+            // the leaf, so a closed door keeps blocking the camera's view.
+            var leo = found.GetComponent<CharacterController>();
+            if (leo != null)
+            {
+                foreach (var leaf in GetComponentsInChildren<Collider>())
+                    Physics.IgnoreCollision(leo, leaf);
+            }
         }
 
         var toPlayer = this.player.position - transform.position;
 
         if (toPlayer.magnitude <= this.detectionRadius)
         {
-            // Measured against the closed pose, not the live (possibly
-            // swung) one, so which way it opens doesn't flicker mid-swing.
-            var local = Quaternion.Inverse(this.closedRotation) * toPlayer;
-            var side = local.z >= 0.0f ? -1.0f : 1.0f;
-            this.targetAngle = side * this.openAngle;
+            // Pick the swing side once, when the door starts opening, and
+            // keep it until the door is shut again. Re-picking every frame
+            // flipped the door back through Leo as he crossed the doorway.
+            if (this.openSide == 0.0f)
+            {
+                var local = Quaternion.Inverse(this.closedRotation) * toPlayer;
+                this.openSide = local.z >= 0.0f ? -1.0f : 1.0f;
+            }
+
+            this.targetAngle = this.openSide * this.openAngle;
         }
         else
         {
@@ -88,6 +106,11 @@ public class SwingDoor : MonoBehaviour
         if (!wasClosed && Mathf.Approximately(this.currentAngle, 0.0f))
         {
             this.PlayClip(this.closeClip);
+        }
+
+        if (this.targetAngle == 0.0f && Mathf.Approximately(this.currentAngle, 0.0f))
+        {
+            this.openSide = 0.0f;
         }
     }
 

@@ -20,7 +20,24 @@ public class Episode1HUD : MonoBehaviour
     [SerializeField] private AudioSource sfx;
     [SerializeField] private AudioClip pickupClip;
 
+    [Header("Hint Arrow")]
+    // How long Leo can wander without finding a piece before the arrow
+    // steps in and points at the nearest one.
+    [SerializeField] private float hintDelay = 60.0f;
+
+    // Red, so it reads as a different kind of pointer from the green one
+    // OfficeCyclops uses once the spear is actually assembled.
+    private static readonly Color HintColor = new Color(0.95f, 0.2f, 0.2f, 1.0f);
+
     private static Episode1HUD current;
+
+    private Transform player;
+    private float idleTimer;
+
+    // Sticky once it fires: the arrow shouldn't wait out another 60s of
+    // silence every time a piece is picked up, it should just keep pointing
+    // at whatever's left.
+    private bool hintActive;
 
     private int spearPiecesFound = 0;
 
@@ -47,7 +64,51 @@ public class Episode1HUD : MonoBehaviour
         // badge reads HUD.Accent when it builds, so it has to be after that.
         this.badge = SpearBadge.Build();
 
+        var leo = GameObject.FindGameObjectWithTag("Player");
+        if (leo != null) this.player = leo.transform;
+
         WriteObjective();
+    }
+
+    private void Update()
+    {
+        // Once the spear is assembled, OfficeCyclops owns the arrow (camera,
+        // then the train platform) -- this script has nothing left to point at.
+        if (this.spearPiecesFound >= this.totalSpearPieces || this.player == null) return;
+
+        if (!this.hintActive)
+        {
+            this.idleTimer += Time.deltaTime;
+            if (this.idleTimer < this.hintDelay) return;
+            this.hintActive = true;
+        }
+
+        // Re-aimed every frame once active, so picking up the piece it was
+        // pointing at swings it straight onto the next nearest one instead
+        // of freezing on the one that's gone.
+        FollowArrow.PointTo(NearestPiece(), HintColor);
+    }
+
+    // Closest still-uncollected piece to Leo right now, not the next one in
+    // some fixed order -- whichever he's nearest to is the one worth walking
+    // to first.
+    private Transform NearestPiece()
+    {
+        Transform best = null;
+        var bestDistance = float.MaxValue;
+
+        foreach (var piece in SpearPiece.Active)
+        {
+            if (piece == null) continue;
+
+            var distance = (piece.transform.position - this.player.position).sqrMagnitude;
+            if (distance >= bestDistance) continue;
+
+            best = piece.transform;
+            bestDistance = distance;
+        }
+
+        return best;
     }
 
     private void OnDestroy()
@@ -82,6 +143,7 @@ public class Episode1HUD : MonoBehaviour
             return;
 
         this.spearPiecesFound++;
+        this.idleTimer = 0.0f;
 
         if (this.sfx != null && this.pickupClip != null)
             this.sfx.PlayOneShot(this.pickupClip);
