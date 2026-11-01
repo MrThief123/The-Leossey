@@ -389,11 +389,11 @@ Fixes followed the plan's rule: always fix Blockers, and make design changes onl
 | 2   | Each door now picks one swing direction per opening and no longer collides with Leo. In a 390-run simulation, blocked runs fell from 149 to 27 and the door stopped flipping direction (350 flips to 0). | `142f77f` (#25)           |
 | 3   | TODO (GRA-93)                                                                                                                                       | TODO                      |
 | 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24, open)           |
-| 5   | TODO (GRA-99)                                                                                                                                       | TODO                      |
+| 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. | `a520261`                 |
 | 6   | TODO (GRA-92)                                                                                                                                       | TODO                      |
 | 7   | Spear pieces now pulse, a red arrow points to the nearest piece after 60 s, and throwing early shows "I need to collect all the pieces first". Office lights went from 13 to 43. | `b2f2700` (#25)           |
 | 8   | Removed a stray mesh and every empty material slot. Office went from 15+ unassigned slots to 0, and we checked that the other scenes also have 0.                                    | `142f77f` (#25)           |
-| 9   | TODO (GRA-100)                                                                                                                                      | TODO                      |
+| 9   | Between waves the objective reads "Wave 1 cleared! Wave 2/3 incoming", and during a wave it shows the wave number. Ambient light is 1.5x brighter with the same dusk tint, and the main light went from 1 to 1.5. | `a520261`                 |
 | 10  | TODO (GRA-94)                                                                                                                                       | TODO                      |
 | 11  | A beacon now shows the correct next station. Fog is lighter at the start and the "yay" sound is gone.                                              | `d8eba21` (#24, open)           |
 
