@@ -27,27 +27,27 @@ Material:
     m_Floats:
     - _BorderStrength: 0
     - _BorderWidth: 0.035
-    - _Brightness: 0.65
-    - _ContentDensity: 0.62
-    - _ContentRows: 14
+    - _Brightness: 1.4
+    - _ContentDensity: 0.55
+    - _ContentRows: 30
     - _ContentScroll: 0.35
-    - _ContentStrength: 0
+    - _ContentStrength: 1
     - _FlickerAmount: 0.025
     - _FlickerSpeed: 22
     - _FresnelPower: 2.2
-    - _FresnelStrength: 0.5
+    - _FresnelStrength: 2
     - _GlitchBands: 18
-    - _GlitchPush: 0.001
+    - _GlitchPush: 0.01
     - _GlitchRate: 4
-    - _GlitchTear: 0.008
-    - _Opacity: 0.13
+    - _GlitchTear: 0.03
+    - _Opacity: 1
     - _Phase: 0
-    - _ScanDensity: 190
+    - _ScanDensity: 120
     - _ScanSharpness: 1.6
     - _ScanSpeed: -1.5
-    - _ScanStrength: 0.55
+    - _ScanStrength: 0.35
     - _SweepSpeed: 0.45
-    - _SweepStrength: 0.25
+    - _SweepStrength: 0.9
     - _SweepWidth: 0.12
     m_Colors:
     - _GlowColour: {r: 0.75, g: 1, b: 1, a: 1}
