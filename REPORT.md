@@ -256,22 +256,21 @@ The game uses two custom Cg/HLSL shaders and one custom particle system. Both sh
 
 All GIFs below were recorded from the game camera during play, without the HUD.
 
-### Shader 1: Drone hull deformation
+### Shader 1: Drone deformation on hull
 
 **Source:** [`Assets/Shaders/DroneShader.shader`](Assets/Shaders/DroneShader.shader)
 
 #### What it does
 
-The shader makes the drone hull ripple, as if the skin over the machine is alive. The work is split between the two stages:
+The shader makes the drone ripple, creating the visual effect of the outer layer of the drone being alive. This is done with a custom shader built in two stages, a vertex and a fragment:
 
-- **Vertex stage.** Each vertex is pushed along its normal by a sum of three sine waves. Each wave runs in its own direction (`WAVE_DIR_0/1/2`); the directions are picked so they aren't parallel or axis-aligned, so the ripples cross each other instead of lining up. Each octave doubles the frequency and halves the amplitude (×1, ×2, ×4 and ×1, ×0.5, ×0.25), and each scrolls at a different speed (×1, ×1.6, ×2.3), so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the analytic gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
-- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look like the flat, undeformed hull. To fix this, the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
+- **Vertex stage.** Each vertex is moved along its normal, by a sum of three sine waves. Each wave moves in a unique (`WAVE_DIR_0/1/2`) and the directions are chosen so they aren't parallel, meaning the ripples cross each other rather than lining up. Each wave doubles the frequency and halves the amplitude, and each scrolls at a different speed (×1, ×1.6, ×2.3), chosen to be not normal e.g. 1x, 2x, 3x, so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
+- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
 
-Doing this without a custom shader means rewriting every vertex of every drone each frame and re-uploading the mesh, and the Standard shader still can't bend its normals to match. On the GPU, each drone costs only a few sines per vertex.
-
+If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend it's normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
 #### How it is used in the game
 
-In Episode 4, the house invasion, the drones are the enemies Leo has to punch. A wave of drones arrives through the gate, and the ripple is what makes them look like a threat rather than toy quadcopters. When a drone is hit, it shatters into the particle effect below; its copper debris matches the copper crests.
+In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
 
 | Episode 4 during play (drone waves arriving) | Follow camera on a single drone until it is punched |
 | --- | --- |
@@ -325,9 +324,8 @@ None of this is possible with the Standard shader. Faking it in C# would need a 
 
 #### How it is used in the game
 
-- **Episode 2 (train).** 30 billboards line both sides of the track and scroll past the carriage windows. Without them the view outside the carriage is nearly empty, and they are what makes the city read as night-time and futuristic. They glitch out of sync with each other, so the skyline never looks static.
-- **Episode 3 (casino).** EVA, the casino host, is a hologram. The same shader is layered over her body and clothes as a second material, so she glows cyan at the edges and has scrolling data lines across her sleeves and skirt. This tells the player she isn't a real person before she says so.
-
+- **Episode 2 (train).** The train tracks have 30 billboards on either side that fly past to simulate a train moving, visible outside the carriage windows. If we didn't have them, the view would be empty, and the train would feel stationary, not moving. They glitch out of sync, making the skyline feel alive.
+- **Episode 3 (casino).** The casino host is EVA, a hologram. We use the same shader, layered over her body and clothes as a second material, so that EVA can glow at the edges and seem like a hologram, showing to the player she's not a normal human.
 | Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
 | --- | --- |
 | ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
