@@ -39,6 +39,14 @@ public class ContactHazard : MonoBehaviour
     [SerializeField] private float radius = 1.0f;
     [SerializeField] private float lean = 55.0f;
 
+    // How far round the passenger turns to face the player as the grab
+    // builds, 0 to 1. T4 asked for this in the think-aloud: a grab from
+    // someone facing down the carriage reads as an accident, while the same
+    // grab from someone who has turned to look at Leo reads as avoidable.
+    // Added after Ep2_Train was last saved, so the 25 passengers already in
+    // the scene pick up this default instead of a serialized zero.
+    [SerializeField] [Range(0.0f, 1.0f)] private float turn = 0.6f;
+
     private Transform target;
     private Quaternion rest;
 
@@ -125,10 +133,18 @@ public class ContactHazard : MonoBehaviour
         toTarget.y = 0.0f;
         if (toTarget.sqrMagnitude < 0.0001f) return;
 
+        // Swing round toward the player first, so the turn and the reach
+        // happen together rather than the turn snapping on the first frame.
+        var facing = this.turn > 0.0f
+            ? Quaternion.Slerp(this.rest,
+                Quaternion.LookRotation(toTarget.normalized, Vector3.up),
+                this.turn * extension)
+            : this.rest;
+
         // Tip about the axis perpendicular to the player direction, which is
         // what "leaning toward them" means for an upright capsule.
         var axis = Vector3.Cross(Vector3.up, toTarget.normalized);
-        transform.rotation = Quaternion.AngleAxis(this.lean * extension, axis) * this.rest;
+        transform.rotation = Quaternion.AngleAxis(this.lean * extension, axis) * facing;
     }
 
     // Draws the grab range so passenger spacing can be tuned in the editor
