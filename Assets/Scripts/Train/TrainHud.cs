@@ -41,6 +41,15 @@ public class TrainHud : MonoBehaviour
     private Color calm;
     private Color urgent = new Color(0.878f, 0.2f, 0.169f, 1.0f);
 
+    private Image vignette;
+    private float flashedAt = float.NegativeInfinity;
+
+    // Snaps on, then fades. A slow rise would read as a filter rather than a
+    // hit, so the whole thing lives inside half a second.
+    private const float FlashRise = 0.05f;
+    private const float FlashFall = 0.40f;
+    private const float FlashPeak = 0.55f;
+
     public static TrainHud Build()
     {
         var root = new GameObject("TrainHud");
@@ -61,6 +70,7 @@ public class TrainHud : MonoBehaviour
 
         hud.BuildClock(root.transform);
         hud.BuildHoldBar(root.transform);
+        hud.BuildVignette(root.transform);
 
         current = hud;
         return hud;
@@ -130,6 +140,62 @@ public class TrainHud : MonoBehaviour
         fill.sizeDelta = new Vector2(0.0f, 0.0f);
     }
 
+    // A red edge darkening for the moment a passenger lands a grab. A flat
+    // full-screen tint hides the carriage at the exact instant the player
+    // wants to see what took them, so the texture is clear in the middle and
+    // opaque at the corners. Generated in code rather than imported, for the
+    // same reason the spear badge is drawn rather than textured.
+    private void BuildVignette(Transform parent)
+    {
+        var rect = Rect(parent, "Vignette", Vector2.zero);
+        Stretch(rect);
+
+        this.vignette = rect.gameObject.AddComponent<Image>();
+        this.vignette.sprite = RadialSprite();
+        this.vignette.type = Image.Type.Simple;
+        this.vignette.color = new Color(this.urgent.r, this.urgent.g, this.urgent.b, 0.0f);
+        this.vignette.raycastTarget = false;
+
+        // The canvas stretches this over a 16:9 screen, so the circle becomes
+        // the ellipse a vignette wants anyway.
+        rect.SetAsLastSibling();
+    }
+
+    private static Sprite RadialSprite()
+    {
+        const int Size = 64;
+        var texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
+        {
+            wrapMode = TextureWrapMode.Clamp,
+            filterMode = FilterMode.Bilinear,
+        };
+
+        var centre = (Size - 1) * 0.5f;
+        for (var y = 0; y < Size; y++)
+        {
+            for (var x = 0; x < Size; x++)
+            {
+                var dx = (x - centre) / centre;
+                var dy = (y - centre) / centre;
+                var distance = Mathf.Sqrt(dx * dx + dy * dy);
+
+                // Clear until two thirds of the way out, then ramp to solid.
+                var alpha = Mathf.SmoothStep(0.0f, 1.0f, Mathf.InverseLerp(0.65f, 1.15f, distance));
+                texture.SetPixel(x, y, new Color(1.0f, 1.0f, 1.0f, alpha));
+            }
+        }
+
+        texture.Apply();
+        return Sprite.Create(texture, new UnityEngine.Rect(0, 0, Size, Size),
+            new Vector2(0.5f, 0.5f));
+    }
+
+    // Called by TrainEpisode the frame a passenger takes Leo.
+    public static void Flash()
+    {
+        if (current != null) current.flashedAt = Time.unscaledTime;
+    }
+
     // Called once a second by TrainEpisode rather than every frame.
     public static void SetSeconds(int seconds)
     {
@@ -158,6 +224,8 @@ public class TrainHud : MonoBehaviour
 
     private void Update()
     {
+        Fade();
+
         if (this.clock == null || this.clock.text.Length == 0) return;
 
         // Pulse only while red, so the clock is quiet for the first 75
@@ -170,6 +238,33 @@ public class TrainHud : MonoBehaviour
 
         var beat = 1.0f + 0.08f * Mathf.Sin(Time.unscaledTime * PulsesPerSecond * Mathf.PI * 2.0f);
         this.clock.transform.localScale = Vector3.one * beat;
+    }
+
+    private void Fade()
+    {
+        if (this.vignette == null) return;
+
+        var since = Time.unscaledTime - this.flashedAt;
+        if (since < 0.0f || since > FlashRise + FlashFall)
+        {
+            SetVignette(0.0f);
+            return;
+        }
+
+        var alpha = since < FlashRise
+            ? Mathf.InverseLerp(0.0f, FlashRise, since) * FlashPeak
+            : Mathf.Lerp(FlashPeak, 0.0f, Mathf.InverseLerp(FlashRise, FlashRise + FlashFall, since));
+
+        SetVignette(alpha);
+    }
+
+    private void SetVignette(float alpha)
+    {
+        var colour = this.vignette.color;
+        if (Mathf.Approximately(colour.a, alpha)) return;
+
+        colour.a = alpha;
+        this.vignette.color = colour;
     }
 
     private static RectTransform Rect(Transform parent, string name, Vector2 size)
