@@ -226,7 +226,7 @@ public class IntroCutscene : MonoBehaviour
         return player;
     }
 
-    // A dark band across the bottom of the screen with large text in it.
+    // Large outlined text across the bottom of the screen.
     private void BuildCaption()
     {
         var root = new GameObject("CutsceneCaption");
@@ -244,17 +244,6 @@ public class IntroCutscene : MonoBehaviour
         this.captionGroup = root.AddComponent<CanvasGroup>();
         this.captionGroup.alpha = 0.0f;
         this.captionGroup.blocksRaycasts = false;
-
-        var band = new GameObject("Band", typeof(RectTransform));
-        band.transform.SetParent(root.transform, false);
-        var bandRect = (RectTransform)band.transform;
-        bandRect.anchorMin = new Vector2(0.0f, 0.0f);
-        bandRect.anchorMax = new Vector2(1.0f, 0.0f);
-        bandRect.pivot = new Vector2(0.5f, 0.0f);
-        bandRect.sizeDelta = new Vector2(0.0f, 250.0f);
-        var bandImage = band.AddComponent<Image>();
-        bandImage.color = new Color(0.0f, 0.0f, 0.0f, 0.6f);
-        bandImage.raycastTarget = false;
 
         var holder = new GameObject("Caption", typeof(RectTransform));
         holder.transform.SetParent(root.transform, false);
@@ -274,9 +263,29 @@ public class IntroCutscene : MonoBehaviour
         label.raycastTarget = false;
         label.alpha = 0.0f;
 
-        // The menu's own typeface, same as the story cards.
-        var menuText = Object.FindFirstObjectByType<TextMeshProUGUI>();
-        if (menuText != null && menuText != label) label.font = menuText.font;
+        // Oswald Bold, the menu buttons' font. It isn't in Resources, but the
+        // menu and every episode's pause menu use it, so it's already loaded.
+        foreach (var font in Resources.FindObjectsOfTypeAll<TMP_FontAsset>())
+        {
+            if (font.name == "Oswald Bold SDF") label.font = font;
+        }
+
+        // No backing band: a dark outline and a soft drop shadow keep the
+        // text readable over bright shots instead. The mobile SDF shader,
+        // because TMP's own Drop Shadow material (always in the build, it's
+        // in Resources) uses it with these same keywords, so WebGL keeps them.
+        var outlined = new Material(label.font.material);
+        outlined.shader = Shader.Find("TextMeshPro/Mobile/Distance Field");
+        outlined.EnableKeyword("OUTLINE_ON");
+        outlined.SetFloat(ShaderUtilities.ID_OutlineWidth, 0.25f);
+        outlined.SetColor(ShaderUtilities.ID_OutlineColor, new Color(0.0f, 0.0f, 0.0f, 0.9f));
+        outlined.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+        outlined.SetColor(ShaderUtilities.ID_UnderlayColor, new Color(0.0f, 0.0f, 0.0f, 0.75f));
+        outlined.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.8f);
+        outlined.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.6f);
+        outlined.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0.4f);
+        label.fontSharedMaterial = outlined;
+        label.characterSpacing = 2.0f;
 
         this.caption = label;
         BuildSkipRing(root.transform, label.font);
