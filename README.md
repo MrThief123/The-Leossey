@@ -83,7 +83,7 @@ The game is a modern retelling of the Odyssey, set in an AI future where technol
 
 ### How the story unfolds
 
-The story runs linearly. A short text scrawl opens the story and sets the scene, then two stills, then four playable chapters. These chapters bring him to his house, with a short closing of the reunion with his wife. Failure by death resets the character within the chapter, it has no bearing on the overall story.
+The story runs linearly. Title cards open the game and set the scene, two short cutscene shots follow (Leo being terminated, Pen waiting at home), then four playable chapters. Each chapter is introduced by its own cutscene shot and chapter card. The chapters bring Leo to his house, closing on the drone he destroys and then the reunion with Pen. Failure resets the character within the chapter and has no bearing on the overall story.
 
 The scrawl is title-card copy over black, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image. No separate firing illustration.
 
@@ -93,7 +93,7 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | 2   | Desk   | ![Desk](Images/still-03-desk.png)     | He clears the desk before plugging in a USB marked **Virus** into his computer.                 |
 
 
-> *Evaluation build (M1): the opening is a sequence of plain text cards covering the same beats (the AI taking Leo's job, the virus, the company hunting him). The full scrawl-and-stills cutscene replaces them for the final build. Likewise, the reunion with Pen is an ending text card over the closing music in M1; the reunion cinematic comes with the final build. In Episode 3, EVA is a placeholder capsule with her pulsing spotlight; her holographic model replaces it for the final build.*
+> *The two images above illustrate the opening beats for this document. In the build those beats are told with title cards, followed by the `Trailer_Terminated` and `Trailer_PenWaiting` cutscene shots.*
 
 These two stills plus the scrawl set the scene. Gameplay starts with Leo still inside the dark office tower he used to work in, now powered down for the night, with the company hunting him through the same camera network that watched over the job he just lost.
 
@@ -134,7 +134,7 @@ flowchart TD
 | **Leo**                       | Odysseus                  | ![Leo](Images/concept-leo.png)<br/>_White shirt and red tie; same model all four episodes._ | Get home to Pen.                                                                  | Player. Replaced at work, not at home.                    |
 | **Pen**                       | Penelope                  | ![Pen](Images/concept-pen.png)<br/>_Watch HUD and chibi on the sheet are flavour; in this GDD she appears at the house reunion._ | Wait for Leo.                                                                     | Partner. Sincere. The only goal of the game.              |
 | **The Camera**                | Cyclops                   | ![The Camera](Images/concept-camera.jpg)<br/>_Sheet explores a sealed dark space with a torch; Episode 1 as shipped is the powered-down office tower, flashlight not torch._ | Watch, detain, keep the building sealed.                                          | First obstacle. Destroying it is how Leo beats Episode 1. |
-| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | Deadly on the train: one grab ends the run. They are a chorus, not named NPCs. |
+| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | The hazard of the train: a grab drags Leo back a carriage and burns his clock. They are a chorus, not named NPCs. |
 | **EVA**                       | Calypso / Lotus, combined | ![EVA](Images/eva_gameplay_sheet.jpg)<br/>_Holographic casino host._ | Keep Leo at the tables while the mind-fog closes in. | Beat her three games, clear the fog, and leave.           |
 | **Drones**                    | Suitors                   | ![Drones](Images/concept-drones.jpg)     | Occupy the house; bill the virus and the path home as damage, paid through death. | Last delay. "Get these bots out of here," then you win.   |
 
@@ -142,7 +142,7 @@ flowchart TD
 ### Win and failure
 
 **Win:** reunion with Pen at the house.
-**Failure:** whatever form a fail takes in the chapter (caught, grabbed, out of time, overrun), it delays homecoming and restarts the current episode. The casino is the exception: the fog can only take Leo inside one of EVA's games, and that game starts over rather than the episode. It does not produce a different ending, a death cutscene that replaces Pen, or a "stay in the casino" branch.
+**Failure:** whatever form a fail takes in the chapter (caught, grabbed, out of time, overrun), it delays homecoming and restarts the current episode. Two chapters cost less than that. In the casino the fog can only take Leo inside one of EVA's games, and that game starts over rather than the episode. On the train a grab returns him to the carriage he was in, with the clock still running, so only the clock restarts the episode. It does not produce a different ending, a death cutscene that replaces Pen, or a "stay in the casino" branch.
 
 ## Gameplay and Mechanics
 
@@ -194,7 +194,7 @@ flowchart TD
 
 
 
-Failure restarts the current episode and delays homecoming; it does not branch the story. Exact fail conditions are listed per episode under Gameplay Mechanics.
+Failure delays homecoming and does not branch the story. It restarts the current episode, except in the casino, where only the failed game restarts, and on the train, where a grab returns Leo to the start of his current carriage. Exact fail conditions are listed per episode under Gameplay Mechanics.
 
 ### **Player Perspective**
 
@@ -252,7 +252,7 @@ Across the run, difficulty is paced by escalating **pressure**: tighter timing w
 
 ### Failure
 
-There is no game over screen and no permanent death. Losing a chapter—caught by the camera, grabbed by a passenger or out of time on the train, or overrun by drones—resets Leo to the start of the current episode only. In the casino, four mistakes in one of EVA's games restarts only that game. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
+There is no game over screen and no permanent death. Losing a chapter, by being caught by the camera, running out of time on the train, or being overrun by drones, resets Leo to the start of the current episode only. Two chapters are gentler than that. In the casino, four mistakes in one of EVA's games restarts only that game. On the train, a grab returns Leo to the start of the carriage he was in rather than the front of the train, and the clock keeps running, so repeated grabs still cost him the episode. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
 
 
 ### Gameplay Mechanics
@@ -276,7 +276,7 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 2 — Train (Sirens).**
 
 - A single-direction dodging level: the goal is only ever to reach the front carriage.
-- Phone-fixated passengers reach out to grab Leo if he moves through their space. **One grab ends the run**: Leo is pulled toward the passenger for a brief beat, so the player sees what caught them, then the episode restarts.
+- Phone-fixated passengers reach out to grab Leo if he moves through their space. **A grab costs the carriage, not the run.** Leo is pulled toward the passenger for a brief beat, the screen edges flash red, and he is returned to the start of the carriage he was in. The clock does not stop, so being caught repeatedly still runs it down.
 - Four doors join the carriages. Holding Interact for about a second opens one, and Leo has to stay within reach of the door while it does, so a door beside a crowd is where the run is most at risk.
 - The Sirens are deadly, as they are in the Odyssey, where sailors who answer their song never leave. Leo survives the same way Odysseus does: by not stopping for them.
 - Holographic billboards scroll past the train windows in the background, each showing personalised ads; they are dressing / shader showcase only and never hold or fail Leo.
@@ -383,7 +383,7 @@ flowchart LR
 | ------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Office  | Four spear piece pickups, assembled spear, the camera hub (Cyclops) | Pickups trigger on overlap and the last one assembles the spear; the spear flies straight into the lens when thrown in range; the hub is destroyed on hit and the exit unlocks. The camera's vision cone is the only fail volume — it resets the episode when Leo is caught in the red cone. |
 | Transit | Office exit, station platform, parked trains                              | Set dressing on a ~10-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
-| Train   | Grabbing passengers (**a fail volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then the episode restarts. **The 90-second timer is the other way to fail.** The billboards outside the windows are non-interactive background — they showcase our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
+| Train   | Grabbing passengers (**a setback volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then returns him to the start of his current carriage with the clock still running. **The 90-second timer is the only way to fail the episode outright.** The billboards outside the windows are non-interactive background — they showcase our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
 | Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** in the centre diamond       | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
 | House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, Pen appears in the doorway, and Leo interacts with her to trigger the reunion. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
 
