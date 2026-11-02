@@ -34,6 +34,19 @@ public class TrainEpisode : MonoBehaviour
     // avoid next time. Short enough that it never feels like lost control.
     [SerializeField] private float caughtBeat = 0.35f;
 
+    // Z of each carriage door. Passing one banks a checkpoint, so a grab in
+    // carriage four sends Leo back to the start of carriage four rather than
+    // to the front of the train. T2 restarted ten times and then skipped the
+    // episode; the walk back was the cost, not the grab itself.
+    [SerializeField] private float[] checkpointZ = { -8.0f, 14.0f, 36.0f, 58.0f };
+
+    // Metres past the door to put him, so he does not respawn inside it.
+    [SerializeField] private float respawnAhead = 2.5f;
+
+    // Seconds after a respawn during which no passenger can take him. Without
+    // it he can land inside someone's radius and be grabbed on the next frame.
+    [SerializeField] private float respawnGrace = 1.2f;
+
     [Header("Audio (clips assigned once GRA-66 lands)")]
     [SerializeField] private AudioSource sfx;
     [SerializeField] private AudioClip grabbedClip;
@@ -49,6 +62,11 @@ public class TrainEpisode : MonoBehaviour
     // without this the timer can also expire on the way out and fire a second
     // load over the top of the first.
     private bool over;
+    private Vector3 startPoint;
+    private float checkpoint = float.NegativeInfinity;
+    private float graceUntil;
+    private float messageUntil;
+    private int grabs;
 
     private int shownSeconds = -1;
 
@@ -72,6 +90,7 @@ public class TrainEpisode : MonoBehaviour
         {
             this.player = found.transform;
             this.leo = found.GetComponent<PlayerController>();
+            this.startPoint = this.player.position;
         }
 
         if (this.flow == null)
@@ -89,7 +108,7 @@ public class TrainEpisode : MonoBehaviour
         // Only when the displayed number actually changes, rather than
         // rebuilding the string and touching the label every frame.
         var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
-        if (seconds != this.shownSeconds)
+        if (seconds != this.shownSeconds && Time.time >= this.messageUntil)
         {
             this.shownSeconds = seconds;
             HUD.SetObjective($"{this.objective} - {seconds}s");
@@ -101,34 +120,58 @@ public class TrainEpisode : MonoBehaviour
             return;
         }
 
-        if (this.player != null && this.player.position.z >= this.goalZ)
+        if (this.player == null) return;
+
+        // Bank the furthest door he has walked through.
+        foreach (var z in this.checkpointZ)
+        {
+            if (this.player.position.z >= z && z > this.checkpoint) this.checkpoint = z;
+        }
+
+        if (this.player.position.z >= this.goalZ)
         {
             Complete();
         }
     }
 
-    // A passenger has hold of Leo. The run is over from this moment -- the
-    // flag goes up first so the clock cannot also expire during the beat and
-    // queue a second restart behind this one.
+    // A passenger has hold of Leo. He loses the walk back to the last door he
+    // came through, but not the whole run. The clock keeps running through
+    // the beat and the respawn, so repeated grabs still cost the episode --
+    // the lost seconds are the punishment, not a reload.
     private void Grabbed(ContactHazard source)
     {
-        if (this.over) return;
-        this.over = true;
+        if (this.over || Time.time < this.graceUntil) return;
 
+        this.grabs++;
         Play(this.grabbedClip);
-        HUD.SetObjective("");
 
         if (this.leo != null)
         {
             this.leo.Hold(this.caughtBeat, source.transform.position);
         }
 
-        Invoke(nameof(FailCaught), this.caughtBeat);
+        // Block further grabs across the beat as well, or the passenger that
+        // took him queues a second one while he is being held.
+        this.graceUntil = Time.time + this.caughtBeat + this.respawnGrace;
+        Invoke(nameof(Respawn), this.caughtBeat);
     }
 
-    private void FailCaught()
+    private void Respawn()
     {
-        if (this.flow != null) this.flow.RestartEpisode(this.grabReason);
+        if (this.over || this.leo == null) return;
+
+        var point = float.IsNegativeInfinity(this.checkpoint)
+            ? this.startPoint
+            : new Vector3(0.0f, this.startPoint.y, this.checkpoint + this.respawnAhead);
+
+        this.leo.Teleport(point);
+
+        // Say why he moved. Without this the screen just jumps backwards and
+        // the player has to infer what happened -- the evaluation's G2 is
+        // whether a failure explains itself.
+        HUD.SetObjective(this.grabReason);
+        this.messageUntil = Time.time + this.respawnGrace;
+        this.shownSeconds = -1;
     }
 
     private void Play(AudioClip clip)
