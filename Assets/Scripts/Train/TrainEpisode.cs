@@ -158,6 +158,7 @@ public class TrainEpisode : MonoBehaviour
 
         this.grabs++;
         Play(this.grabbedClip);
+        TrainHud.Flash();
 
         if (this.leo != null)
         {
