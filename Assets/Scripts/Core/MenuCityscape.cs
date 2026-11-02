@@ -72,7 +72,7 @@ public static class MenuCityscape
 
     private static void HideMenuBackgrounds()
     {
-        var canvas = Object.FindFirstObjectByType<Canvas>();
+        var canvas = MenuLook.MenuCanvas();
         if (canvas == null) return;
 
         HideBackground(canvas.transform.Find("MainMenu/Background"));

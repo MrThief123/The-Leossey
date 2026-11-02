@@ -110,13 +110,13 @@ There is one win: he gets home to his AI wife, Pen.
 ```mermaid
 flowchart TD
   skip["Skip-to-episode menu<br/>tutor / 10-minute path"]
-  stills["Cinematic: text scrawl, then stills<br/>office, desk"]
+  stills["Cutscene: captioned opening<br/>AI, termination, desk, Pen"]
   office["Playable: Episode 1 Office<br/>flashlight, spear, giant camera"]
   station["Playable: transit line<br/>boards the train"]
   train["Playable: Episode 2 Train<br/>phone-grabbers and billboards"]
   casino["Playable: Episode 3 Casino<br/>EVA lure and game-fog"]
   house["Playable: closing House<br/>enforcement drones"]
-  reunion["Cinematic: reunion with Pen"]
+  reunion["Cutscene: reunion with Pen"]
   stills --> office --> station --> train --> casino --> house --> reunion
   skip -.-> office
   skip -.-> train
@@ -239,9 +239,9 @@ Each of the four episodes gates progress behind one clear, escalating challenge.
 
 | Episode / Segment           | Target Length | Player Progression / What the Player Is Doing                                                                                                                         | Main Challenge                                                                                                                                    | Difficulty / Pressure Increase                                                                                                                                                   |
 | --------------------------- | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Opening scrawl + stills** |          ~20s | Title-card copy, then office / desk. Not playable.                                                                                                                  | —                                                                                                                                                 | —                                                                                                                                                                                |
+| **Opening cutscene** | ~35s | Captioned cutscene shots: the AI Leo trained, his termination, the desk and the Trojan, Pen waiting at home. Not playable; Space, Enter or a click skips it. | —                                                                                                                                                 | —                                                                                                                                                                                |
 | **1 — Office**              |        ~3 min | Find four scattered spear pieces made from office scrap, assemble the spear, and destroy the Camera-Cyclops built into the building's security hub to open the exit. | Navigate the darkened office floor while avoiding the camera's sweeping vision cone; once the spear is assembled, throw it to destroy the camera. | Limited visibility from a flashlight and flickering emergency lighting, with increasing risk of detection by the camera.                                                         |
-| **Transit**                 |          ~10s | A "The Journey Begins" card plays as the camera falls, then the objective becomes *Reach the train station*: walk from the office exit to the platform and board the train. No combat.                                                                                             | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
+| **Transit**                 |          ~10s | A short cutscene plays as the Eye goes down and Leo stumbles out, then the objective becomes *Reach the train station*: walk from the office exit to the platform. The next cutscene shows him boarding the train. No combat. | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
 | **2 — Train**               |      ~1.5 min | Move through the train carriages and reach the front before time runs out.                                                                                            | Weave past phone-obsessed passengers; a grab sends Leo back to the start of the carriage, with the clock still running.                                                                          | Five carriages of passengers, four doors that must be held open while the crowd keeps reaching, all against a 90-second clock.                                                    |
 | **3 — Casino**              |      ~2.5 min | Beat **three numbered games** around EVA, in order: a shell game, blackjack and a rigged slot machine. Winning all three clears the mind-fog and unlocks the exit. | Beat each game through the fog while EVA's lure pulls at the room. | Each game gets harder round by round. Four mistakes in one game and the fog takes Leo: that game starts over, solved games stay solved. |
 | **4 — House**               |        ~2 min | Reach the house, clear **three waves** of drones, then reunite with Pen.                                                                                              | Doorstep drone clear-out rather than a boss health bar.                                                                                           | Wave 1 has three drones; Wave 2 has five; Wave 3 has ten. The last drone opens the front door; Pen appears in the doorway, and Leo interacts with her to trigger the reunion.                                |
@@ -424,7 +424,7 @@ The game has 4 chapters, with 4 lighting styles. Across the game, we use low-pol
 
 | Swatch      | Name           | Used for                                                                          |
 | ----------- | -------------- | --------------------------------------------------------------------------------- |
-| `#F2EDE3`   | Paper          | Menus, wireframe UI, title cards (see [User Interface](#user-interface)) |
+| `#F2EDE3`   | Paper          | Pause menu, wireframe UI, the controls card and the closing title card (see [User Interface](#user-interface)) |
 | `#1A1815`   | Ink            | Menu text, rule lines, unlit geometry, the dark the flashlight cuts into          |
 | `#3A3D42`   | Concrete       | Untinted environment: desks, carriage panels, walls, road                 |
 | `#8C8F94`   | Dust           | Mid-value props and edge highlights, keeps silhouettes visible against background  |
@@ -448,7 +448,7 @@ The character and level images throughout this GDD are **2D illustrated concept 
 
 ### Sound and Music
 
-All audio is free to use and credited per clip in REPORT.md's [References](REPORT.md#references-and-external-resources): CC0, CC-BY and CC-BY-SA music and clips from OpenGameArt, Kenney and Freesound, Pixabay clips under the Pixabay Content License, freeSFX clips under the freeSFX licence, and five Episode 2 clips the team synthesised itself. Nothing ships with code attached. The brief is the same as the art direction — **one world, four moods** — with its own track per chapter: a low, tense loop in the Office, an upbeat loop on the Train, jazz in the Casino, and a battle loop at the House that gives way to a warm closing track when the front door opens.
+All audio is free to use and credited per clip in REPORT.md's [References](REPORT.md#references-and-external-resources): CC0, CC-BY and CC-BY-SA music and clips from OpenGameArt and Kenney, Pixabay clips under the Pixabay Content License, freeSFX clips under the freeSFX licence, and five Episode 2 clips the team synthesised itself. Nothing ships with code attached. The brief is the same as the art direction — **one world, four moods** — with its own track per chapter: a low, tense loop in the Office, an upbeat loop on the Train, jazz in the Casino, and a battle loop at the House that gives way to a warm closing track when the front door opens.
 
 
 | Episode          | Player SFX                                                                    | World / ambient                                                                                   | Music                                                                       |
@@ -466,7 +466,6 @@ All audio is free to use and credited per clip in REPORT.md's [References](REPOR
 | ---------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------- |
 | [OpenGameArt — audio](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13)      | CC0 / CC-BY / CC-BY-SA (GPL avoided) | All music; Office alarm, throw whoosh and camera destroyed; crickets |
 | [Kenney — Audio packs](https://kenney.nl/assets/category:Audio)                                     | CC0                            | Footsteps, doors, pickup chime, drone hum, shatter and wave sounds |
-| [Freesound](https://freesound.org)                                                                  | CC0 — checked per clip         | Opening story-card knock                                    |
 | [Pixabay Sound Effects](https://pixabay.com/sound-effects/)                                         | Pixabay Content License        | Casino wrong-answer buzzer, card shuffle and EVA's spoken praise |
 | [freeSFX](https://www.freesfx.co.uk/)                                                               | freeSFX End User License (credit with site URL) | Casino game sounds: cups, cards, slot crank and payout, win and lose stings |
 
@@ -498,7 +497,7 @@ All third-party assets are artistic only — models, textures, animations, audio
 
 ### Aesthetic
 
-The menus are deliberately **paper-and-ink**: the flat off-white, hand-ruled look in the wireframes below is the shipped aesthetic rather than a placeholder for something glossier, because the framing UI belongs to Leo — an office worker with a paper trail — and not to the city that replaced him. Everything drawn *inside* the world is the opposite, **neon-on-dark**: the objective prompt, interact prompt and episode title card pick up the chapter's own light (camera red, holographic cyan, fog purple, doorstep amber), so the HUD reads as part of the environment it sits in instead of a layer on top of it. The skip-to-episode menu is styled and labelled like every other menu rather than hidden as a debug screen, because it is a deliberate part of the design: it exists so a tutor can see all four chapters inside ten minutes without a clean run.
+The pause menu and the cards are **paper-and-ink**: the flat off-white, hand-ruled look in the wireframes below, because the framing UI belongs to Leo — an office worker with a paper trail — and not to the city that replaced him. The main menu is the exception. It sits over a live **neon cityscape** (drones overhead, traffic on the street) with cyan-outlined buttons, so the first screen already shows the city Leo has to cross. The wireframes still show its layout, but not that look. Everything drawn *inside* the world is **neon-on-dark**: the objective prompt, interact prompt and the chapter titles in each intro cutscene pick up the chapter's own light (camera red, holographic cyan, fog purple, doorstep amber), so the HUD reads as part of the environment it sits in instead of a layer on top of it. Story beats are told in cutscenes with captions along a dark band at the bottom of the screen, never over the HUD. The skip-to-episode menu is styled and labelled like every other menu rather than hidden as a debug screen, because it is a deliberate part of the design: it exists so a tutor can see all four chapters inside ten minutes without a clean run.
 
 ### HUD
 
@@ -509,7 +508,7 @@ Minimal HUD so the frame stays on the world, not the UI, across a 10-minute run:
 | ------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Objective prompt   | Always, top or corner       | Short current-goal text per episode (e.g. "Find spear pieces", "Reach the front carriage", "Solve the games", "Clear the drones") |
 | Interact prompt    | Near an interactable object | Contextual hint (puzzle station, door, Pen); spear pieces are walk-over pickups, and the throw hint is part of the objective text once the spear is assembled                                                                                   |
-| Episode title card | On episode entry            | Brief fade-in title (e.g. "Episode 1 — Office") reused as the skip-menu label                                                     |
+| Chapter title      | In each chapter's intro cutscene | The chapter's numeral and name (e.g. "CHAPTER I — THE CYCLOPS") over the intro shot, before play starts                                  |
 
 
 No health bar/score HUD — failure is binary per episode (caught/grabbed/out of time/overrun resets the episode, per Story and Narrative; in the casino only the current game resets), so a fail state is communicated as a quick prompt + restart rather than a persistent meter.
@@ -551,9 +550,9 @@ Low-fi structural renders. Full interactive version: [ui-wireframes.html](https:
 
 | Package                    | Version | Used for                                                                                             |
 | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| `com.unity.inputsystem`    | 1.19.0  | All keyboard and mouse input: movement, interact/throw, casino game keys, story cards, pause menu    |
+| `com.unity.inputsystem`    | 1.19.0  | All keyboard and mouse input: movement, interact/throw, casino game keys, cutscene skip, controls card, pause menu    |
 | `com.unity.ai.navigation`  | 2.0.13  | Ep 4 drones path around cover and each other on a baked NavMesh                                      |
-| `com.unity.timeline`       | 1.8.12  | Planned for the final build: opening still-image sequence and reunion cinematic (M1 uses text cards) |
+| `com.unity.timeline`       | 1.8.12  | Installed but unused: the cutscenes are keyframed in code by the team's own rig (`TrailerRig`) instead |
 | `com.unity.cloud.gltfast`  | 6.16.0  | Imports the Ep 3 Sketchfab props and rooftop (`.gltf` / `.glb`)                                       |
 
 The fixed angled camera (`EpisodeCamera`) and every visual effect (flashlight, bloom, holographic billboards, mind-fog, drones) are our own scripts and Cg/HLSL shaders rather than package features.
@@ -654,7 +653,6 @@ Asset sources that ship in the build. Every individual model, music track and so
 | [Quaternius](https://quaternius.com) — [Ultimate Modular Men Pack](https://quaternius.com/packs/ultimatemodularcharacters.html) | CC0 | Leo's model (recoloured) and animations |
 | [Sketchfab](https://sketchfab.com/3d-models?features=downloadable) | CC-BY 4.0 (each model listed below) | Ep 3 casino props and rooftop |
 | [OpenGameArt](https://opengameart.org) — [audio](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13) | CC0 / CC-BY / CC-BY-SA (GPL avoided) | All music; Ep 1 alarm, throw whoosh and camera destroyed; crickets |
-| [Freesound](https://freesound.org) | CC0 — verified per clip | Opening story-card knock |
 | [Pixabay — Sound Effects](https://pixabay.com/sound-effects/) | Pixabay Content License | Ep 3 casino sound effects (some clips edited by the team) |
 | [Kenney — Audio packs](https://kenney.nl/assets/category:Audio)                                                                                                                                                                                                                                   | CC0                             | Interface, impact and interaction SFX                        |
 | [Unity Asset Store](https://assetstore.unity.com)                                                                                                                                                                                                                                                 | Per-asset                       | Artistic imports only                                        |

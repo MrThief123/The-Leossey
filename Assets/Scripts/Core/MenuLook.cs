@@ -22,7 +22,7 @@ public static class MenuLook
 
     public static void Install()
     {
-        var canvas = Object.FindFirstObjectByType<Canvas>();
+        var canvas = MenuCanvas();
         if (canvas == null) return;
 
         AddTextBacking(canvas.transform.Find("MainMenu"));
@@ -39,6 +39,18 @@ public static class MenuLook
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Episode 3"));
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Episode 4"));
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Back"));
+    }
+
+    // The menu's own canvas, found by its MainMenu panel. Not just the first
+    // Canvas: the cutscene and story-card canvases outlive their scenes, so
+    // after the ending one of those could be found first instead.
+    public static Canvas MenuCanvas()
+    {
+        foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (canvas.transform.Find("MainMenu") != null) return canvas;
+        }
+        return null;
     }
 
     // The title and caption sit right in front of the skyline, which has
