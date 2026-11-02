@@ -50,7 +50,6 @@ With five respondents, results are descriptive. We do not claim norms, reliabili
 
 We ask whether a first-time player can learn *The Leossey* from the game itself and whether the result matches the GDD.
 
-
 | #   | Goal                                                     | Evidence                                                                                                                   |
 | --- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | G1  | Learn controls and episode objectives without help       | Think-aloud discovery incidents; supplement mechanic checklist; GUESS-18 gives only global perceived Usability/Playability |
@@ -61,9 +60,7 @@ We ask whether a first-time player can learn *The Leossey* from the game itself 
 | G6  | Navigate menus and understand objective/Interact prompts | Think-aloud incidents and supplement; GUESS-18 gives global interface ease                                                 |
 | G7  | Clear and satisfying reunion ending                      | Ending reaction/debrief and supplement; GUESS-18 Narratives/Enjoyment provide broader context                              |
 
-
 The facilitator uses this episode checklist rather than a second, overlapping goals list:
-
 
 | Segment      | Key observations                                                                                |
 | ------------ | ----------------------------------------------------------------------------------------------- |
@@ -75,13 +72,11 @@ The facilitator uses this episode checklist rather than a second, overlapping go
 | House        | Time to first punch; in-range discovery; cover use; restarts by wave                            |
 | Ending       | Story clarity, reaction to Pen and sense of closure                                             |
 
-
 The remaining GUESS-18 subscales describe experience quality; they are not additional pass/fail goals.
 
 #### Measurable targets (timing and completion)
 
 The design requirement is an unassisted full run of about 10 minutes. Because speaking can slow play, T1–T5 also have a 1.5× think-aloud investigation allowance. Q-group time is self-reported and analysed separately.
-
 
 | Segment        | Design target | T-session allowance | Expected restarts               |
 | -------------- | ------------- | ------------------- | ------------------------------- |
@@ -93,15 +88,12 @@ The design requirement is an unassisted full run of about 10 minutes. Because sp
 | 4 - House      | ~2 min        | ~3 min          | 2                               |
 | **Whole game** | **~10 min**   | **~15 min**     | n/a                             |
 
-
 **Design benchmarks**
 
 - At least 4/5 T participants complete each episode within its T-session allowance and finish the game in one sitting.
 - Median T-group full-run time is at most 15 minutes; report every result and the full range.
 - Exceeding the T-session allowance is a Major issue; two minutes without progress is a Blocker.
 - Expected restarts define "repeated": more than 2 Office/House restarts, 4 Train restarts, or 2 resets per Casino game.
-
-
 
 #### Tasks for participants
 
@@ -134,19 +126,16 @@ Everyone receives the same build. Device and browser are logged for T sessions. 
 
 Participant codes keep the datasets pseudonymised and separate. We report T and Q findings as separate `n/5` counts.
 
-
 | Group | Data and tools                                                                                                                                                                          |
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | T1–T5 | OBS screen/audio; Google Sheet timestamps, episode/full-run time, restarts, Casino resets, reminders, hints, two-minute stalls, bugs, relevant speech/actions and debrief clarification |
 | Q1–Q5 | Google Forms GUESS-18 responses, N/A entries and supplementary answers                                                                                                                  |
-
 
 Think-aloud rows contain participant, time, episode, event, observation/quote, assisted status and retrospective clarification. The facilitator takes sparse live notes, then reviews and transcribes each logged incident from the recording. Casino resets remain distinct from episode restarts; House restarts include the wave.
 
 #### GUESS-18
 
 Only Q1–Q5 complete this scale, immediately after they finish the game and before any other question. The wording below is Appendix B of Keebler et al. (2020), unchanged. The form introduces it with: "Based on your experience playing this game, please rate the following statements on a scale from Strongly Disagree to Strongly Agree. Select N/A if a statement does not apply."
-
 
 | Subscale               | Statements                                                                                                                                           |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -160,13 +149,9 @@ Only Q1–Q5 complete this scale, immediately after they finish the game and bef
 | Social Connectivity    | I find the game supports social interaction (e.g., chat) between players. / I like to play this game with other players.                             |
 | Visual Aesthetics      | I enjoy the game's graphics. / I think the game is visually appealing.                                                                               |
 
-
-
-
 #### Supplementary diagnostic questions
 
 These appear after GUESS-18 and are never included in its score. We use plain game terms and do not name the Odyssey in the recall prompt.
-
 
 | #   | Question                                                                                                            | Answer format                                                                                                                                                        | Goal           |
 | --- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
@@ -183,9 +168,6 @@ These appear after GUESS-18 and are never included in its score. We use plain ga
 | S10 | Did you have trouble starting, pausing, resuming, or understanding the objective or Interact prompt? If yes, where? | Yes / No, then where                                                                                                                                                 | G6             |
 | S11 | How did the ending feel, and why? Was anything unclear, abrupt, or unsatisfying?                                    | Open                                                                                                                                                                 | G7             |
 
-
-
-
 #### How we analyse it
 
 1. **Think aloud:** code each incident by episode, goal, type, severity and assisted/exposed status. The facilitator and Sean reconcile their coding. Report participant-level times/restarts, median and full range against the design benchmarks. Debrief comments remain retrospective.
@@ -194,13 +176,11 @@ These appear after GUESS-18 and are never included in its score. We use plain ga
 4. **Triangulation:** describe matching T and Q findings together but never pool them. For example, `3/5 T` observed and, separately, `2/5 Q` self-reported.
 5. **Prioritisation:** investigate every blocker. Fix technical blockers; make design changes when corroborated by at least two participants or when one severe incident clearly prevents progress.
 
-
 | Severity    | Meaning                                                      | Fix rule                                                             |
 | ----------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
 | **Blocker** | Hint/two-minute stall, load failure or progress-stopping bug | Investigate always; fix if reproducible or clearly progress-stopping |
 | **Major**   | Repeated restarts or episode beyond its T-session allowance  | Fix when corroborated by 2+ participants                             |
 | **Minor**   | Brief self-resolved confusion or cosmetic issue              | Fix if time allows                                                   |
-
 
 Issues become Linear tickets sorted by severity, then frequency.
 
@@ -229,12 +209,9 @@ Testing starts from the submitted, stable WebGL build so every participant recei
 
 `████` indicates the primary period for that activity.
 
-
-
 ### Responsibilities
 
 Everyone reads the plan, calibrates the protocol and runs at least one T session. We review progress at Friday stand-ups.
-
 
 | Person | Before the sessions                                             | After                                                                            |
 | ------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------- |
@@ -242,9 +219,6 @@ Everyone reads the plan, calibrates the protocol and runs at least one T session
 | Ishan  | Goals, task and observation checklist                           | Build issue list with Sean; fix Episode 1/shared assets                          |
 | Shwethan | Recruitment, allocation, consent and scheduling                 | Chase complete forms; fix Episode 2/shared UI                                    |
 | Sean   | Log, GUESS-18 form, supplement and scoring                      | Review/code recordings, verify scores, build issue list; fix Episode 3/cutscenes |
-
-
-
 
 ## Evaluation Report
 
@@ -432,6 +406,7 @@ The shader makes the drone ripple, creating the visual effect of the outer layer
 - **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
 
 If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend it's normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
+
 #### How it is used in the game
 
 In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
@@ -445,7 +420,6 @@ The close-up shows the deformation changing over time. The ripples cross the hul
 #### Setup
 
 - **Material.** [`Assets/Materials/Drone.mat`](Assets/Materials/Drone.mat) sets the parameters below. It is applied to the `Body` mesh of [`Assets/Resources/Drone.prefab`](Assets/Resources/Drone.prefab). Only the body uses it; the arms and rotors stay on a plain material, so the moving parts stay rigid.
-
   | Parameter | Value | Why |
   | --- | --- | --- |
   | `_Amplitude` | 0.12 | Big enough to see from the top-down camera, small enough that the hull keeps its shape |
@@ -456,7 +430,6 @@ The close-up shows the deformation changing over time. The ripples cross the hul
   | `_BaseColour` / `_CrestColour` | grey-blue (0.42, 0.44, 0.48) / copper (0.62, 0.44, 0.34) | Cold machine colour in the troughs, warm stretched metal on the crests |
   | `_AmbientColour` | (0.35, 0.37, 0.42) | `UNITY_LIGHTMODEL_AMBIENT` comes out black with Skybox ambient, so ambient is set on the material instead |
   | `_Ka`, `_Kd`, `_Ks`, `_SpecN` | 1, 1, 1, 40 | Standard Blinn-Phong weights from workshop 5 |
-
 - **Uniform set from C#: `_Phase`.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
 - **Spawning.** [`Assets/Scripts/House/DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs) loads the prefab from `Resources` and spawns waves of 3, 5 and 10 drones around the gate once Leo walks through it.
 
@@ -490,16 +463,15 @@ None of this is possible with the Standard shader. Faking it in C# would need a 
 
 - **Episode 2 (train).** The train tracks have 30 billboards on either side that fly past to simulate a train moving, visible outside the carriage windows. If we didn't have them, the view would be empty, and the train would feel stationary, not moving. They glitch out of sync, making the skyline feel alive.
 - **Episode 3 (casino).** The casino host is EVA, a hologram. We use the same shader, layered over her body and clothes as a second material, so that EVA can glow at the edges and seem like a hologram, showing to the player she's not a normal human.
-| Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
-| --- | --- |
-| ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
+  | Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
+  | --- | --- |
+  | ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
 
 ![EVA hologram overlay in Episode 3](Images/shader-ep3-eva-hologram.gif)
 
 #### Setup
 
 - **Episode 2 material.** [`Assets/Materials/HologramBillboard.mat`](Assets/Materials/HologramBillboard.mat) is shared by all 30 panels in [`Assets/Scenes/Ep2_Train.unity`](Assets/Scenes/Ep2_Train.unity). It uses the default "advert" look:
-
   | Parameter | Value | Why |
   | --- | --- | --- |
   | `_TintColour` / `_GlowColour` | cyan / pale cyan | Matches the cyan neon in the rest of the train episode |
@@ -508,7 +480,6 @@ None of this is possible with the Standard shader. Faking it in C# would need a 
   | `_ScanDensity`, `_ScanStrength` | 140, 0.55 | Clear scanlines without hiding the content |
   | `_GlitchRate`, `_GlitchTear`, `_GlitchPush` | 4, 0.09, 0.06 | Glitches roughly once per second per panel |
   | `_FresnelStrength`, `_BorderStrength` | 1, 1.2 | The frame is visible even when the panel faces the camera |
-
 - **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
 - **Uniform set from C#: `_Phase`.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
 
@@ -562,13 +533,10 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 - **Emit from the sphere volume:** each piece starts at a random point inside the drone body, with its direction pointing outwards from the centre.
 
 ## Summary of Contributions
-| Name     | Contributions                                                                                                                     |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Ishan    | Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen. |
-| Skanda   | TODO                                                                                                                              |
-| Shwethan | below                                                                                                                             |
-| Sean     | below                                                                                                                             |
 
+### Ishan
+
+TODO - Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen.
 
 ### Shwethan Potu
 
@@ -596,10 +564,10 @@ the 250 MB asset budget. I also wrote the reunion card that ends the game
 instead of sourcing them (`Assets/Audio/Ep2/`), and wrote the editor tool that
 wires them through the SFX mixer group.
 
-**Evaluation.** I wrote the Participants and Recruitment subsections of the
-Evaluation Plan, and ran recruitment, group allocation, consent and
-scheduling, including the consent forms for both groups. I also produced the
-T4 session log.
+**Evaluation.** I wrote the Participants and Recruitment subsections of the  
+Evaluation Plan, and ran recruitment, group allocation, consent and  
+scheduling, including the consent forms for both groups. I also produced the  
+T3 session log.
 
 **Evaluation fixes.** The sessions produced three tickets against Episode 2.
 Passengers were grabbing Leo from outside any visible reach, so I narrowed the
@@ -629,9 +597,18 @@ All Casino changes:
 
 Eval report section: made the observational Google Form and Excel template for think-aloud user testing.
 
+### Skanda Ramanan
+
+- **Episode 4 (House):** I took my Project 1 prototype to the shipped level. Leo walks down the street, fights three waves of drones, and the front door opens to his reunion with Pen. I also did the episode's art, lighting and sound ([`DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs), [`Drone.cs`](Assets/Scripts/House/Drone.cs)).
+- **Shader and particles:** I wrote the drone deformation shader, which makes each drone's hull ripple ([`DroneShader.shader`](Assets/Shaders/DroneShader.shader)), and the shatter burst when Leo punches a drone ([`DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)). I also wrote both of their report sections and recorded their GIFs.
+- **Leo:** I wrote the player controller and camera ([`PlayerController.cs`](Assets/Scripts/PlayerController.cs)), and rigged and animated Leo's model ([`Leo.controller`](Assets/Prefabs/Leo.controller)).
+- **Audio:** I set up the mixer and volume sliders, music for every scene that crossfades on scene change, and footsteps ([`MusicPlayer.cs`](Assets/Scripts/Core/MusicPlayer.cs), [`VolumeControl.cs`](Assets/Scripts/Core/VolumeControl.cs)).
+- **Story and UI:** I made the story cards, chapter intros and controls card ([`StoryCard.cs`](Assets/Scripts/Core/StoryCard.cs)). Later I turned Ishan's cutscenes into captioned scenes with hold-to-skip ([`TrailerCutscenes.cs`](Assets/Editor/TrailerCutscenes.cs)).
+- **Gameplay video:** I shot and edited a large part of the M3 video. I structured it as five chapters following the Odyssey, set up custom cameras for staged cinematic shots, captured them in 4K, and cut them together with real gameplay clips.
+- **Evaluation:** I wrote the techniques, timeline and responsibilities in the Evaluation Plan. I ran think-aloud sessions T4 and T5, wrote the Evaluation Report, and fixed the two House issues it found.
+- **Project management:** I set up the repo, created and assigned our Linear tickets, merged 29 of 31 PRs, kept the GDD and References up to date, and made the Gradescope submissions.
+
 ## References and External Resources
-
-
 
 ### Evaluation methods
 
@@ -644,16 +621,13 @@ Evans, V. (2022, August 23). *Using think-aloud methods for student usability te
 The think-aloud script, the request to say thoughts as they occur, the KEEP TALKING reminder, the decision to stay quiet during play, and the debrief straight after the session follow this guidance. The two-minute hint rule is ours, and the plan says so.
 
 RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [https://www.ruxresearch.com/the-guess](https://www.ruxresearch.com/the-guess)
-### Fonts
 
+### Fonts
 
 | Where                                        | Asset                                  | Author / pack | License                   | Source                                                                                                    |
 | -------------------------------------------- | -------------------------------------- | ------------- | ------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Main Menu (`StartScene`), HUD and Pause Menu | Anton, used as `Anton SDF`             | Vernon Adams  | SIL Open Font License 1.1 | [Google Fonts](https://fonts.google.com/specimen/Anton); licence in `Assets/Fonts/Anton OFL.txt`          |
 | Main Menu (`StartScene`), HUD and Pause Menu | Oswald Bold, used as `Oswald Bold SDF` | Vernon Adams  | SIL Open Font License 1.1 | [Google Fonts](https://fonts.google.com/specimen/Oswald); licence in `Assets/Fonts/Oswald-Bold - OFL.txt` |
-
-
-
 
 ### Models and animations
 
@@ -679,9 +653,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 | Ep3 casino rooftop                                                                                                                                                                                        | Rooftop 1 HD JFG - Roblox Showcase Prop                                                                                                                                                                                                                                               | Jesus Fernandez Garcia                                                    | CC-BY-4.0                                                                   | [Sketchfab](https://sketchfab.com/3d-models/rooftop-1-hd-jfg-roblox-showcase-prop-a1bc290c55ee4d93b220b45bf3a6ae8a)                        |
 | Ep3 city skyline                                                                                                                                                                                          | Procedural Cityscape (`p_100_city_sf`), textures downscaled to 2K                                                                                                                                                                                                                     | Gerardo Justel                                                            | CC-BY-4.0                                                                   | [Fab](https://www.fab.com/listings/8892206d-a98f-4eb3-83f3-93f766bf476a)                                                                   |
 
-
 ### Music
-
 
 | Where                     | Track                                                      | Author                       | License      | Source                                                                         |
 | ------------------------- | ---------------------------------------------------------- | ---------------------------- | ------------ | ------------------------------------------------------------------------------ |
@@ -692,11 +664,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 | Ep4 House (drone fight)   | Cynic Battle Loop (loop of "Battle Theme A" by cynicmusic) | Ferk                         | CC0          | [OpenGameArt](https://opengameart.org/content/cynic-battle-loop)               |
 | Ending (reunion with Pen) | Together (converted from WAV to MP3)                       | hothxcc                      | CC0          | [OpenGameArt](https://opengameart.org/content/together)                        |
 
-
-
-
 ### Sound effects
-
 
 | Where                                                     | Clip                                                                                                                                                                                                      | Author / pack                    | License   | Source                                                                         |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------ |
@@ -725,7 +693,6 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 | Ep3 casino cleared (all games won)                        | Me saying good job I'm so proud of you (spoken)                                                                                                                                                           | freesound_community (Pixabay)    | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/me-saying-good-job-im-am-so-proud-of-you-100765/) |
 | Ep3 casino games (`Casino Assets/Sound/`)                 | shellStart, Shell, flip1, Flip2, shuffle, winBlackJackHand, PlayerLoseBJ, SlotCrank, Payout, loseMinigame, winWholeLevel, chaching (trimmed and edited by the team)                                       | freeSFX                          | freeSFX End User License (credit with site URL) | [freesfx.co.uk](https://www.freesfx.co.uk/)                                    |
 
-
 ### Code and shader references
 
 Each source below is also linked in a comment in the file that uses it.
@@ -742,7 +709,6 @@ Each source below is also linked in a comment in the file that uses it.
 ### Use of AI tools
 
 Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, the end-to-end task, the episode risks, the timing benchmarks and the episode-owner fixes started as the team's decisions. AI was then used to check the two techniques against the sources below and to draft the revisions that bring the plan into line with them. The team checked those sources and decided what to keep. AI was not used to run the evaluation or produce any participant data. The row for the Evaluation Report below explains how it helped with the analysis.
-
 
 | Where                             | Tool            | Exactly how it was used                                                                                                                                                                                                                                                                                            |
 | --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
