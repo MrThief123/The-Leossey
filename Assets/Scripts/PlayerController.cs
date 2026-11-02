@@ -151,7 +151,10 @@ public class PlayerController : MonoBehaviour
     }
 
     // Called by a drone as it is punched. Same turn as the throw, so the fist
-    // lands on the drone rather than on the air beside it.
+    // lands on the drone rather than on the air beside it. The drone breaks
+    // straight away, so in Leo.controller the Punch state skips the wind-up
+    // (transition offset 0.42) and plays at 2x speed: the fist lands ~0.1 s
+    // after the press instead of ~0.57 s, in time with the shatter.
     public void Punch(Vector3 target)
     {
         Face(target);
