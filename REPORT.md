@@ -567,7 +567,7 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 | Ishan    | Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen. |
 | Skanda   | TODO                                                                                                                              |
 | Shwethan | below                                                                                                                             |
-| Sean     | TODO                                                                                                                              |
+| Sean     | below                                                                                                                             |
 
 
 ### Shwethan Potu
@@ -616,6 +616,18 @@ but missing from the References section, and reviewed the shader report. I
 also brought the GDD in `README.md` back in line with the build. Six passages
 still described a grab as restarting the whole episode, and one block still
 listed the intro cutscene, the ending and EVA's model as unbuilt.
+
+### Sean
+
+All Casino changes:
+
+1. Changed the casino from a basic greybox scene to a fully completed scene with assets (casino rooftop scene).
+2. Implemented sound effects to enhance gameplay (positive/negative feedback).
+3. Used user testing to fix bugs:
+   1. Extended walls so players can't go around barriers.
+   2. Added a pulsing guide light, which pulses a light on the correct station when players interact with the wrong station.
+
+Eval report section: made the observational Google Form and Excel template for think-aloud user testing.
 
 ## References and External Resources
 
@@ -710,6 +722,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 | Ep3 wrong pick or call                                    | BUZZER OR WRONG ANSWER                                                                                                                                                                                    | eritnhut1992                     | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/buzzer-or-wrong-answer-20582/)     |
 | Ep3 shell game won                                        | You're doing a good job (female, spoken)                                                                                                                                                                  | faespencer                       | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/youx27re-doing-a-good-job-femalespoken-212818/) |
 | Ep3 blackjack won                                         | Congratulations (Deep Voice)                                                                                                                                                                              | VoiceBosch                       | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/congratulations-deep-voice-172193/) |
+| Ep3 casino cleared (all games won)                        | Me saying good job I'm so proud of you (spoken)                                                                                                                                                           | freesound_community (Pixabay)    | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/me-saying-good-job-im-am-so-proud-of-you-100765/) |
 | Ep3 casino games (`Casino Assets/Sound/`)                 | shellStart, Shell, flip1, Flip2, shuffle, winBlackJackHand, PlayerLoseBJ, SlotCrank, Payout, loseMinigame, winWholeLevel, chaching (trimmed and edited by the team)                                       | freeSFX                          | freeSFX End User License (credit with site URL) | [freesfx.co.uk](https://www.freesfx.co.uk/)                                    |
 
 
