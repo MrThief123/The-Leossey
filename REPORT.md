@@ -256,7 +256,51 @@ TODO - see specification for details
 
 ## Summary of Contributions
 
-TODO - see specification for details
+### Shwethan Potu
+
+**Episode 2 (Train).** I owned this episode in both projects. For Project 2 I
+rebuilt it from a blockout into the shipped level: five carriages, four doors
+that Leo has to hold Interact to force open (`CarriageDoor.cs`), 25 commuters
+who reach for him as he passes (`PassengerReach.cs`, `PhoneChatter.cs`), and a
+90-second clock (`TrainEpisode.cs`). Editor tools I wrote place most of the
+level instead of hand placement, so one pass retunes the whole layout. Those
+tools are `TrainBlockoutBuilder`, `TrainFurniture`, `TrainDoors`,
+`TrainPassengerDensity`, `TrainPassengerModels`, `TrainPassengerTuning`,
+`TrainContainment`, `TrainSkyline`, `TrainBillboardMirror` and `TrainAudio`.
+The density tool handles the hardest constraint in the level. Two passengers
+on opposite benches can seal the aisle between them, so the tool measures
+every placement against the grab radius and rejects any pair that would make a
+carriage impassable.
+
+**Holographic billboard shader.** The procedural hologram on the billboards
+outside the train, reused on EVA in Episode 3. I wrote it for Project 1, and
+the Shaders section above documents it.
+
+**UI and HUD.** The spear badge fills as Leo collects the four pieces and
+empties when he throws it (`SpearBadge.cs`, `SpearGraphic.cs`). I draw the
+spear from UI geometry instead of importing a sprite, which keeps it out of
+the 250 MB asset budget. I also wrote the reunion card that ends the game
+(`EndingScreen.cs`) and the died screen every episode shares on failure.
+
+**Audio.** I synthesised the five Episode 2 sound effects for this project
+instead of sourcing them (`Assets/Audio/Ep2/`), and wrote the editor tool that
+wires them through the SFX mixer group.
+
+**Evaluation.** I wrote the Participants and Recruitment subsections of the
+Evaluation Plan, and ran recruitment, group allocation, consent and
+scheduling. That included the consent forms for both the think-aloud and the
+questionnaire groups. I also produced the T4 session log, which is a simulated
+run rather than a recruited participant, and the notes sheet labels it as one.
+
+**Evaluation fixes.** The most reported problem in Episode 2 was that
+passengers grabbed Leo from outside any visible reach. I narrowed the grab
+radius from 1.3 m to 1.05 m, gave the untelegraphed proximity grab a longer
+warning window, started the reach animation earlier, made passengers turn to
+face Leo, and added per-carriage checkpoints so a grab costs the walk back
+rather than the whole run.
+
+**Documentation.** I credited the art and audio packs that were in the build
+but missing from the References section, and reviewed the shader report.
 
 ## References and External Resources
 
