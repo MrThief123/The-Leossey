@@ -474,7 +474,7 @@ public static partial class TrailerSceneBuilder
 
     private static GameObject MakeDrone(TrailerRig rig, string name, Vector3 pos, float yaw)
     {
-        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Drone.prefab");
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Drone.prefab");
         GameObject d = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         PrefabUtility.UnpackPrefabInstance(d, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
         d.name = name;
@@ -607,7 +607,7 @@ public static partial class TrailerSceneBuilder
 
     private static GameObject MakeLeo(Vector3 pos, float yaw)
     {
-        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Leo.prefab");
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Leo.prefab");
         GameObject leo = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
         PrefabUtility.UnpackPrefabInstance(leo, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
         leo.name = "Leo";

@@ -83,9 +83,9 @@ The game is a modern retelling of the Odyssey, set in an AI future where technol
 
 ### How the story unfolds
 
-The story runs linearly. Title cards open the game and set the scene, two short cutscene shots follow (Leo being terminated, Pen waiting at home), then four playable chapters. Each chapter is introduced by its own cutscene shot and chapter card. The chapters bring Leo to his house, closing on the drone he destroys and then the reunion with Pen. Failure resets the character within the chapter and has no bearing on the overall story.
+The story runs linearly and is told through rigged, captioned cutscenes with no voiceover. The opening (the AI Leo trained, his termination, the desk and the Trojan, Pen waiting at home) plays straight into four playable chapters. Each chapter opens with its own cutscene, and Episode 1 has a second one when the Eye goes down. Between chapters, Leo stumbles to the station and boards, staggers off the train into the casino, and talks with EVA about what he has forgotten. A drone swarm opens Episode 4. The ending plays the reunion, Pen's reveal and the blackout, then the title card. Failure resets the character within the chapter and has no bearing on the overall story.
 
-The scrawl is title-card copy over black, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image. No separate firing illustration.
+The scrawl is captions over the cutscene shots, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image, over the `Trailer_Terminated` shot.
 
 | #   | Stage  | Image                                 | Information                                                                                     |
 | --- | ------ | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -93,7 +93,7 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | 2   | Desk   | ![Desk](Images/still-03-desk.png)     | He clears the desk before plugging in a USB marked **Virus** into his computer.                 |
 
 
-> *The two images above illustrate the opening beats for this document. In the build those beats are told with title cards, followed by the `Trailer_Terminated` and `Trailer_PenWaiting` cutscene shots.*
+> *The two images above illustrate the opening beats for this document. In the build those beats are told with the captioned `Trailer_Agamemnon`, `Trailer_Terminated`, `Trailer_Desk` and `Trailer_PenWaiting` cutscene shots.*
 
 These two stills plus the scrawl set the scene. Gameplay starts with Leo still inside the dark office tower he used to work in, now powered down for the night, with the company hunting him through the same camera network that watched over the job he just lost.
 
@@ -222,7 +222,7 @@ Controls stay identical across all four episodes
 | ---------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | WASD / Arrow keys      | Move Leo         | 2.5D movement along the room's walkable plane. Spear pieces are picked up by walking over them.             |
 | Space / E / Left click | Interact / Use   | Context-sensitive: throw the spear at the camera, hold to open a train carriage door, open a casino game, punch a drone. |
-| Space / Enter          | Continue         | Advances the story cards.                                                                                   |
+| Space / Enter          | Continue         | Advances the controls card; skips a cutscene.                                                               |
 | Esc                    | Pause menu       | Includes the skip-to-episode tutor menu and volume sliders (see User Interface).                           |
 | Casino game keys       | Play a game      | Shell game `1`–`3`; blackjack `H` hit, `S` stand, `Space` next hand; slot machine `Space` pull, `1`–`5` predict; `Q` walks away. Each game shows its keys on its hint bar. |
 

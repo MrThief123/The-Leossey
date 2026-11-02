@@ -1,85 +1,205 @@
 // COMP30019 - Graphics and Interaction
+// GRA-65 / GRA-92: Cutscenes across the game
 
 using System.Collections;
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Plays one of the Milestone 3 trailer shots (Trailer_Intro*) as a short,
-// skippable cutscene before an episode loads, then hands off to the episode.
+// Plays the staged trailer shots (Trailer_* scenes) as the game's cutscenes,
+// with the story told as large captions over them instead of text cards.
 //
 // TrailerRig scenes were built for Editor-only recording (see
-// TrailerSequencer), so this is a runtime-safe loader: it loads the shot
-// scene for real (it must be in Build Settings), lets its TrailerRig run
-// once, and covers the hard cut into and out of it with a black screen so
-// the swap doesn't flash raw geometry for a frame.
+// TrailerSequencer), so this is a runtime-safe loader: it loads each shot
+// scene for real (it must be in Build Settings), drives its TrailerRig's
+// clock itself, and covers every hard cut with a black screen so the swap
+// doesn't flash raw geometry for a frame.
+//
+// Space / Enter / click skips the whole cutscene, not just one shot.
 public class IntroCutscene : MonoBehaviour
 {
-    // Above the episode's own HUD, below the story cards that bracket it.
-    private const int SortingOrder = 540;
-
-    private static IntroCutscene current;
-
-    private CanvasGroup group;
-
-    // Maps an episode scene to the trailer shot that introduces it. Episodes
-    // not listed here load straight in, same as before this existed.
-    public static string ForEpisode(string episodeScene)
+    // One shot: a Trailer_* scene and the lines shown over it, one after
+    // the other. If the lines need longer to read than the shot runs, the
+    // shot is slowed down to fit rather than frozen on its last frame.
+    public class Shot
     {
-        switch (episodeScene)
+        public string scene;
+        public string[] lines;
+
+        public Shot(string scene, params string[] lines)
         {
-            case "Ep1_Office": return "Trailer_IntroOffice";
-            case "Ep2_Train": return "Trailer_IntroTrain";
-            case "Ep3_Casino": return "Trailer_IntroCasino";
-            case "Ep4_House": return "Trailer_IntroHouse";
-            default: return null;
+            this.scene = scene;
+            this.lines = lines;
         }
     }
 
-    // Leo getting fired (the Trojan virus he walks out with) and Pen waiting
-    // at home, asking when he's coming back. Played after the opening's
-    // story cards and before Ep1's own intro shot.
-    public static readonly string[] Opening =
+    // ------------------------------------------------------------ the story
+
+    public static readonly Shot[] Opening =
     {
-        "Trailer_Terminated",
-        "Trailer_PenWaiting",
+        new Shot("Trailer_Agamemnon",
+            Big("MYTHICA, 2177."),
+            "For six years, Leo trained an AI without ever realising it."),
+        new Shot("Trailer_Terminated",
+            "This morning, it replaced him.",
+            "He was given 15 minutes to clear his desk."),
+        new Shot("Trailer_Desk",
+            "Once, a horse was enough to open a city's gates.",
+            "Leo doesn't have a horse. He has a Trojan."),
+        new Shot("Trailer_PenWaiting",
+            "Now he is the most wanted man on earth.",
+            "His wife, Pen, is waiting for him.",
+            Big("DEFY THE OVERLORDS") + "\nCan you make it home in ten minutes?"),
     };
 
-    // The drone's final attack -- Leo dodges and destroys it. The one beat
-    // of the ending that plays as a cutscene; everything after it is the
-    // reunion, held as a backdrop rather than played as its own shot.
-    private const string EndingAction = "Trailer_DroneBurst";
-    private const string EndingBackdrop = "Trailer_Home";
+    // Mid-Episode 1, the moment the spear blinds the camera.
+    public static readonly Shot EyeDown = new Shot("Trailer_EyeDown",
+        "The eye is blind.",
+        "Get out before the company sends more.");
 
-    // introScene may be null, in which case this just calls `then`
-    // immediately -- callers don't need to branch on ForEpisode's result.
-    public static void Play(string introScene, System.Action then)
+    // EVA and Leo's exchange. The builder cuts Trailer_EvaTalk on these same
+    // lines (see TrailerCutscenes.BuildEvaTalk), so edit them here only.
+    public static readonly string[] EvaLines =
     {
-        PlaySequence(string.IsNullOrEmpty(introScene) ? null : new[] { introScene }, then);
+        "<color=#7FE8FF>EVA:</color> Welcome, guest. I'm EVA. Tell me what you remember.",
+        "<color=#FFC37F>LEO:</color> I was going somewhere. I... can't remember where.",
+        "<color=#7FE8FF>EVA:</color> Then stay. Play. Forget.",
+        "<color=#FFC37F>LEO:</color> No. There was someone. A wife.",
+        "<color=#7FE8FF>EVA:</color> Beat my games, and the fog lifts. Lose, and the house wins.",
+    };
+
+    // The shots that lead into each episode, whichever way the player arrives.
+    public static Shot[] ForEpisode(string episodeScene)
+    {
+        switch (episodeScene)
+        {
+            case "Ep1_Office":
+                return new[]
+                {
+                    new Shot("Trailer_IntroOffice",
+                        "The company knows what you did.",
+                        "A single, giant eye guards the only way out.",
+                        "Assemble the spear. Blind the eye."),
+                };
+
+            case "Ep2_Train":
+                return new[]
+                {
+                    new Shot("Trailer_Station",
+                        "You flee the office and stumble to the train station.",
+                        "But your voyage home has only just begun."),
+                    new Shot("Trailer_IntroTrain",
+                        "Holographic billboards pull you in with ads made just for you.",
+                        "Phone-addicted zombies sing you everything you want to hear."),
+                    new Shot("Trailer_Mast",
+                        "Break their hold, before they keep you forever."),
+                };
+
+            case "Ep3_Casino":
+                return new[]
+                {
+                    new Shot("Trailer_TrainArrival",
+                        "You stumble off the train, dazed and hurt.",
+                        "Neon. Music. The fog sets in fast."),
+                    new Shot("Trailer_IntroCasino",
+                        "It's a casino."),
+                    new Shot("Trailer_EvaTalk", EvaLines),
+                };
+
+            case "Ep4_House":
+                return new[]
+                {
+                    new Shot("Trailer_IntroHouse",
+                        "You've made it home."),
+                    new Shot("Trailer_DroneOpening",
+                        "But the company followed you.",
+                        "The fight of your life awaits, and so does Pen.",
+                        "<b>Prove who you are.</b>"),
+                };
+
+            default:
+                return null;
+        }
     }
 
-    // Plays several shots back to back, covering every scene swap between
-    // them with the same black scrim, then calls `then` once.
-    public static void PlaySequence(string[] introScenes, System.Action then)
+    public static readonly Shot[] Ending =
     {
-        if (introScenes == null || introScenes.Length == 0)
+        new Shot("Trailer_Home",
+            Big("HOME"),
+            "You made it home to your loving wife, Pen."),
+        new Shot("Trailer_PenReveal",
+            "(a GPT model, $13.99 a month.)"),
+        new Shot("Trailer_Blackout",
+            "The voyage is over, but the chaos has only begun.",
+            "<b>You have broken Musk's Law, and ended the age of Silicon.</b>"),
+    };
+
+    private static string Big(string text)
+    {
+        return "<size=150%>" + text + "</size>";
+    }
+
+    // Seconds a line stays up: a beat to land plus a quarter second a word.
+    // Public so the editor builder can cut a shot on the same timings.
+    public static float ReadTime(string line)
+    {
+        string plain = System.Text.RegularExpressions.Regex.Replace(line, "<.*?>", " ");
+        int words = plain.Split(new[] { ' ', '\n' }, System.StringSplitOptions.RemoveEmptyEntries).Length;
+        return Mathf.Max(2.0f, 1.0f + 0.25f * words);
+    }
+
+    // ------------------------------------------------------------- playback
+
+    // Above the episode's own HUD, below the story cards.
+    private const int SortingOrder = 540;
+
+    // Under the black scrim, so every fade covers the captions too.
+    private const int CaptionOrder = 535;
+
+    private static IntroCutscene current;
+
+    // GameFlow reads this so Esc can't open the pause menu mid-cutscene.
+    public static bool IsPlaying => current != null && current.playing;
+
+    private CanvasGroup group;
+    private CanvasGroup captionGroup;
+    private TMP_Text caption;
+    private bool playing;
+    private bool skipped;
+    private float startedAt;
+
+    // Plays the shots back to back as one cutscene, then calls `then` while
+    // the screen is still black (callers load the next scene there).
+    public static void PlaySequence(Shot[] shots, System.Action then)
+    {
+        if (shots == null || shots.Length == 0)
         {
             then?.Invoke();
             return;
         }
 
         if (current == null) current = Build();
-        current.StartCoroutine(current.Run(introScenes, then));
+        current.StartCoroutine(current.Run(shots, then));
     }
 
-    // Plays the drone's last attack, then loads the reunion shot and freezes
-    // it on its final frame -- the full embrace -- as a backdrop that stays
-    // up under the ending card, rather than cutting to black before it.
-    public static void PlayEnding(System.Action then)
+    // Plays one shot over an episode that is still loaded, then hands back
+    // to it -- used mid-episode, where loading the shot normally would throw
+    // away the player's progress. The caller freezes the episode.
+    public static void PlayOver(Shot shot, System.Action then)
     {
         if (current == null) current = Build();
-        current.StartCoroutine(current.RunEnding(then));
+        current.StartCoroutine(current.RunOver(shot, then));
+    }
+
+    public static Shot[] Join(Shot[] a, Shot[] b)
+    {
+        var all = new List<Shot>();
+        if (a != null) all.AddRange(a);
+        if (b != null) all.AddRange(b);
+        return all.ToArray();
     }
 
     private static IntroCutscene Build()
@@ -90,96 +210,234 @@ public class IntroCutscene : MonoBehaviour
         var canvas = root.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = SortingOrder;
+        Stretch(root.transform, "Scrim", Color.black);
 
-        var holder = new GameObject("Scrim", typeof(RectTransform));
+        var player = root.AddComponent<IntroCutscene>();
+        player.group = root.AddComponent<CanvasGroup>();
+        player.group.alpha = 1.0f;
+        player.group.blocksRaycasts = true;
+
+        player.BuildCaption();
+        return player;
+    }
+
+    // A dark band across the bottom of the screen with large text in it.
+    private void BuildCaption()
+    {
+        var root = new GameObject("CutsceneCaption");
+        DontDestroyOnLoad(root);
+
+        var canvas = root.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = CaptionOrder;
+
+        var scaler = root.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920.0f, 1080.0f);
+        scaler.matchWidthOrHeight = 0.5f;
+
+        this.captionGroup = root.AddComponent<CanvasGroup>();
+        this.captionGroup.alpha = 0.0f;
+        this.captionGroup.blocksRaycasts = false;
+
+        var band = new GameObject("Band", typeof(RectTransform));
+        band.transform.SetParent(root.transform, false);
+        var bandRect = (RectTransform)band.transform;
+        bandRect.anchorMin = new Vector2(0.0f, 0.0f);
+        bandRect.anchorMax = new Vector2(1.0f, 0.0f);
+        bandRect.pivot = new Vector2(0.5f, 0.0f);
+        bandRect.sizeDelta = new Vector2(0.0f, 250.0f);
+        var bandImage = band.AddComponent<Image>();
+        bandImage.color = new Color(0.0f, 0.0f, 0.0f, 0.6f);
+        bandImage.raycastTarget = false;
+
+        var holder = new GameObject("Caption", typeof(RectTransform));
         holder.transform.SetParent(root.transform, false);
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(0.5f, 0.0f);
+        rect.anchorMax = new Vector2(0.5f, 0.0f);
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(1700.0f, 210.0f);
+        rect.anchoredPosition = new Vector2(0.0f, 125.0f);
+
+        var label = holder.AddComponent<TextMeshProUGUI>();
+        label.alignment = TextAlignmentOptions.Center;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 30.0f;
+        label.fontSizeMax = 56.0f;
+        label.color = new Color(0.95f, 0.93f, 0.89f, 1.0f);
+        label.raycastTarget = false;
+        label.alpha = 0.0f;
+
+        // The menu's own typeface, same as the story cards.
+        var menuText = Object.FindFirstObjectByType<TextMeshProUGUI>();
+        if (menuText != null && menuText != label) label.font = menuText.font;
+
+        this.caption = label;
+    }
+
+    private static void Stretch(Transform parent, string name, Color colour)
+    {
+        var holder = new GameObject(name, typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
         var rect = (RectTransform)holder.transform;
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
         rect.offsetMin = Vector2.zero;
         rect.offsetMax = Vector2.zero;
         var image = holder.AddComponent<Image>();
-        image.color = Color.black;
-
-        var player = root.AddComponent<IntroCutscene>();
-        player.group = root.AddComponent<CanvasGroup>();
-        player.group.alpha = 1.0f;
-        player.group.blocksRaycasts = true;
-        return player;
+        image.color = colour;
     }
 
-    private IEnumerator Run(string[] introScenes, System.Action then)
+    private IEnumerator Run(Shot[] shots, System.Action then)
     {
-        this.group.alpha = 1.0f;
-        this.group.blocksRaycasts = true;
+        this.Begin();
+        if (this.group.alpha < 1.0f) yield return Fade(1.0f);
 
-        foreach (var introScene in introScenes)
+        foreach (var shot in shots)
         {
-            yield return SceneManager.LoadSceneAsync(introScene, LoadSceneMode.Single);
+            if (this.skipped) break;
 
-            var rig = Object.FindFirstObjectByType<TrailerRig>();
-            if (rig == null) continue;
+            yield return SceneManager.LoadSceneAsync(shot.scene, LoadSceneMode.Single);
 
-            rig.loop = false;
-            rig.time = 0.0f;
+            // The episode that froze itself for the cut is gone now, and the
+            // shot's animators and rain need time running.
+            Time.timeScale = 1.0f;
 
-            yield return Fade(0.0f);
-
-            // Space/Enter/click skips to the next shot, same keys the story
-            // cards use to advance.
-            while (rig != null && rig.time < rig.duration - 0.05f && !Skipped())
-                yield return null;
-
-            yield return Fade(1.0f);
+            yield return PlayShot(shot);
         }
 
-        // Loads while the screen is black, then fade back in over whatever
-        // this hands off to -- an episode or, for the opening reel, the menu.
+        // Loads while the screen is black, then fades in over whatever this
+        // hands off to.
         then?.Invoke();
         yield return null;
 
         yield return Fade(0.0f);
-        this.group.blocksRaycasts = false;
+        this.End();
     }
 
-    private IEnumerator RunEnding(System.Action then)
+    private IEnumerator RunOver(Shot shot, System.Action then)
     {
-        this.group.alpha = 1.0f;
-        this.group.blocksRaycasts = true;
+        this.Begin();
+        PlayerController.InputSuspended = true;
+        yield return Fade(1.0f);
 
-        yield return SceneManager.LoadSceneAsync(EndingAction, LoadSceneMode.Single);
+        var episode = SceneManager.GetActiveScene();
+        yield return SceneManager.LoadSceneAsync(shot.scene, LoadSceneMode.Additive);
+        var trailer = SceneManager.GetSceneByName(shot.scene);
 
-        var rig = Object.FindFirstObjectByType<TrailerRig>();
-        if (rig != null)
+        // The episode stays loaded underneath, so switch off everything of
+        // it that would show or be heard through the shot. The active scene
+        // decides ambient light and fog, so the shot gets its own.
+        var hidden = new List<Behaviour>();
+        foreach (var root in episode.GetRootGameObjects())
         {
-            rig.loop = false;
-            rig.time = 0.0f;
+            Hide(root.GetComponentsInChildren<Camera>(), hidden);
+            Hide(root.GetComponentsInChildren<AudioListener>(), hidden);
+            Hide(root.GetComponentsInChildren<Light>(), hidden);
+            Hide(root.GetComponentsInChildren<Canvas>(), hidden);
+        }
+        SceneManager.SetActiveScene(trailer);
 
-            yield return Fade(0.0f);
+        yield return PlayShot(shot);
 
-            while (rig != null && rig.time < rig.duration - 0.05f && !Skipped())
-                yield return null;
-
-            yield return Fade(1.0f);
+        SceneManager.SetActiveScene(episode);
+        yield return SceneManager.UnloadSceneAsync(trailer);
+        foreach (var b in hidden)
+        {
+            if (b != null) b.enabled = true;
         }
 
-        yield return SceneManager.LoadSceneAsync(EndingBackdrop, LoadSceneMode.Single);
-
-        var homeRig = Object.FindFirstObjectByType<TrailerRig>();
-        if (homeRig != null)
-        {
-            // scrub stops TrailerRig's own clock, so the embrace holds
-            // instead of looping or running out while the card is up.
-            homeRig.scrub = true;
-            homeRig.time = homeRig.duration;
-        }
-
-        // Reveals the backdrop, then `then` draws the ending card over it --
-        // nothing here loads another scene, so there's no second fade needed.
-        yield return Fade(0.0f);
-        this.group.blocksRaycasts = false;
-
+        PlayerController.InputSuspended = false;
         then?.Invoke();
+
+        yield return Fade(0.0f);
+        this.End();
+    }
+
+    private static void Hide(Behaviour[] parts, List<Behaviour> hidden)
+    {
+        foreach (var part in parts)
+        {
+            if (!part.enabled) continue;
+            part.enabled = false;
+            hidden.Add(part);
+        }
+    }
+
+    private void Begin()
+    {
+        this.playing = true;
+        this.skipped = false;
+        this.startedAt = Time.unscaledTime;
+        this.group.blocksRaycasts = true;
+    }
+
+    private void End()
+    {
+        this.group.blocksRaycasts = false;
+        this.playing = false;
+    }
+
+    // Runs one loaded shot: fades it in, plays the rig and the captions on
+    // the same clock, fades back to black.
+    private IEnumerator PlayShot(Shot shot)
+    {
+        var rig = Object.FindFirstObjectByType<TrailerRig>();
+        if (rig == null) yield break;
+
+        // The rig's own clock is scaled time, which a frozen episode stops,
+        // so this drives it instead.
+        rig.loop = false;
+        rig.scrub = true;
+        rig.time = 0.0f;
+
+        float readTotal = 0.0f;
+        foreach (var line in shot.lines) readTotal += ReadTime(line);
+        float length = Mathf.Max(rig.duration, readTotal);
+
+        this.caption.text = "";
+        this.caption.alpha = 0.0f;
+        this.captionGroup.alpha = shot.lines.Length > 0 ? 1.0f : 0.0f;
+
+        yield return Fade(0.0f);
+
+        float t = 0.0f;
+        while (t < length)
+        {
+            if (Skipped() && Time.unscaledTime - this.startedAt > 0.5f)
+            {
+                this.skipped = true;
+                break;
+            }
+
+            rig.time = t * rig.duration / length;
+            ShowCaption(shot.lines, t, length / Mathf.Max(readTotal, 0.01f));
+
+            yield return null;
+            t += Time.unscaledDeltaTime;
+        }
+
+        yield return Fade(1.0f);
+        this.captionGroup.alpha = 0.0f;
+    }
+
+    // Picks the line that is up at time t (each gets its read time, scaled
+    // up evenly when the shot is longer) and fades it in and out.
+    private void ShowCaption(string[] lines, float t, float stretch)
+    {
+        float start = 0.0f;
+        foreach (var line in lines)
+        {
+            float end = start + ReadTime(line) * stretch;
+            if (t < end)
+            {
+                if (this.caption.text != line) this.caption.text = line;
+                this.caption.alpha = Mathf.Clamp01(Mathf.Min((t - start) / 0.3f, (end - t) / 0.3f));
+                return;
+            }
+            start = end;
+        }
     }
 
     private static bool Skipped()
