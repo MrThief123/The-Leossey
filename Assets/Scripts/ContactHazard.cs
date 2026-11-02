@@ -43,8 +43,6 @@ public class ContactHazard : MonoBehaviour
     // builds, 0 to 1. T4 asked for this in the think-aloud: a grab from
     // someone facing down the carriage reads as an accident, while the same
     // grab from someone who has turned to look at Leo reads as avoidable.
-    // Added after Ep2_Train was last saved, so the 25 passengers already in
-    // the scene pick up this default instead of a serialized zero.
     [SerializeField] [Range(0.0f, 1.0f)] private float turn = 0.6f;
 
     private Transform target;

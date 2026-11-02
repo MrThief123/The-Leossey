@@ -3,14 +3,9 @@
 
 using UnityEngine;
 
-// Runs the train episode: a countdown, a goal at the front of the train, and
-// the two ways the run can end. Per the GDD, being grabbed by a passenger and
-// the clock running out both reset the episode -- the billboards never do.
-//
-// A grab ends the run rather than costing seconds. That keeps failure binary
-// across all four chapters, the way the GDD's Failure section describes it
-// (hit / grabbed / fogged / overrun), instead of making the train the one
-// episode you cannot actually lose.
+// Runs the train episode: a countdown and a goal at the front of the train.
+// A grab sends Leo back to the last door he passed; only the clock running
+// out restarts the episode.
 public class TrainEpisode : MonoBehaviour
 {
     [Header("Rules")]
@@ -28,10 +23,8 @@ public class TrainEpisode : MonoBehaviour
     [SerializeField] private string grabReason = "A passenger got hold of you.";
 
     [Header("Grabs")]
-    // A beat between the grab landing and the screen taking over. Leo is
-    // dragged toward whoever caught him, so the fail names itself -- cutting
-    // straight to the died screen tells the player they lost but not what to
-    // avoid next time. Short enough that it never feels like lost control.
+    // How long Leo is dragged toward the passenger before he is sent back,
+    // so the player sees what caught them.
     [SerializeField] private float caughtBeat = 0.35f;
 
     // Z of each carriage door. Passing one banks a checkpoint, so a grab in
@@ -67,7 +60,6 @@ public class TrainEpisode : MonoBehaviour
     private float graceUntil;
     private float messageUntil;
     private bool showingMessage;
-    private int grabs;
 
     private int shownSeconds = -1;
 
@@ -156,7 +148,6 @@ public class TrainEpisode : MonoBehaviour
     {
         if (this.over || Time.time < this.graceUntil) return;
 
-        this.grabs++;
         Play(this.grabbedClip);
         TrainHud.Flash();
 

@@ -64,8 +64,6 @@ public class PlayerController : MonoBehaviour
     private float heldUntil;
     private Vector3 heldBy;
 
-    // Extends rather than replaces, so two passengers grabbing at once don't
-    // shorten the hold by overwriting each other.
     // Move Leo somewhere without the CharacterController dragging him back.
     // Assigning transform.position while the controller is enabled leaves its
     // internal capsule where it was, so the next Move() snaps him straight
@@ -83,6 +81,8 @@ public class PlayerController : MonoBehaviour
         this.controller.enabled = true;
     }
 
+    // Extends rather than replaces, so two passengers grabbing at once don't
+    // shorten the hold by overwriting each other.
     public void Hold(float seconds, Vector3 source)
     {
         if (!this.Held) this.heldFrom = Time.time;
