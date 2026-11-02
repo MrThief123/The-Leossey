@@ -557,7 +557,8 @@ MonoBehaviour:
   hoverHeight: 1.1
   dropHeight: 8
   dropSpeed: 10
-  killRadius: 1.3
+  killRadius: 1
+  punchReach: 0.8
   prompt: Punch drone
   shatterPrefab: {fileID: 5575075336863743104, guid: c93eff898f1bd477e9021d5d07400c31, type: 3}
   rotors:

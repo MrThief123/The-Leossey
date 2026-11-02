@@ -36,12 +36,19 @@ public class CarriageDoor : MonoBehaviour, IInteractable
     private float progress;
     private bool open;
     private bool pushing;
+    private bool wasNear;
     private Vector3 shut;
 
     public string Prompt => this.open
         ? string.Empty
         : this.progress > 0.02f
-            ? $"forcing the door  {Mathf.RoundToInt(this.progress / this.holdToOpen * 100.0f)}%"
+            // "keep holding" rather than "forcing the door": the moment the
+            // bar starts moving is the moment the player decides whether to
+            // let go, so the prompt should be an instruction there, not a
+            // status. HUD.cs prefixes every prompt with "[Space] ", and that
+            // format is shared by all four episodes, so the wording has to do
+            // this work from inside the door's own prompt.
+            ? $"keep holding  {Mathf.RoundToInt(this.progress / this.holdToOpen * 100.0f)}%"
             : "hold to force the door";
 
     // Nothing: the door opens by being held, not by a press. The press still
@@ -84,19 +91,46 @@ public class CarriageDoor : MonoBehaviour, IInteractable
             // Bleeds back rather than snapping to zero, so stepping aside to
             // dodge does not throw away all the progress.
             this.progress = Mathf.Max(0.0f, this.progress - Time.deltaTime * 0.6f);
+            ShowHold(near);
             return;
         }
 
         if (this.progress <= 0.0f) Play(this.openingClip);
 
         this.progress += Time.deltaTime;
+
+        // The percentage in the interact pill was not enough on its own: T3
+        // tapped the door anyway. The bar moves on the first frame of the
+        // press, which is what says "keep holding".
+        ShowHold(true);
         if (this.progress >= this.holdToOpen) StartCoroutine(Slide());
+    }
+
+    // There is one bar and four doors, all running Update every frame. Only
+    // the door Leo is standing at may drive it, or the other three overwrite
+    // it with zero -- the same trap SetPushing below already guards against.
+    // The one frame he steps away still has to send a zero, or the bar freezes
+    // on screen at whatever it had reached.
+    private void ShowHold(bool near)
+    {
+        if (near)
+        {
+            TrainHud.SetHold(this.progress / this.holdToOpen);
+        }
+        else if (this.wasNear)
+        {
+            TrainHud.SetHold(0.0f);
+        }
+
+        this.wasNear = near;
     }
 
     private System.Collections.IEnumerator Slide()
     {
         this.open = true;
         SetPushing(false);
+        TrainHud.SetHold(0.0f);
+        this.wasNear = false;
         Play(this.openedClip);
 
         var to = this.shut + transform.right * this.slideBy;

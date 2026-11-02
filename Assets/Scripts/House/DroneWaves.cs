@@ -54,6 +54,13 @@ public class DroneWaves : MonoBehaviour
     [SerializeField] private float endingDistance = 8.0f;
     [SerializeField] private float cameraEase = 1.5f;
 
+    [Header("Punch ring")]
+    // A flat ring around Leo's feet showing how far the punch reaches, shown
+    // only during the fight. Playtesters couldn't tell (GRA-99). Drawn at
+    // 2.4 m, just inside the measured 2.65 m punch range at hover height, so
+    // a drone inside the ring can always be punched.
+    [SerializeField] private Transform punchRing;
+
     [Header("Sounds")]
     // One 2D source on this object plays all the episode's one-off sounds.
     [SerializeField] private AudioSource sfx;
@@ -82,6 +89,13 @@ public class DroneWaves : MonoBehaviour
         if (player != null) this.leo = player.transform;
 
         HUD.SetObjective("Get home");
+        if (this.punchRing != null) this.punchRing.gameObject.SetActive(false);
+    }
+
+    // LateUpdate, so the ring follows Leo after he has moved this frame.
+    private void LateUpdate()
+    {
+        if (this.punchRing != null && this.leo != null) this.punchRing.position = this.leo.position;
     }
 
     // The trigger collider on this object sits just inside the gate.
@@ -93,6 +107,7 @@ public class DroneWaves : MonoBehaviour
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
         PlaySound(this.gateClip);
+        if (this.punchRing != null) this.punchRing.gameObject.SetActive(true);
         MusicPlayer.Play(this.fightMusic, this.musicGroup, this.musicVolume);
 
         ShowIncoming(0);
@@ -107,14 +122,19 @@ public class DroneWaves : MonoBehaviour
 
     private void ShowWave(int index)
     {
-        HUD.SetObjective("Clear the drones (" + (index + 1) + "/" + this.waveSizes.Length + ")");
+        HUD.SetObjective("Wave " + (index + 1) + "/" + this.waveSizes.Length + ": punch the drones [Space]");
     }
 
-    // Shown during the break before a wave.
+    // Shown during the break before a wave. After wave 1, it says the wave
+    // is cleared and more are coming, since a playtester (T3) took the quiet
+    // break after wave 1 for the end of the game (GRA-100).
     // TODO: swap for a big splash once the shared HUD has one (Shwethan, GRA-62).
     private void ShowIncoming(int index)
     {
-        HUD.SetObjective("Wave " + (index + 1) + " - " + this.waveSizes[index] + " drones incoming");
+        // Kept short so it fits the HUD's objective pill on one line.
+        var text = "Wave " + (index + 1) + "/" + this.waveSizes.Length + " incoming";
+        if (index > 0) text = "Wave " + index + " cleared! " + text;
+        HUD.SetObjective(text);
     }
 
     private void NextWave()
@@ -206,6 +226,7 @@ public class DroneWaves : MonoBehaviour
     private IEnumerator Ending()
     {
         HUD.SetObjective("Get inside");
+        if (this.punchRing != null) this.punchRing.gameObject.SetActive(false);
 
         if (this.frontDoor != null) StartCoroutine(OpenDoor());
         PlaySound(this.doorClip);

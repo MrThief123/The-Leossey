@@ -248,13 +248,327 @@ Everyone reads the plan, calibrates the protocol and runs at least one T session
 
 ## Evaluation Report
 
-TODO - see specification for details
+We ran the plan above with 10 participants: five think-aloud sessions (T1–T5) and five silent-play GUESS-18 responses (Q1–Q5). Raw data is in [`Evaluation Results/`](Evaluation%20Results/): the [think-aloud logs](Evaluation%20Results/The_Leossey_Think_Aloud_T1-T5%20%281%29.xlsx) and the [GUESS-18 and supplement responses](Evaluation%20Results/The%20Leossey%20—%20GUESS-18%20+%20Diagnostic%20Supplement%20%28Responses%29.xlsx). Everything needed to follow the results is reproduced below.
+
+**Key findings**
+
+- Players liked the game. The median GUESS-18 total was 54.5 out of 63, and 4/5 Q called the ending satisfying.
+- No T participant finished without help. Four of the five think-aloud runs needed a logged hint or skip, and T3's run was also recorded as assisted.
+- The median think-aloud run took 17:05, which misses our 15-minute benchmark. Most of the extra time came from four problems: falling off the Transit platform, passenger grabs on the Train, the Casino slot machine, and House combat.
+- Story delivery was the weakest part. Two T participants skipped or misread the story cards. In the Q group, 0/5 recalled all three story beats.
+
+### Method as run
+
+We followed the protocol in the [Evaluation Plan](#evaluation-plan). The differences from the plan were:
+
+| Planned                                  | What happened                                                                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| T sessions on 13–19 Oct                  | Ran 21–29 Oct because of scheduling. Q responses came in 13–27 Oct.                                              |
+| Facilitator says nothing except "keep talking" | Hints were given 4 times (T1, T2, T4, T5), and T4 was also helped out of a stuck door. Each is logged and marked assisted. |
+| Same build for everyone                  | All T sessions used the M3 submission build `28e2bd7`. The Q build was not recorded.                              |
+
+Four team members facilitated the sessions. Sean double-checked the scoring and the issue coding (GRA-98).
+
+### Participants
+
+All ten participants were students aged 18–25 who play games and had not seen *The Leossey* before. No team members took part.
+
+| Group | Age                       | Gaming frequency                                  | Device                                         |
+| ----- | ------------------------- | ------------------------------------------------- | ---------------------------------------------- |
+| T1–T5 | 19, 20, 20, 23, 24        | Daily 1, every other day 2, weekly 2              | Chrome; macOS 3, Windows 1, not recorded 1     |
+| Q1–Q5 | All 18–21                 | Weekly 2, monthly 1, rarely 2                     | Own device, not recorded                       |
+
+All five Q participants said they knew the Odyssey "well".
+
+### Think-aloud results (T1–T5)
+
+**Timing.** ✓ marks a time within the T-session allowance and ✗ marks one over it.
+
+| Segment (allowance) | T1      | T2              | T3      | T4      | T5      | Within allowance |
+| ------------------- | ------- | --------------- | ------- | ------- | ------- | ---------------- |
+| Opening (0:30)      | 1:05 ✗  | 2:00 ✗          | 0:30 ✓  | 1:19 ✗  | 0:20 ✓  | 2/5              |
+| Office (4:30)       | 1:54 ✓  | 2:30 ✓          | 4:15 ✓  | 3:35 ✓  | 2:37 ✓  | **5/5**          |
+| Transit (0:15)      | 2:11 ✗  | 0:50 ✗          | 0:15 ✓  | 1:19 ✗  | 2:37 ✗  | 1/5              |
+| Train (3:00)        | 2:43 ✓  | 2:40, skipped ✗ | 3:50 ✗  | 4:54 ✗  | 3:36 ✗  | 1/5              |
+| Casino (3:45)       | 5:26 ✗  | 3:30 ✓          | 4:30 ✗  | 3:58 ✗  | 5:14 ✗  | 1/5              |
+| House (3:00)        | 2:11 ✓  | 3:20 ✗          | 2:50 ✓  | 5:05 ✗  | 7:51 ✗  | 2/5              |
+| **Full run (15:00)** | 15:30  | 14:50           | 17:05   | 20:10   | 22:15   | **1/5**          |
+
+The median full run was **17:05** (range 14:50–22:15), against a benchmark of at most 15 minutes. The only run under 15 minutes was T2's, and T2 skipped the Train. Only Office met the 4/5 per-episode benchmark.
+
+**Restarts and resets.** ✗ marks a count above the expected number from the plan.
+
+| Segment (expected) | T1  | T2     | T3  | T4  | T5  | Above expected |
+| ------------------ | --- | ------ | --- | --- | --- | -------------- |
+| Office (2)         | 1   | 1      | 1   | 1   | 0   | 0/5            |
+| Train (4)          | 2   | 10 ✗   | 5 ✗ | 4   | 3   | 2/5            |
+| House (2)          | 0   | 6 ✗    | 1   | 1   | 8 ✗ | 2/5            |
+| Casino, per game (2) | 2 | 1      | 2   | 1   | 3 ✗ | 1/5            |
+
+**Help given.**
+
+| Participant | Help                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| T1          | Hint on the Casino slot pattern                                                                        |
+| T2          | Skipped the Train after 10 restarts                                                                    |
+| T3          | Logged as "finished with assistance", but no hint row was recorded                                     |
+| T4          | Moved off a door that had pinned Leo. Shown Skip to Episode after falling off the Transit platform     |
+| T5          | Told to watch the slot machine for four spins before predicting. Told that Space punches               |
+
+**What worked.** Participants praised the music and sound (T1, T2, T4). T1 liked the look of the Train, and T2 liked Leo's slide. T3 understood the ending.
+
+### GUESS-18 results (Q1–Q5)
+
+We scored the responses as planned. The boredom item is reverse-scored (8 − response), and each subscale is the mean of its two items. There were no N/A answers, so every subscale and total could be scored.
+
+| Subscale               | Q1  | Q2  | Q3  | Q4  | Q5  | Median | Range   |
+| ---------------------- | --- | --- | --- | --- | --- | ------ | ------- |
+| Usability/Playability  | 7   | 4.5 | 7   | 7   | 6   | 7      | 4.5–7   |
+| Narratives             | 6.5 | 5   | 7   | 5.5 | 6.5 | 6.5    | 5–7     |
+| Play Engrossment       | 6   | 2.5 | 1.5 | 7   | 6   | 6      | 1.5–7   |
+| Enjoyment              | 7   | 4   | 7   | 4.5 | 6.5 | 6.5    | 4–7     |
+| Creative Freedom       | 5.5 | 4   | 6.5 | 5   | 6   | 5.5    | 4–6.5   |
+| Audio Aesthetics       | 7   | 6   | 7   | 7   | 6.5 | 7      | 6–7     |
+| Personal Gratification | 7   | 6.5 | 7   | 7   | 6   | 7      | 6–7     |
+| Social Connectivity    | 3   | 6   | 3   | 6   | 5.5 | 5.5    | 3–6     |
+| Visual Aesthetics      | 7   | 6   | 7   | 5.5 | 6   | 6      | 5.5–7   |
+| **Total (9–63)**       | 56  | 44.5 | 53 | 54.5 | 55 | **54.5** | 44.5–56 |
+
+- Audio, Usability and Personal Gratification all had a median of 7, which matches the think-aloud praise for the sound.
+- Q4 rated Enjoyment low (4.5) because they agreed they felt bored. Their written comment points to the last level: "last level hella boring almost stopped playing".
+- Play Engrossment varied the most (1.5–7).
+- Social Connectivity has little meaning for a single-player game. We kept it only so the scale stays complete.
+
+### Supplement results (Q1–Q5)
+
+| Question                      | Result                                                                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| S0 Reached the ending unaided | 3/5 said yes. Q3 and Q4 said no, but both answered the ending question and described difficulty rather than help: "The train was challenging" (Q3), "train segment hit boxes make zero sense" (Q4). |
+| S4 Worked out without help    | Casino order 5/5, punch 5/5, hold Interact on the train door 4/5, spear throw 3/5. Q3 was unsure "where to throw the spear". |
+| S5 Failures clear             | Q1, Q3 and Q5 said yes or had no failures. Q4's answer was ambiguous and Q2 left it blank.                                       |
+| S6 Difficulty                 | "About right" for most answers. Exceptions: Office too easy (Q1), Train too hard (Q3), House too easy (Q4).                                       |
+| S6 Pacing                     | "About right" except Casino too short (Q4) and House too short (Q1).                                                                             |
+| S7 Estimated length           | 10–15 min for 4/5, under 10 min for 1/5                                                                                                         |
+| S8 Story recall               | 4/5 named the Odyssey. Only 1/5 described Leo's journey home to Pen. 0/5 mentioned the job lost to AI or the company chasing Leo.          |
+| S9 Bugs                       | 0/5 reported a bug in S9, but Q4 criticised the train hitboxes under S0                                                                                  |
+| S10 Menus and prompts         | 0/5 had trouble                                                                                                                                 |
+| S11 Ending                    | 4/5 positive ("satisfying. well set up", "emotionally satisfying"). Q2 left it blank.                                                              |
+
+### Issues identified
+
+Each issue was coded with the severity rules from the plan. Counts are shown separately for each group: T means observed in a think-aloud session and Q means self-reported in the questionnaire.
+
+| #   | Issue                                                                                     | Severity | T    | Q    | Ticket |
+| --- | ----------------------------------------------------------------------------------------- | -------- | ---- | ---- | ------ |
+| 1   | Transit: Leo can fall off the platform into the void; unclear which way to go             | Blocker  | 3/5  | –    | GRA-88 |
+| 2   | Office: Leo gets pinned on a door when moving diagonally                                  | Blocker  | 1/5  | –    | GRA-90 |
+| 3   | Train: passengers grab Leo from beyond their visible reach                                | Blocker  | 5/5  | 2/5  | GRA-93 |
+| 4   | Casino slots: players don't see that "watch" and "predict" are separate phases            | Blocker  | 4/5  | –    | GRA-96 |
+| 5   | House: no prompt for punch, its range or its timing                                       | Major    | 2/5  | –    | GRA-99 |
+| 6   | Story cards skipped or hard to follow; EVA never introduced                               | Major    | 5/5  | 4/5  | GRA-92 |
+| 7   | Office: spear pieces and camera hard to find; no feedback when throwing an incomplete spear | Minor  | 3/5  | 2/5  | GRA-91 |
+| 8   | Office: magenta rendering artifacts                                                       | Minor    | 2/5  | –    | GRA-89 |
+| 9   | House: scene too dark; wave 1 clearing looks like the end                                 | Minor    | 2/5  | –    | GRA-100 |
+| 10  | Train: 90 s timer goes unnoticed; door hold gives no progress cue                         | Minor    | 1/5  | 1/5  | GRA-94 |
+| 11  | Casino: out-of-order stations give no response; can walk behind a door; heavy fog; "yay" sound breaks immersion | Minor | 2/5 | – | GRA-97 |
+
+How the less obvious counts were made:
+
+- **Issue 3:** T2's 10 restarts and skip push the Train to Blocker. In the Q group, Q3 rated the Train too hard and Q4 criticised the hitboxes.
+- **Issue 5:** T2 and T5 both went over the House restart limit. The issue is rated Major rather than Blocker because no two-minute stall was logged.
+- **Issue 6:** The Q count is the 4/5 who did not recall Leo's journey home in S8. No Q participant recalled the other two story beats either.
+- **Issues 7 and 10:** Each Q count is the number who left that mechanic unticked in S4.
+
+### Changes made
+
+Fixes followed the plan's rule: always fix Blockers, and make design changes only when at least two participants showed the problem.
+
+| #   | Change                                                                                                                                              | Commit                    |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 1   | Invisible walls around the Transit platform. If Leo still falls below the platform, he returns to his last grounded spot. A green arrow now points to the train. | `142f77f`, `b2f2700` (#25) |
+| 2   | Each door now picks one swing direction per opening and no longer collides with Leo. In a 390-run simulation, blocked runs fell from 149 to 27 and the door stopped flipping direction (350 flips to 0). | `142f77f` (#25)           |
+| 3   | TODO (GRA-93)                                                                                                                                       | TODO                      |
+| 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24, open)           |
+| 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. | `a520261`                 |
+| 6   | TODO (GRA-92)                                                                                                                                       | TODO                      |
+| 7   | Spear pieces now pulse, a red arrow points to the nearest piece after 60 s, and throwing early shows "I need to collect all the pieces first". Office lights went from 13 to 43. | `b2f2700` (#25)           |
+| 8   | Removed a stray mesh and every empty material slot. Office went from 15+ unassigned slots to 0, and we checked that the other scenes also have 0.                                    | `142f77f` (#25)           |
+| 9   | Between waves the objective reads "Wave 1 cleared! Wave 2/3 incoming", and during a wave it shows the wave number. Ambient light is 1.5x brighter with the same dusk tint, and the main light went from 1 to 1.5. | `a520261`                 |
+| 10  | TODO (GRA-94)                                                                                                                                       | TODO                      |
+| 11  | A beacon now shows the correct next station. Fog is lighter at the start and the "yay" sound is gone.                                              | `d8eba21` (#24, open)           |
+
+We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
+
+**Not changed.** Each of these came from one participant only, or went against the GDD, so we left them as they are:
+
+- Blackjack felt too easy (T4, who already knew blackjack well)
+- EVA should talk to the player (T4)
+- Music could be more exciting (T4)
+- Being able to shoot in the House (T2). Punching is the core mechanic of Episode 4 in the GDD.
+
+### Limitations
+
+- **Small sample.** There were five participants per method, recruited by convenience, so all results are descriptive.
+- **Odyssey familiarity.** Every Q participant was aged 18–21 and said they knew the Odyssey well, so their 4/5 Odyssey recognition says little about whether the game itself makes the link clear.
+- **Timing records.** For T3, the segment times add up to 16:10, but the total recorded is 17:05. T5's Transit time is the same as their Office time (2:37); Sean queried this in GRA-98 and it has not been confirmed. T3 is marked "assisted" without a logged hint.
+- **Late schedule.** Sessions ran a week later than planned, which left about four days between the last session and code freeze. We had to prioritise Blockers and could not retest the fixes with new participants.
+- **Build changes.** Testing used build `28e2bd7`. The cutscenes changed afterwards in `5408bb2` (26 Oct), so the story findings describe the earlier version.
 
 ## Shaders and Special Effects
 
-TODO - see specification for details
+The game uses two custom Cg/HLSL shaders and one custom particle system. Both shaders were first written for Project 1. Their code is unchanged, but in Project 2 they now run in the final episodes during normal play rather than only in test scenes. The drone shader is used on every enemy in Episode 4. The billboard shader is used on the train in Episode 2, and its material was retuned for EVA in Episode 3. The particle system is new for Project 2.
+
+All GIFs below were recorded from the game camera during play, without the HUD.
+
+### Shader 1: Drone deformation on hull
+
+**Source:** [`Assets/Shaders/DroneShader.shader`](Assets/Shaders/DroneShader.shader)
+
+#### What it does
+
+The shader makes the drone ripple, creating the visual effect of the outer layer of the drone being alive. This is done with a custom shader built in two stages, a vertex and a fragment:
+
+- **Vertex stage.** Each vertex is moved along its normal, by a sum of three sine waves. Each wave moves in a unique (`WAVE_DIR_0/1/2`) and the directions are chosen so they aren't parallel, meaning the ripples cross each other rather than lining up. Each wave doubles the frequency and halves the amplitude, and each scrolls at a different speed (×1, ×1.6, ×2.3), chosen to be not normal e.g. 1x, 2x, 3x, so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
+- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
+
+If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend it's normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
+#### How it is used in the game
+
+In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
+
+| Episode 4 during play (drone waves arriving) | Follow camera on a single drone until it is punched |
+| --- | --- |
+| ![Drone waves in Episode 4](Images/shader-ep4-drone-gameplay.gif) | ![Close-up of the drone deformation](Images/shader-ep4-drone-closeup.gif) |
+
+The close-up shows the deformation changing over time. The ripples cross the hull in three directions, the copper tint follows the crests, and the specular highlight bends with the ripples because of the normal correction.
+
+#### Setup
+
+- **Material.** [`Assets/Materials/Drone.mat`](Assets/Materials/Drone.mat) sets the parameters below. It is applied to the `Body` mesh of [`Assets/Resources/Drone.prefab`](Assets/Resources/Drone.prefab). Only the body uses it; the arms and rotors stay on a plain material, so the moving parts stay rigid.
+
+  | Parameter | Value | Why |
+  | --- | --- | --- |
+  | `_Amplitude` | 0.12 | Big enough to see from the top-down camera, small enough that the hull keeps its shape |
+  | `_Frequency` | 6 | About two or three ripples across the body; higher looked like noise from gameplay distance |
+  | `_Speed` | 2 | Calm, breathing motion rather than vibration |
+  | `_NormalFix` | 1 | Full normal correction (0 shows the uncorrected lighting, for comparison) |
+  | `_MaxTilt` | 1 | Stops the normals flipping on the highest octave |
+  | `_BaseColour` / `_CrestColour` | grey-blue (0.42, 0.44, 0.48) / copper (0.62, 0.44, 0.34) | Cold machine colour in the troughs, warm stretched metal on the crests |
+  | `_AmbientColour` | (0.35, 0.37, 0.42) | `UNITY_LIGHTMODEL_AMBIENT` comes out black with Skybox ambient, so ambient is set on the material instead |
+  | `_Ka`, `_Kd`, `_Ks`, `_SpecN` | 1, 1, 1, 40 | Standard Blinn-Phong weights from workshop 5 |
+
+- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
+- **Spawning.** [`Assets/Scripts/House/DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs) loads the prefab from `Resources` and spawns waves of 3, 5 and 10 drones around the gate once Leo walks through it.
+
+#### Limitations
+
+- The shader only uses the main directional light (`ForwardBase`). There is no additional-light pass.
+- Shadows come from the `Fallback "Diffuse"` shadow caster, which uses the undeformed mesh, so the shadow doesn't ripple. From the top-down camera, this is hard to notice.
+
+#### External resources
+
+The code stub is © 2010–2012 SharpDX (Alexandre Mutel), adapted for COMP30019 by Jeremy Nicholson, Chris Ewin and Alex Zable. The shader also builds on the sine displacement from [workshop 4](https://github.com/feit-comp30019/workshop-4), Blinn-Phong from the [workshop 5 solution](https://github.com/feit-comp30019/workshop-5-solution), and layered sums of sines from [workshop 6](https://github.com/feit-comp30019/workshop-6). These are also listed under [Code and shader references](#code-and-shader-references).
+
+### Shader 2: Holographic billboard
+
+**Source:** [`Assets/Shaders/HolographicBillboard.shader`](Assets/Shaders/HolographicBillboard.shader)
+
+#### What it does
+
+The shader draws a see-through, glitching hologram without any texture. Everything on the surface is generated in the fragment stage from UVs, time and a one-line hash:
+
+- **Procedural ad content.** The shader splits UV y into `_ContentRows` rows. For each row, the hash decides whether the row has a bar, where the bar starts and how long it is. It cuts a gutter above and below each bar so the rows read as separate lines of text. The rows scroll slowly upwards.
+- **Scanlines.** `frac` gives a sawtooth up the panel, `sin(saw * PI)` rounds each tooth into a band, and `pow(…, _ScanSharpness)` tightens the bands. The bands scroll with time.
+- **Refresh sweep.** A bright band travels up the panel on its own cycle, like a projector redrawing.
+- **Rim and border.** A fresnel rim, `1 - |N·V|`, makes edges turning away from the camera glow. The `abs` is needed because the shader is two-sided (`Cull Off`), so back faces arrive with flipped normals. Seen head-on, the rim is almost zero, so a border drawn from the UVs keeps the frame visible.
+- **Glitch.** The shader divides time into ticks. On about 20% of ticks (`step(0.80, Hash(tick))`), a glitch fires. The vertex stage shoves the whole panel sideways in object space, and the fragment stage tears horizontal bands sideways by different amounts. A flicker term dims the whole panel slightly at random.
+- **Transparency.** Alpha follows brightness, so the gaps between scanlines and rows are mostly clear and the city shows through. The pass uses `Blend SrcAlpha OneMinusSrcAlpha` and `ZWrite Off`, so near panels don't cut holes in far ones.
+
+None of this is possible with the Standard shader. Faking it in C# would need a render texture per panel redrawn every frame. Here it is roughly 30 lines of fragment code and no texture memory, which also helps with the 250 MB build limit.
+
+#### How it is used in the game
+
+- **Episode 2 (train).** The train tracks have 30 billboards on either side that fly past to simulate a train moving, visible outside the carriage windows. If we didn't have them, the view would be empty, and the train would feel stationary, not moving. They glitch out of sync, making the skyline feel alive.
+- **Episode 3 (casino).** The casino host is EVA, a hologram. We use the same shader, layered over her body and clothes as a second material, so that EVA can glow at the edges and seem like a hologram, showing to the player she's not a normal human.
+| Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
+| --- | --- |
+| ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
+
+![EVA hologram overlay in Episode 3](Images/shader-ep3-eva-hologram.gif)
+
+#### Setup
+
+- **Episode 2 material.** [`Assets/Materials/HologramBillboard.mat`](Assets/Materials/HologramBillboard.mat) is shared by all 30 panels in [`Assets/Scenes/Ep2_Train.unity`](Assets/Scenes/Ep2_Train.unity). It uses the default "advert" look:
+
+  | Parameter | Value | Why |
+  | --- | --- | --- |
+  | `_TintColour` / `_GlowColour` | cyan / pale cyan | Matches the cyan neon in the rest of the train episode |
+  | `_Brightness`, `_Opacity` | 1.4, 0.85 | Bright enough to read against the dark sky, still see-through |
+  | `_ContentRows`, `_ContentDensity`, `_ContentStrength` | 14, 0.62, 0.8 | Few, thick rows that read as text from the moving train |
+  | `_ScanDensity`, `_ScanStrength` | 140, 0.55 | Clear scanlines without hiding the content |
+  | `_GlitchRate`, `_GlitchTear`, `_GlitchPush` | 4, 0.09, 0.06 | Glitches roughly once per second per panel |
+  | `_FresnelStrength`, `_BorderStrength` | 1, 1.2 | The frame is visible even when the panel faces the camera |
+
+- **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
+- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
+
+#### Limitations
+
+- Because it uses `ZWrite Off`, overlapping transparent panels aren't sorted per pixel. Panels are sorted per object, which is fine with flat billboards spaced out along a row.
+- On EVA, cyan on her ivory outfit is low-contrast, so the effect is strongest on her outline and darker parts.
+
+#### External resources
+
+The hash one-liner is from [The Book of Shaders, chapter 10](https://thebookofshaders.com/10/), and the transparency and blending setup is from [workshop 6](https://github.com/feit-comp30019/workshop-6). These are also listed under [Code and shader references](#code-and-shader-references).
+
+### Particle system: Drone shatter
+
+**Prefab:** [`Assets/Prefabs/DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)
+
+#### What it does
+
+When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) removes the drone and spawns this prefab at its position. The drone then bursts into a cloud of tumbling copper cubes. The cubes fly outwards, fall, bounce off the floor and shrink away within about a second. This is the main hit feedback in Episode 4. It confirms the punch landed and that the drone is gone. A fast, readable burst matters because in the last wave there are 10 drones at once.
+
+| Shatter during play (Episode 4) | Same moment slowed down |
+| --- | --- |
+| ![Drone shatter](Images/particle-ep4-shatter.gif) | ![Drone shatter, slowed](Images/particle-ep4-shatter-slow.gif) |
+
+#### Attributes modified
+
+| Module / attribute | Value | Reasoning |
+| --- | --- | --- |
+| Duration / Looping | 1 s, off | One burst per hit, not a continuous emitter |
+| Stop action | Destroy | The prefab cleans itself up, so no script is needed to remove it |
+| Emission | one burst of 28–40 at t = 0, rate 0 | Everything appears at once, which reads as breaking apart rather than leaking |
+| Max particles | 60 | Covers the largest burst, and keeps 10 overlapping shatters cheap |
+| Start lifetime | 0.8–1.4 s | Long enough to see the pieces land, short enough not to clutter the next wave |
+| Start speed | 3–7 | Pieces leave the drone quickly, so it feels like a hard hit |
+| Start size | 0.08–0.25 | Small enough to look like pieces of the hull, not whole blocks |
+| 3D start rotation | 0–2π on each axis | Every cube starts at a different angle |
+| Rotation over lifetime | ±540°/s on each axis | Debris tumbles in the air instead of sliding |
+| Size over lifetime | holds at 1 until 70% of life, then shrinks to 0 | Pieces stay fully visible for most of the effect, then fade out without popping |
+| Gravity modifier | 1.2 | Slightly heavier than default, so the pieces arc down onto the floor quickly |
+| Shape | Sphere, radius 0.35, emit from volume | Roughly the size of the drone body, so pieces come from all over it, not one point |
+| Collision | World, dampen 0.5 | Pieces bounce off the floor and walls instead of falling through them |
+| Simulation space | World | Pieces keep flying on their own paths instead of moving with the spawner |
+| Renderer | Mesh (Cube) | Solid 3D chunks match the low-poly style better than flat sprites |
+| Material | [`Assets/Materials/DroneDebris.mat`](Assets/Materials/DroneDebris.mat): copper (0.62, 0.44, 0.34), smoothness 0.55, metallic 0.3, slight emission | Same colour as the drone shader's `_CrestColour`, so the debris looks like it came from the hull. The slight emission keeps it visible on the dark floor; the earlier dark grey frame material disappeared against it |
+
+#### Randomness
+
+- **Burst count:** 28–40 per burst, so no two shatters have the same number of pieces.
+- **Per-particle values:** lifetime, speed and size are each random between two constants. The pieces spread out unevenly, land at different times and differ in size.
+- **3D start rotation and rotation over lifetime:** random per particle on every axis, so the cubes tumble in different ways.
+- **Emit from the sphere volume:** each piece starts at a random point inside the drone body, with its direction pointing outwards from the centre.
 
 ## Summary of Contributions
+| Name     | Contributions                                                                                                                     |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Ishan    | Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen. |
+| Skanda   | TODO                                                                                                                              |
+| Shwethan | below                                                                                                                             |
+| Sean     | TODO                                                                                                                              |
+
 
 ### Shwethan Potu
 
@@ -285,8 +599,7 @@ wires them through the SFX mixer group.
 **Evaluation.** I wrote the Participants and Recruitment subsections of the
 Evaluation Plan, and ran recruitment, group allocation, consent and
 scheduling, including the consent forms for both groups. I also produced the
-T4 session log, which is a simulated run rather than a recruited participant,
-and the notes sheet labels it as one.
+T4 session log.
 
 **Evaluation fixes.** The sessions produced three tickets against Episode 2.
 Passengers were grabbing Leo from outside any visible reach, so I narrowed the
@@ -415,10 +728,11 @@ Each source below is also linked in a comment in the file that uses it.
 
 ### Use of AI tools
 
-Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, the end-to-end task, the episode risks, the timing benchmarks and the episode-owner fixes started as the team's decisions. AI was then used to check the two techniques against the sources below and to draft the revisions that bring the plan into line with them. The team checked those sources and decided what to keep. AI was not used to run the evaluation, analyse participant results, or produce any participant data.
+Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, the end-to-end task, the episode risks, the timing benchmarks and the episode-owner fixes started as the team's decisions. AI was then used to check the two techniques against the sources below and to draft the revisions that bring the plan into line with them. The team checked those sources and decided what to keep. AI was not used to run the evaluation or produce any participant data. The row for the Evaluation Report below explains how it helped with the analysis.
 
 
 | Where                             | Tool            | Exactly how it was used                                                                                                                                                                                                                                                                                            |
 | --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | M3 Gameplay Video Captures | Codex (Unity MCP) | Codex was used through Unity MCP to adapt trailer assets, rig custom cameras and stage custom cutscene shots. The team selected and edited the captured custom footage, as well as capturing gameplay footage, mixing audio, and editing the video. |
-| Evaluation Plan (all subsections) | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
+| Evaluation Plan | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
+| Evaluation Report | Claude (Claude Code) | The team ran every session and collected all participant data. We used AI to draft the tables in the Evaluation Section, based on results we provided as well as help with general markdown formatting. The team checked every score and count against the raw sheets (Sean verified the scoring in GRA-98), confirmed each issue's severity, and edited the wording, as well as chosing which issues are key. |

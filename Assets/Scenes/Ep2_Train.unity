@@ -4995,10 +4995,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.8100003
-  radius: 1.3
+  linger: 0.4
+  phase: 0
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &67358570
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -5146,7 +5147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &67421168
 GameObject:
   m_ObjectHideFlags: 0
@@ -8103,10 +8104,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.3300002
-  radius: 1.3
+  linger: 0.4
+  phase: 1.85
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &107407617
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -8254,7 +8256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &107532822
 GameObject:
   m_ObjectHideFlags: 0
@@ -22029,6 +22031,13 @@ MonoBehaviour:
   failReason: The train reached the next station without you.
   grabReason: A passenger got hold of you.
   caughtBeat: 0.35
+  checkpointZ:
+  - -8
+  - 14
+  - 36
+  - 58
+  respawnAhead: 2.5
+  respawnGrace: 1.2
   sfx: {fileID: 1537779700}
   grabbedClip: {fileID: 8300000, guid: 08e1c0a229dfb4ef4b718092a7171606, type: 3}
   completeClip: {fileID: 8300000, guid: 57d9bddbd1f20433b81c211d3cb93cc5, type: 3}
@@ -22496,10 +22505,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.1700002
-  radius: 1.3
+  linger: 0.4
+  phase: 0.9100002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &354226759
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -22647,7 +22657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &356140828
 GameObject:
   m_ObjectHideFlags: 0
@@ -32609,10 +32619,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.6500002
-  radius: 1.3
+  linger: 0.4
+  phase: 1.48
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &517067244
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -32760,7 +32771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &518055194
 GameObject:
   m_ObjectHideFlags: 0
@@ -47521,10 +47532,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.1800003
-  radius: 1.3
+  linger: 0.4
+  phase: 1.4300001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &778163668
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -47672,7 +47684,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &779853052
 GameObject:
   m_ObjectHideFlags: 0
@@ -48910,10 +48922,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.4300001
-  radius: 1.3
+  linger: 0.4
+  phase: 0.6400001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &796103680
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -49061,7 +49074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &796194996
 GameObject:
   m_ObjectHideFlags: 0
@@ -49147,10 +49160,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0
-  radius: 1.3
+  linger: 0.4
+  phase: 0.59000015
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &797822926
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -49298,7 +49312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &798860206
 GameObject:
   m_ObjectHideFlags: 0
@@ -58222,10 +58236,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0
-  radius: 1.3
+  linger: 0.4
+  phase: 0.22000015
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &962837211
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -58373,7 +58388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &963170829
 GameObject:
   m_ObjectHideFlags: 0
@@ -62501,10 +62516,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.31
-  radius: 1.3
+  linger: 0.4
+  phase: 0.1700002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1011879061
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -62652,7 +62668,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1012374917
 GameObject:
   m_ObjectHideFlags: 0
@@ -69392,10 +69408,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.07000029
-  radius: 1.3
+  linger: 0.4
+  phase: 1.8000001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1087606359
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -69543,7 +69560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1089130798
 GameObject:
   m_ObjectHideFlags: 0
@@ -70578,10 +70595,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.4400003
-  radius: 1.3
+  linger: 0.4
+  phase: 0.69000006
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1104674535
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -70729,7 +70747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1105697386
 GameObject:
   m_ObjectHideFlags: 0
@@ -72649,10 +72667,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.8000001
-  radius: 1.3
+  linger: 0.4
+  phase: 0.32000005
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1148972118
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -72800,7 +72819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1151006741
 GameObject:
   m_ObjectHideFlags: 0
@@ -74012,10 +74031,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.6000003
-  radius: 1.3
+  linger: 0.4
+  phase: 1.2800002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1181649223
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -74163,7 +74183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1182095989
 GameObject:
   m_ObjectHideFlags: 0
@@ -75938,10 +75958,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.5500003
-  radius: 1.3
+  linger: 0.4
+  phase: 1.0100001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1210986273
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -76089,7 +76110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1211110704
 GameObject:
   m_ObjectHideFlags: 0
@@ -77406,10 +77427,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.96000016
-  radius: 1.3
+  linger: 0.4
+  phase: 0.5400002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1234591774
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -77557,7 +77579,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1235245987
 GameObject:
   m_ObjectHideFlags: 0
@@ -81506,10 +81528,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.93
-  radius: 1.3
+  linger: 0.4
+  phase: 1.3300002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1289383240
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -81657,7 +81680,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1291634217
 GameObject:
   m_ObjectHideFlags: 0
@@ -84623,10 +84646,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.69000006
-  radius: 1.3
+  linger: 0.4
+  phase: 0.37
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1332520778
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -84774,7 +84798,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1333214702
 GameObject:
   m_ObjectHideFlags: 0
@@ -87551,10 +87575,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.85
-  radius: 1.3
+  linger: 0.4
+  phase: 1.7000002
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1385824082
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -87702,7 +87727,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1386185346
 GameObject:
   m_ObjectHideFlags: 0
@@ -89591,10 +89616,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.9100002
-  radius: 1.3
+  linger: 0.4
+  phase: 1.7500001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1414533391
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -89742,7 +89768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1414622829
 GameObject:
   m_ObjectHideFlags: 0
@@ -97709,10 +97735,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.2700001
-  radius: 1.3
+  linger: 0.4
+  phase: 0.74
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1552384553
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -97860,7 +97887,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1552999623
 GameObject:
   m_ObjectHideFlags: 0
@@ -100320,10 +100347,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.62
-  radius: 1.3
+  linger: 0.4
+  phase: 0.2700001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1600877860
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -100471,7 +100499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1602719594
 GameObject:
   m_ObjectHideFlags: 0
@@ -119300,10 +119328,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.59000015
-  radius: 1.3
+  linger: 0.4
+  phase: 1.11
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1889124902
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -119451,7 +119480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1889516851
 GameObject:
   m_ObjectHideFlags: 0
@@ -122668,10 +122697,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.12000024
-  radius: 1.3
+  linger: 0.4
+  phase: 1.0600001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &1939950907
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -122819,7 +122849,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &1940085908
 GameObject:
   m_ObjectHideFlags: 0
@@ -128353,10 +128383,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 0.020000339
-  radius: 1.3
+  linger: 0.4
+  phase: 1.3800001
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &2042653085
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -128504,7 +128535,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &2044016844
 GameObject:
   m_ObjectHideFlags: 0
@@ -134069,10 +134100,11 @@ MonoBehaviour:
   interval: 1.9
   telegraph: 0.55
   reach: 0.7
-  linger: 0.3
-  phase: 1.7500001
-  radius: 1.3
+  linger: 0.4
+  phase: 0.96000016
+  radius: 1.05
   lean: 12
+  turn: 0.6
 --- !u!136 &2145180386
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -134220,7 +134252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b7b0a27d1bd940a1b2b3f22ddfea7b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PassengerReach
-  threshold: 0.15
+  threshold: 0.08
 --- !u!1 &2147218718
 GameObject:
   m_ObjectHideFlags: 0
