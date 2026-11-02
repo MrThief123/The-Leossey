@@ -166,7 +166,15 @@ public class PlayerController : MonoBehaviour
         if (this.animator != null) this.animator.SetBool("Pushing", pushing);
     }
 
-    private void Face(Vector3 target)
+    // Drives Leo through the same CharacterController the input path uses,
+    // so a scripted sequence (e.g. boarding the train) gets the existing
+    // speed-driven walk animation for free instead of having to fake it.
+    public void MoveStep(Vector3 delta)
+    {
+        this.controller.Move(delta);
+    }
+
+    public void Face(Vector3 target)
     {
         var toward = Vector3.ProjectOnPlane(target - transform.position, Vector3.up);
         if (toward.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(toward);
