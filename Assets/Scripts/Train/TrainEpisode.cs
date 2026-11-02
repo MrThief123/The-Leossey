@@ -66,6 +66,7 @@ public class TrainEpisode : MonoBehaviour
     private float checkpoint = float.NegativeInfinity;
     private float graceUntil;
     private float messageUntil;
+    private bool showingMessage;
     private int grabs;
 
     private int shownSeconds = -1;
@@ -93,6 +94,12 @@ public class TrainEpisode : MonoBehaviour
             this.startPoint = this.player.position;
         }
 
+        // The clock used to ride along on the objective line in the top-left
+        // corner, where T3 never noticed it. It now has its own large label
+        // top-centre, so the objective line goes back to being static.
+        TrainHud.Build();
+        HUD.SetObjective(this.objective);
+
         if (this.flow == null)
         {
             Debug.LogWarning("No GameFlow in the scene -- the episode cannot end.");
@@ -108,10 +115,17 @@ public class TrainEpisode : MonoBehaviour
         // Only when the displayed number actually changes, rather than
         // rebuilding the string and touching the label every frame.
         var seconds = Mathf.Max(0, Mathf.CeilToInt(this.remaining));
-        if (seconds != this.shownSeconds && Time.time >= this.messageUntil)
+        if (seconds != this.shownSeconds)
         {
             this.shownSeconds = seconds;
-            HUD.SetObjective($"{this.objective} - {seconds}s");
+            TrainHud.SetSeconds(seconds);
+        }
+
+        // Put the objective back once a grab message has had its moment.
+        if (this.showingMessage && Time.time >= this.messageUntil)
+        {
+            this.showingMessage = false;
+            HUD.SetObjective(this.objective);
         }
 
         if (this.remaining <= 0.0f)
@@ -171,7 +185,7 @@ public class TrainEpisode : MonoBehaviour
         // whether a failure explains itself.
         HUD.SetObjective(this.grabReason);
         this.messageUntil = Time.time + this.respawnGrace;
-        this.shownSeconds = -1;
+        this.showingMessage = true;
     }
 
     private void Play(AudioClip clip)
@@ -184,6 +198,8 @@ public class TrainEpisode : MonoBehaviour
         if (this.over) return;
         this.over = true;
 
+        TrainHud.ClearClock();
+
         // Same failure shape as every other episode: reset to the start of
         // this chapter, no game-over screen, no branch (GDD, Failure).
         if (this.flow != null) this.flow.RestartEpisode(reason);
@@ -195,6 +211,7 @@ public class TrainEpisode : MonoBehaviour
         this.over = true;
 
         HUD.SetObjective("");
+        TrainHud.ClearClock();
         Play(this.completeClip);
         if (this.flow != null) this.flow.CompleteEpisode();
     }
