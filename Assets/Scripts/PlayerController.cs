@@ -64,6 +64,23 @@ public class PlayerController : MonoBehaviour
     private float heldUntil;
     private Vector3 heldBy;
 
+    // Move Leo somewhere without the CharacterController dragging him back.
+    // Assigning transform.position while the controller is enabled leaves its
+    // internal capsule where it was, so the next Move() snaps him straight
+    // back to where he was standing.
+    public void Teleport(Vector3 position)
+    {
+        if (this.controller == null)
+        {
+            transform.position = position;
+            return;
+        }
+
+        this.controller.enabled = false;
+        transform.position = position;
+        this.controller.enabled = true;
+    }
+
     // Extends rather than replaces, so two passengers grabbing at once don't
     // shorten the hold by overwriting each other.
     public void Hold(float seconds, Vector3 source)
@@ -151,7 +168,10 @@ public class PlayerController : MonoBehaviour
     }
 
     // Called by a drone as it is punched. Same turn as the throw, so the fist
-    // lands on the drone rather than on the air beside it.
+    // lands on the drone rather than on the air beside it. The drone breaks
+    // straight away, so in Leo.controller the Punch state skips the wind-up
+    // (transition offset 0.42) and plays at 2x speed: the fist lands ~0.1 s
+    // after the press instead of ~0.57 s, in time with the shatter.
     public void Punch(Vector3 target)
     {
         Face(target);

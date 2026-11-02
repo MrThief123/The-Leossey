@@ -25,9 +25,16 @@ public class Drone : MonoBehaviour, IInteractable
     [SerializeField] private float dropSpeed = 10.0f;
 
     [Header("Contact")]
-    // Must be more than the drone's collider radius plus Leo's, or the drone
-    // just pushes him around instead of killing him.
-    [SerializeField] private float killRadius = 1.3f;
+    // Must be more than the drone's collider radius plus Leo's (0.6 + 0.3 at
+    // the prefab's 1.2 scale), or the drone just pushes him around instead
+    // of killing him. Was 1.3, which left
+    // playtesters (T2, T5) under 0.4 s to punch before being caught (GRA-99).
+    [SerializeField] private float killRadius = 1.0f;
+
+    // Extra trigger radius so Leo's interact scan finds the drone from further
+    // away. Only drones get this, so the shared interact range in the other
+    // episodes stays the same. Keep the punch ring in Ep4_House in sync.
+    [SerializeField] private float punchReach = 0.8f;
 
     [Header("Prompt")]
     [SerializeField] private string prompt = "Punch drone";
@@ -56,6 +63,11 @@ public class Drone : MonoBehaviour, IInteractable
         this.agent = GetComponent<NavMeshAgent>();
         this.agent.speed = this.speed;
         this.agent.baseOffset = this.dropHeight;
+
+        // A trigger, so it widens the punch range without blocking Leo.
+        var reach = gameObject.AddComponent<SphereCollider>();
+        reach.isTrigger = true;
+        reach.radius = this.punchReach;
 
         // Found by tag, so the prefab needs no inspector wiring.
         var player = GameObject.FindGameObjectWithTag("Player");

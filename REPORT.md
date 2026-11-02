@@ -248,7 +248,171 @@ Everyone reads the plan, calibrates the protocol and runs at least one T session
 
 ## Evaluation Report
 
-TODO - see specification for details
+We ran the plan above with 10 participants: five think-aloud sessions (T1–T5) and five silent-play GUESS-18 responses (Q1–Q5). Raw data is in [`Evaluation Results/`](Evaluation%20Results/): the [think-aloud logs](Evaluation%20Results/The_Leossey_Think_Aloud_T1-T5%20%281%29.xlsx) and the [GUESS-18 and supplement responses](Evaluation%20Results/The%20Leossey%20—%20GUESS-18%20+%20Diagnostic%20Supplement%20%28Responses%29.xlsx). Everything needed to follow the results is reproduced below.
+
+**Key findings**
+
+- Players liked the game. The median GUESS-18 total was 54.5 out of 63, and 4/5 Q called the ending satisfying.
+- No T participant finished without help. Four of the five think-aloud runs needed a logged hint or skip, and T3's run was also recorded as assisted.
+- The median think-aloud run took 17:05, which misses our 15-minute benchmark. Most of the extra time came from four problems: falling off the Transit platform, passenger grabs on the Train, the Casino slot machine, and House combat.
+- Story delivery was the weakest part. Two T participants skipped or misread the story cards. In the Q group, 0/5 recalled all three story beats.
+
+### Method as run
+
+We followed the protocol in the [Evaluation Plan](#evaluation-plan). The differences from the plan were:
+
+| Planned                                  | What happened                                                                                                    |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| T sessions on 13–19 Oct                  | Ran 21–29 Oct because of scheduling. Q responses came in 13–27 Oct.                                              |
+| Facilitator says nothing except "keep talking" | Hints were given 4 times (T1, T2, T4, T5), and T4 was also helped out of a stuck door. Each is logged and marked assisted. |
+| Same build for everyone                  | All T sessions used the M3 submission build `28e2bd7`. The Q build was not recorded.                              |
+
+Four team members facilitated the sessions. Sean double-checked the scoring and the issue coding (GRA-98).
+
+### Participants
+
+All ten participants were students aged 18–25 who play games and had not seen *The Leossey* before. No team members took part.
+
+| Group | Age                       | Gaming frequency                                  | Device                                         |
+| ----- | ------------------------- | ------------------------------------------------- | ---------------------------------------------- |
+| T1–T5 | 19, 20, 20, 23, 24        | Daily 1, every other day 2, weekly 2              | Chrome; macOS 3, Windows 1, not recorded 1     |
+| Q1–Q5 | All 18–21                 | Weekly 2, monthly 1, rarely 2                     | Own device, not recorded                       |
+
+All five Q participants said they knew the Odyssey "well".
+
+### Think-aloud results (T1–T5)
+
+**Timing.** ✓ marks a time within the T-session allowance and ✗ marks one over it.
+
+| Segment (allowance) | T1      | T2              | T3      | T4      | T5      | Within allowance |
+| ------------------- | ------- | --------------- | ------- | ------- | ------- | ---------------- |
+| Opening (0:30)      | 1:05 ✗  | 2:00 ✗          | 0:30 ✓  | 1:19 ✗  | 0:20 ✓  | 2/5              |
+| Office (4:30)       | 1:54 ✓  | 2:30 ✓          | 4:15 ✓  | 3:35 ✓  | 2:37 ✓  | **5/5**          |
+| Transit (0:15)      | 2:11 ✗  | 0:50 ✗          | 0:15 ✓  | 1:19 ✗  | 2:37 ✗  | 1/5              |
+| Train (3:00)        | 2:43 ✓  | 2:40, skipped ✗ | 3:50 ✗  | 4:54 ✗  | 3:36 ✗  | 1/5              |
+| Casino (3:45)       | 5:26 ✗  | 3:30 ✓          | 4:30 ✗  | 3:58 ✗  | 5:14 ✗  | 1/5              |
+| House (3:00)        | 2:11 ✓  | 3:20 ✗          | 2:50 ✓  | 5:05 ✗  | 7:51 ✗  | 2/5              |
+| **Full run (15:00)** | 15:30  | 14:50           | 17:05   | 20:10   | 22:15   | **1/5**          |
+
+The median full run was **17:05** (range 14:50–22:15), against a benchmark of at most 15 minutes. The only run under 15 minutes was T2's, and T2 skipped the Train. Only Office met the 4/5 per-episode benchmark.
+
+**Restarts and resets.** ✗ marks a count above the expected number from the plan.
+
+| Segment (expected) | T1  | T2     | T3  | T4  | T5  | Above expected |
+| ------------------ | --- | ------ | --- | --- | --- | -------------- |
+| Office (2)         | 1   | 1      | 1   | 1   | 0   | 0/5            |
+| Train (4)          | 2   | 10 ✗   | 5 ✗ | 4   | 3   | 2/5            |
+| House (2)          | 0   | 6 ✗    | 1   | 1   | 8 ✗ | 2/5            |
+| Casino, per game (2) | 2 | 1      | 2   | 1   | 3 ✗ | 1/5            |
+
+**Help given.**
+
+| Participant | Help                                                                                                   |
+| ----------- | ------------------------------------------------------------------------------------------------------ |
+| T1          | Hint on the Casino slot pattern                                                                        |
+| T2          | Skipped the Train after 10 restarts                                                                    |
+| T3          | Logged as "finished with assistance", but no hint row was recorded                                     |
+| T4          | Moved off a door that had pinned Leo. Shown Skip to Episode after falling off the Transit platform     |
+| T5          | Told to watch the slot machine for four spins before predicting. Told that Space punches               |
+
+**What worked.** Participants praised the music and sound (T1, T2, T4). T1 liked the look of the Train, and T2 liked Leo's slide. T3 understood the ending.
+
+### GUESS-18 results (Q1–Q5)
+
+We scored the responses as planned. The boredom item is reverse-scored (8 − response), and each subscale is the mean of its two items. There were no N/A answers, so every subscale and total could be scored.
+
+| Subscale               | Q1  | Q2  | Q3  | Q4  | Q5  | Median | Range   |
+| ---------------------- | --- | --- | --- | --- | --- | ------ | ------- |
+| Usability/Playability  | 7   | 4.5 | 7   | 7   | 6   | 7      | 4.5–7   |
+| Narratives             | 6.5 | 5   | 7   | 5.5 | 6.5 | 6.5    | 5–7     |
+| Play Engrossment       | 6   | 2.5 | 1.5 | 7   | 6   | 6      | 1.5–7   |
+| Enjoyment              | 7   | 4   | 7   | 4.5 | 6.5 | 6.5    | 4–7     |
+| Creative Freedom       | 5.5 | 4   | 6.5 | 5   | 6   | 5.5    | 4–6.5   |
+| Audio Aesthetics       | 7   | 6   | 7   | 7   | 6.5 | 7      | 6–7     |
+| Personal Gratification | 7   | 6.5 | 7   | 7   | 6   | 7      | 6–7     |
+| Social Connectivity    | 3   | 6   | 3   | 6   | 5.5 | 5.5    | 3–6     |
+| Visual Aesthetics      | 7   | 6   | 7   | 5.5 | 6   | 6      | 5.5–7   |
+| **Total (9–63)**       | 56  | 44.5 | 53 | 54.5 | 55 | **54.5** | 44.5–56 |
+
+- Audio, Usability and Personal Gratification all had a median of 7, which matches the think-aloud praise for the sound.
+- Q4 rated Enjoyment low (4.5) because they agreed they felt bored. Their written comment points to the last level: "last level hella boring almost stopped playing".
+- Play Engrossment varied the most (1.5–7).
+- Social Connectivity has little meaning for a single-player game. We kept it only so the scale stays complete.
+
+### Supplement results (Q1–Q5)
+
+| Question                      | Result                                                                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| S0 Reached the ending unaided | 3/5 said yes. Q3 and Q4 said no, but both answered the ending question and described difficulty rather than help: "The train was challenging" (Q3), "train segment hit boxes make zero sense" (Q4). |
+| S4 Worked out without help    | Casino order 5/5, punch 5/5, hold Interact on the train door 4/5, spear throw 3/5. Q3 was unsure "where to throw the spear". |
+| S5 Failures clear             | Q1, Q3 and Q5 said yes or had no failures. Q4's answer was ambiguous and Q2 left it blank.                                       |
+| S6 Difficulty                 | "About right" for most answers. Exceptions: Office too easy (Q1), Train too hard (Q3), House too easy (Q4).                                       |
+| S6 Pacing                     | "About right" except Casino too short (Q4) and House too short (Q1).                                                                             |
+| S7 Estimated length           | 10–15 min for 4/5, under 10 min for 1/5                                                                                                         |
+| S8 Story recall               | 4/5 named the Odyssey. Only 1/5 described Leo's journey home to Pen. 0/5 mentioned the job lost to AI or the company chasing Leo.          |
+| S9 Bugs                       | 0/5 reported a bug in S9, but Q4 criticised the train hitboxes under S0                                                                                  |
+| S10 Menus and prompts         | 0/5 had trouble                                                                                                                                 |
+| S11 Ending                    | 4/5 positive ("satisfying. well set up", "emotionally satisfying"). Q2 left it blank.                                                              |
+
+### Issues identified
+
+Each issue was coded with the severity rules from the plan. Counts are shown separately for each group: T means observed in a think-aloud session and Q means self-reported in the questionnaire.
+
+| #   | Issue                                                                                     | Severity | T    | Q    | Ticket |
+| --- | ----------------------------------------------------------------------------------------- | -------- | ---- | ---- | ------ |
+| 1   | Transit: Leo can fall off the platform into the void; unclear which way to go             | Blocker  | 3/5  | –    | GRA-88 |
+| 2   | Office: Leo gets pinned on a door when moving diagonally                                  | Blocker  | 1/5  | –    | GRA-90 |
+| 3   | Train: passengers grab Leo from beyond their visible reach                                | Blocker  | 5/5  | 2/5  | GRA-93 |
+| 4   | Casino slots: players don't see that "watch" and "predict" are separate phases            | Blocker  | 4/5  | –    | GRA-96 |
+| 5   | House: no prompt for punch, its range or its timing                                       | Major    | 2/5  | –    | GRA-99 |
+| 6   | Story cards skipped or hard to follow; EVA never introduced                               | Major    | 5/5  | 4/5  | GRA-92 |
+| 7   | Office: spear pieces and camera hard to find; no feedback when throwing an incomplete spear | Minor  | 3/5  | 2/5  | GRA-91 |
+| 8   | Office: magenta rendering artifacts                                                       | Minor    | 2/5  | –    | GRA-89 |
+| 9   | House: scene too dark; wave 1 clearing looks like the end                                 | Minor    | 2/5  | –    | GRA-100 |
+| 10  | Train: 90 s timer goes unnoticed; door hold gives no progress cue                         | Minor    | 1/5  | 1/5  | GRA-94 |
+| 11  | Casino: out-of-order stations give no response; can walk behind a door; heavy fog; "yay" sound breaks immersion | Minor | 2/5 | – | GRA-97 |
+
+How the less obvious counts were made:
+
+- **Issue 3:** T2's 10 restarts and skip push the Train to Blocker. In the Q group, Q3 rated the Train too hard and Q4 criticised the hitboxes.
+- **Issue 5:** T2 and T5 both went over the House restart limit. The issue is rated Major rather than Blocker because no two-minute stall was logged.
+- **Issue 6:** The Q count is the 4/5 who did not recall Leo's journey home in S8. No Q participant recalled the other two story beats either.
+- **Issues 7 and 10:** Each Q count is the number who left that mechanic unticked in S4.
+
+### Changes made
+
+Fixes followed the plan's rule: always fix Blockers, and make design changes only when at least two participants showed the problem.
+
+| #   | Change                                                                                                                                              | Commit                    |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| 1   | Invisible walls around the Transit platform. If Leo still falls below the platform, he returns to his last grounded spot. A green arrow now points to the train. | `142f77f`, `b2f2700` (#25) |
+| 2   | Each door now picks one swing direction per opening and no longer collides with Leo. In a 390-run simulation, blocked runs fell from 149 to 27 and the door stopped flipping direction (350 flips to 0). | `142f77f` (#25)           |
+| 3   | TODO (GRA-93)                                                                                                                                       | TODO                      |
+| 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24, open)           |
+| 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. | `a520261`                 |
+| 6   | TODO (GRA-92)                                                                                                                                       | TODO                      |
+| 7   | Spear pieces now pulse, a red arrow points to the nearest piece after 60 s, and throwing early shows "I need to collect all the pieces first". Office lights went from 13 to 43. | `b2f2700` (#25)           |
+| 8   | Removed a stray mesh and every empty material slot. Office went from 15+ unassigned slots to 0, and we checked that the other scenes also have 0.                                    | `142f77f` (#25)           |
+| 9   | Between waves the objective reads "Wave 1 cleared! Wave 2/3 incoming", and during a wave it shows the wave number. Ambient light is 1.5x brighter with the same dusk tint, and the main light went from 1 to 1.5. | `a520261`                 |
+| 10  | TODO (GRA-94)                                                                                                                                       | TODO                      |
+| 11  | A beacon now shows the correct next station. Fog is lighter at the start and the "yay" sound is gone.                                              | `d8eba21` (#24, open)           |
+
+We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
+
+**Not changed.** Each of these came from one participant only, or went against the GDD, so we left them as they are:
+
+- Blackjack felt too easy (T4, who already knew blackjack well)
+- EVA should talk to the player (T4)
+- Music could be more exciting (T4)
+- Being able to shoot in the House (T2). Punching is the core mechanic of Episode 4 in the GDD.
+
+### Limitations
+
+- **Small sample.** There were five participants per method, recruited by convenience, so all results are descriptive.
+- **Odyssey familiarity.** Every Q participant was aged 18–21 and said they knew the Odyssey well, so their 4/5 Odyssey recognition says little about whether the game itself makes the link clear.
+- **Timing records.** For T3, the segment times add up to 16:10, but the total recorded is 17:05. T5's Transit time is the same as their Office time (2:37); Sean queried this in GRA-98 and it has not been confirmed. T3 is marked "assisted" without a logged hint.
+- **Late schedule.** Sessions ran a week later than planned, which left about four days between the last session and code freeze. We had to prioritise Blockers and could not retest the fixes with new participants.
+- **Build changes.** Testing used build `28e2bd7`. The cutscenes changed afterwards in `5408bb2` (26 Oct), so the story findings describe the earlier version.
 
 ## Shaders and Special Effects
 
@@ -398,22 +562,72 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 - **Emit from the sphere volume:** each piece starts at a random point inside the drone body, with its direction pointing outwards from the centre.
 
 ## Summary of Contributions
-
-TODO - see specification for details
 | Name     | Contributions                                                                                                                     |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Ishan    | Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen. |
 | Skanda   | TODO                                                                                                                              |
-| Shwethan | TODO                                                                                                                              |
-| Sean     | All Casino changes: 
-1. changed from basic greybox scene to fully completed scene with assets (casino rooftop scene)
-2. implemented sound effects to enhance gameplay (positive/negative feedback)
-3. used user testing to fix bugs:
-3.1. extended walls so players can't go around barriers
-3.2. Added new Pulsing Guide Light , pulses a light on the correct station when players interact with the wrong station
+| Shwethan | below                                                                                                                             |
+| Sean     | below                                                                                                                             |
 
-Eval report section: made observational google form and excel template for speak aloud user testing.
-                                                                                                                              |
+
+### Shwethan Potu
+
+**Episode 2 (Train).** I owned this episode in both projects. For Project 2 I
+rebuilt it from a blockout into the shipped level: five carriages, four doors
+that Leo has to hold Interact to force open (`CarriageDoor.cs`), 25 commuters
+who reach for him as he passes (`PassengerReach.cs`, `PhoneChatter.cs`), and a
+90-second clock (`TrainEpisode.cs`). I place the carriage with ten editor
+tools rather than by hand, so one pass retunes the whole level. The one that
+mattered most is `TrainPassengerDensity`. Two passengers on opposite benches
+can seal the aisle between them, so it measures every placement against the
+grab radius and rejects any pair that would make a carriage impassable.
+
+**Holographic billboard shader.** The procedural hologram on the billboards
+outside the train, reused on EVA in Episode 3. I wrote it for Project 1, and
+the Shaders section above documents it.
+
+**UI and HUD.** The spear badge fills as Leo collects the four pieces and
+empties when he throws it (`SpearBadge.cs`, `SpearGraphic.cs`). I draw the
+spear from UI geometry instead of importing a sprite, which keeps it out of
+the 250 MB asset budget. I also wrote the reunion card that ends the game
+(`EndingScreen.cs`) and the died screen every episode shares on failure.
+
+**Audio.** I synthesised the five Episode 2 sound effects for this project
+instead of sourcing them (`Assets/Audio/Ep2/`), and wrote the editor tool that
+wires them through the SFX mixer group.
+
+**Evaluation.** I wrote the Participants and Recruitment subsections of the
+Evaluation Plan, and ran recruitment, group allocation, consent and
+scheduling, including the consent forms for both groups. I also produced the
+T4 session log.
+
+**Evaluation fixes.** The sessions produced three tickets against Episode 2.
+Passengers were grabbing Leo from outside any visible reach, so I narrowed the
+grab radius from 1.3 m to 1.05 m, lengthened the warning on the grab that
+fires without a telegraph, and made passengers turn to face him. Participants
+restarted so often that one of them gave up on the episode, so a grab now
+returns Leo to the start of his current carriage with the clock still running.
+They also missed the 90-second clock and the fact that doors open by holding
+rather than pressing, so both now have their own place on screen in
+`TrainHud.cs`, and a red vignette flashes on each grab.
+
+**Documentation.** I credited the art and audio packs that were in the build
+but missing from the References section, and reviewed the shader report. I
+also brought the GDD in `README.md` back in line with the build. Six passages
+still described a grab as restarting the whole episode, and one block still
+listed the intro cutscene, the ending and EVA's model as unbuilt.
+
+### Sean
+
+All Casino changes:
+
+1. Changed the casino from a basic greybox scene to a fully completed scene with assets (casino rooftop scene).
+2. Implemented sound effects to enhance gameplay (positive/negative feedback).
+3. Used user testing to fix bugs:
+   1. Extended walls so players can't go around barriers.
+   2. Added a pulsing guide light, which pulses a light on the correct station when players interact with the wrong station.
+
+Eval report section: made the observational Google Form and Excel template for think-aloud user testing.
 
 ## References and External Resources
 
@@ -482,7 +696,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 
 
 ### Sound effects
- 
+
 
 | Where                                                     | Clip                                                                                                                                                                                                      | Author / pack                    | License   | Source                                                                         |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------ |
@@ -527,10 +741,11 @@ Each source below is also linked in a comment in the file that uses it.
 
 ### Use of AI tools
 
-Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, the end-to-end task, the episode risks, the timing benchmarks and the episode-owner fixes started as the team's decisions. AI was then used to check the two techniques against the sources below and to draft the revisions that bring the plan into line with them. The team checked those sources and decided what to keep. AI was not used to run the evaluation, analyse participant results, or produce any participant data.
+Every use of an AI tool in this report is listed below, as the specification's Academic Honesty section requires. The evaluation goals, the end-to-end task, the episode risks, the timing benchmarks and the episode-owner fixes started as the team's decisions. AI was then used to check the two techniques against the sources below and to draft the revisions that bring the plan into line with them. The team checked those sources and decided what to keep. AI was not used to run the evaluation or produce any participant data. The row for the Evaluation Report below explains how it helped with the analysis.
 
 
 | Where                             | Tool            | Exactly how it was used                                                                                                                                                                                                                                                                                            |
 | --------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | M3 Gameplay Video Captures | Codex (Unity MCP) | Codex was used through Unity MCP to adapt trailer assets, rig custom cameras and stage custom cutscene shots. The team selected and edited the captured custom footage, as well as capturing gameplay footage, mixing audio, and editing the video. |
 | Evaluation Plan | Claude (Cursor) | After the team wrote each section, we asked the tool to suggest clearer wording, fix grammar, and reorganise existing content into tables and lists. It did not add, remove or change any goal, technique, task, question, target or analysis rule. The team reviewed every suggestion and accepted or rewrote it. |
+| Evaluation Report | Claude (Claude Code) | The team ran every session and collected all participant data. We used AI to draft the tables in the Evaluation Section, based on results we provided as well as help with general markdown formatting. The team checked every score and count against the raw sheets (Sean verified the scoring in GRA-98), confirmed each issue's severity, and edited the wording, as well as chosing which issues are key. |

@@ -1394,10 +1394,10 @@ MonoBehaviour:
   station3Transform: {fileID: 948150797}
   clearWorldRadius: 3.5
   claritySpeed: 0.4
-  startClarity: 0.6
+  startClarity: 0.7
   thickenRate: 0.015
   solveBoost: 0.2
-  wrongPenalty: 0.15
+  wrongPenalty: 0.1
   minigameClarityBoost: 0.25
   pulseDecay: 0.6
 --- !u!4 &340677341
@@ -3479,8 +3479,8 @@ Transform:
   m_GameObject: {fileID: 762819798}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.26, y: 1.5, z: 13}
-  m_LocalScale: {x: 10.103262, y: 3, z: 0.3}
+  m_LocalPosition: {x: -6.3900003, y: 1.5, z: 13}
+  m_LocalScale: {x: 10.360001, y: 3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 761517933}
@@ -6084,8 +6084,8 @@ Transform:
   m_GameObject: {fileID: 1555997081}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.16, y: 1.5, z: 13}
-  m_LocalScale: {x: 10.10326, y: 3, z: 0.3}
+  m_LocalPosition: {x: 6.34, y: 1.5, z: 13}
+  m_LocalScale: {x: 10.46, y: 3, z: 0.3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 761517933}
