@@ -18,7 +18,9 @@ using UnityEngine.UI;
 // clock itself, and covers every hard cut with a black screen so the swap
 // doesn't flash raw geometry for a frame.
 //
-// Space / Enter / click skips the whole cutscene, not just one shot.
+// Holding Space / Enter / the mouse button for a second skips the current
+// shot. A hold rather than a press, so mashing through can't skip the story
+// by accident (GRA-92); a ring in the corner fills while it's held.
 public class IntroCutscene : MonoBehaviour
 {
     // One shot: a Trailer_* scene and the lines shown over it, one after
@@ -167,9 +169,12 @@ public class IntroCutscene : MonoBehaviour
     private CanvasGroup group;
     private CanvasGroup captionGroup;
     private TMP_Text caption;
+    private CanvasGroup skipGroup;
+    private Image skipFill;
     private bool playing;
-    private bool skipped;
-    private float startedAt;
+
+    // How long the skip input has to be held to skip a shot.
+    private const float HoldToSkip = 1.0f;
 
     // Plays the shots back to back as one cutscene, then calls `then` while
     // the screen is still black (callers load the next scene there).
@@ -274,6 +279,85 @@ public class IntroCutscene : MonoBehaviour
         if (menuText != null && menuText != label) label.font = menuText.font;
 
         this.caption = label;
+        BuildSkipRing(root.transform, label.font);
+    }
+
+    // "Hold to skip" with a ring that fills clockwise, top right. On the
+    // caption canvas so the black fades cover it too.
+    private void BuildSkipRing(Transform parent, TMP_FontAsset font)
+    {
+        var holder = new GameObject("SkipHint", typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(1.0f, 1.0f);
+        rect.anchorMax = new Vector2(1.0f, 1.0f);
+        rect.pivot = new Vector2(1.0f, 1.0f);
+        rect.sizeDelta = new Vector2(320.0f, 64.0f);
+        rect.anchoredPosition = new Vector2(-40.0f, -40.0f);
+        this.skipGroup = holder.AddComponent<CanvasGroup>();
+        this.skipGroup.blocksRaycasts = false;
+        this.skipGroup.alpha = 0.0f;
+
+        Sprite ring = RingSprite();
+        Image back = RingImage(holder.transform, ring, new Color(1.0f, 1.0f, 1.0f, 0.25f));
+        this.skipFill = RingImage(holder.transform, ring, new Color(0.95f, 0.93f, 0.89f, 1.0f));
+        this.skipFill.type = Image.Type.Filled;
+        this.skipFill.fillMethod = Image.FillMethod.Radial360;
+        this.skipFill.fillOrigin = (int)Image.Origin360.Top;
+        this.skipFill.fillClockwise = true;
+        this.skipFill.fillAmount = 0.0f;
+
+        var labelHolder = new GameObject("Label", typeof(RectTransform));
+        labelHolder.transform.SetParent(holder.transform, false);
+        var labelRect = (RectTransform)labelHolder.transform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = Vector2.zero;
+        labelRect.offsetMax = new Vector2(-64.0f - 14.0f, 0.0f);
+        var label = labelHolder.AddComponent<TextMeshProUGUI>();
+        label.font = font;
+        label.text = "Hold Space to skip";
+        label.fontSize = 26.0f;
+        label.alignment = TextAlignmentOptions.MidlineRight;
+        label.color = new Color(0.95f, 0.93f, 0.89f, 0.8f);
+        label.raycastTarget = false;
+    }
+
+    private static Image RingImage(Transform parent, Sprite sprite, Color colour)
+    {
+        var holder = new GameObject("Ring", typeof(RectTransform));
+        holder.transform.SetParent(parent, false);
+        var rect = (RectTransform)holder.transform;
+        rect.anchorMin = new Vector2(1.0f, 0.5f);
+        rect.anchorMax = new Vector2(1.0f, 0.5f);
+        rect.pivot = new Vector2(1.0f, 0.5f);
+        rect.sizeDelta = new Vector2(48.0f, 48.0f);
+        var image = holder.AddComponent<Image>();
+        image.sprite = sprite;
+        image.color = colour;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    // A filled Image needs a sprite to cut, so draw a ring into a texture.
+    private static Sprite RingSprite()
+    {
+        const int size = 128;
+        var texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+        float outer = size * 0.5f - 1.0f;
+        float inner = outer - 14.0f;
+        for (int y = 0; y < size; y++)
+        {
+            for (int x = 0; x < size; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(size * 0.5f, size * 0.5f));
+                // One pixel of soft edge on each side of the ring.
+                float a = Mathf.Clamp01(outer - d + 0.5f) * Mathf.Clamp01(d - inner + 0.5f);
+                texture.SetPixel(x, y, new Color(1.0f, 1.0f, 1.0f, a));
+            }
+        }
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
     }
 
     private static void Stretch(Transform parent, string name, Color colour)
@@ -296,8 +380,6 @@ public class IntroCutscene : MonoBehaviour
 
         foreach (var shot in shots)
         {
-            if (this.skipped) break;
-
             yield return SceneManager.LoadSceneAsync(shot.scene, LoadSceneMode.Single);
 
             // The episode that froze itself for the cut is gone now, and the
@@ -368,8 +450,6 @@ public class IntroCutscene : MonoBehaviour
     private void Begin()
     {
         this.playing = true;
-        this.skipped = false;
-        this.startedAt = Time.unscaledTime;
         this.group.blocksRaycasts = true;
     }
 
@@ -398,18 +478,27 @@ public class IntroCutscene : MonoBehaviour
 
         this.caption.text = "";
         this.caption.alpha = 0.0f;
-        this.captionGroup.alpha = shot.lines.Length > 0 ? 1.0f : 0.0f;
+        // Also shows the skip ring, which shares this canvas.
+        this.captionGroup.alpha = 1.0f;
+
+        // A hold has to start in this shot; one carried over from the last
+        // shot (or from the card before) doesn't count until it's let go.
+        float held = 0.0f;
+        bool waitForRelease = SkipHeld();
+        this.skipFill.fillAmount = 0.0f;
+        this.skipGroup.alpha = 1.0f;
 
         yield return Fade(0.0f);
 
         float t = 0.0f;
         while (t < length)
         {
-            if (Skipped() && Time.unscaledTime - this.startedAt > 0.5f)
-            {
-                this.skipped = true;
-                break;
-            }
+            if (!SkipHeld()) waitForRelease = false;
+            if (SkipHeld() && !waitForRelease) held += Time.unscaledDeltaTime;
+            else held = 0.0f;
+
+            this.skipFill.fillAmount = held / HoldToSkip;
+            if (held >= HoldToSkip) break;
 
             rig.time = t * rig.duration / length;
             ShowCaption(shot.lines, t, length / Mathf.Max(readTotal, 0.01f));
@@ -420,6 +509,7 @@ public class IntroCutscene : MonoBehaviour
 
         yield return Fade(1.0f);
         this.captionGroup.alpha = 0.0f;
+        this.skipGroup.alpha = 0.0f;
     }
 
     // Picks the line that is up at time t (each gets its read time, scaled
@@ -440,12 +530,12 @@ public class IntroCutscene : MonoBehaviour
         }
     }
 
-    private static bool Skipped()
+    private static bool SkipHeld()
     {
         var keyboard = Keyboard.current;
         var mouse = Mouse.current;
-        return (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame))
-            || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+        return (keyboard != null && (keyboard.spaceKey.isPressed || keyboard.enterKey.isPressed))
+            || (mouse != null && mouse.leftButton.isPressed);
     }
 
     private IEnumerator Fade(float to)
