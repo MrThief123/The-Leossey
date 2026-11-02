@@ -7,16 +7,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Plain text cards that tell the story between Start and Episode 1.
+// Plain text cards: the controls before every run, and the title at the end.
+// The story itself is told as captions over the cutscenes (IntroCutscene).
 //
-// Stand-in for the evaluation build: the GDD's opening is a text scrawl over
-// two stills, which replaces this for the final build. Until then the
-// player still gets the setup -- fired by the AI, the virus, the company
-// hunting him -- before being dropped into the dark office.
-//
-// Built at runtime like the died and ending screens, so no scene or prefab
-// is touched. It survives the scene load so the last card can fade out over
-// Episode 1 instead of cutting to it.
+// Built at runtime like the died screen, so no scene or prefab is touched.
+// It survives the scene load so the card can fade out over what comes next
+// instead of cutting to it.
 public class StoryCard : MonoBehaviour
 {
     // Shown before every run, from Start or from skip-to-episode, so no
@@ -26,76 +22,6 @@ public class StoryCard : MonoBehaviour
         "Move - WASD / Arrow keys\n" +
         "Interact / Use - Space / E / Left click\n" +
         "Pause - Esc";
-
-    // The opening: the GDD's setup (fired by the AI, the virus, the chase)
-    // told as three beats of the Odyssey. Headings go through Heading() so
-    // they read larger than the body.
-    public static readonly string[] Opening =
-    {
-        Controls,
-        "<size=140%>MYTHICA, 2177.</size>",
-
-        Heading("A JOB") +
-        "For six years, Leo worked as a data cleaner, training an AI model without ever realizing it. " +
-        "This morning he was replaced by the AI, and given 15 minutes to clear his desk.",
-
-        Heading("A GIFT") +
-        "Once, it was enough to get a whole city to open the gates. " +
-        "In 2177, Leo doesn't have a horse, but he does have a Trojan. " +
-        "A small virus on a USB stick, enough to wipe all the company's data.",
-
-        Heading("A FLEET") +
-        "Now, he is the most wanted man on the face of the earth. " +
-        "He just wants to get home - whatever it takes. His wife is waiting for him.\n\n" +
-        Heading("DEFY THE OVERLORDS") +
-        "Men have spent 10 years on voyages - can you make it home in ten minutes?"
-    };
-
-    // Mid-Episode 1, once the camera is destroyed, before the walk to the
-    // train station.
-    public static readonly string JourneyBegins =
-        Heading("THE JOURNEY BEGINS") +
-        "After escaping from the office, Leo stumbles to the train station.\n" +
-        "But his voyage home has only just begun.";
-
-    // One card before each episode, whichever way the player arrives.
-    public static string ChapterFor(string sceneName)
-    {
-        switch (sceneName)
-        {
-            case "Ep1_Office":
-                return Heading("THE EYE") +
-                    "The company knows what you did.\n" +
-                    "Its security system guards the only way out of the office: a single, giant eye.\n" +
-                    "Assemble what you can, and throw the spear at the eye.";
-
-            case "Ep2_Train":
-                return Heading("THE SONG") +
-                    "You escape the office onto a train.\n" +
-                    "Holographic billboards pull you in with hyper-personalised ads, " +
-                    "and phone-addicted zombies sing you everything you want to hear.\n" +
-                    "Break their hold before they keep you forever.";
-
-            case "Ep3_Casino":
-                return Heading("THE FOG") +
-                    "You stumble, dazed, into a building. The fog sets in fast. It's a casino.\n" +
-                    "Beat the games to clear your mind, or the house wins.";
-
-            case "Ep4_House":
-                return Heading("THE HOMECOMING") +
-                    "You've made it home, but the company followed you.\n" +
-                    "The fight of your life awaits, and so does your wife.\n" +
-                    "Prove who you are.";
-
-            default:
-                return null;
-        }
-    }
-
-    private static string Heading(string text)
-    {
-        return $"<size=140%>{text}</size>\n";
-    }
 
     // Above the pause menu and the died screen; below the ending.
     private const int SortingOrder = 550;
@@ -115,15 +41,13 @@ public class StoryCard : MonoBehaviour
     private TMP_Text prompt;
     private bool playing;
 
-    // knock is optional: the menu passes it in so each of the opening's
-    // story cards lands on it. Other card calls play in silence.
-    public static void Play(string[] pages, System.Action then, AudioSource knock = null)
+    public static void Play(string[] pages, System.Action then)
     {
         if (current == null) current = Build();
 
         // A double click on Start must not queue the cards twice.
         if (current.playing) return;
-        current.StartCoroutine(current.Run(pages, then, knock));
+        current.StartCoroutine(current.Run(pages, then));
     }
 
     private static StoryCard Build()
@@ -207,7 +131,7 @@ public class StoryCard : MonoBehaviour
         return label;
     }
 
-    private IEnumerator Run(string[] pages, System.Action then, AudioSource knock)
+    private IEnumerator Run(string[] pages, System.Action then)
     {
         this.playing = true;
         this.group.blocksRaycasts = true;
@@ -217,11 +141,6 @@ public class StoryCard : MonoBehaviour
         foreach (var page in pages)
         {
             this.body.text = page;
-
-            // Each story card of the opening, not the controls card before
-            // them or the episode card after.
-            if (knock != null && page != Controls && System.Array.IndexOf(Opening, page) >= 0)
-                knock.Play();
 
             yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
             this.prompt.alpha = 1.0f;

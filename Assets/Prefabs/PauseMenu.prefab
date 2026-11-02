@@ -2475,7 +2475,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameFlow
   pauseMenu: {fileID: 6688274171915252059}
   pauseMusic: {fileID: 0}
-  openingKnock: {fileID: 0}
 --- !u!114 &5906980270566000084
 MonoBehaviour:
   m_ObjectHideFlags: 0

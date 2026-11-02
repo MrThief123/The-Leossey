@@ -216,10 +216,10 @@ public class OfficeCyclops : MonoBehaviour
             FollowArrow.PointTo(this.exitMarker.transform);
         }
 
-        // The eye is down: one card for the walk out, frozen so nothing moves
-        // behind it, then the objective points at the platform.
+        // The eye is down: a short cutscene of it dying, frozen so nothing
+        // moves behind it, then the objective points at the platform.
         Time.timeScale = 0.0f;
-        StoryCard.Play(new[] { StoryCard.JourneyBegins }, () =>
+        IntroCutscene.PlayOver(IntroCutscene.EyeDown, () =>
         {
             Time.timeScale = 1.0f;
             HUD.SetObjective("Reach the train station");
