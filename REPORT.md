@@ -262,7 +262,7 @@ All Casino changes:
 2. implemented sound effects to enhance gameplay (positive/negative feedback)
 3. used user testing to fix bugs:
 3.1. extended walls so players can't go around barriers
-3.2. Added new PulseGuideLight shader, pulses a light on the correct station when players interact with the wrong station
+3.2. Added new Pulsing Guide Light , pulses a light on the correct station when players interact with the wrong station
 
 Eval report section: made observational google form and excel template for speak aloud user testing.
 
@@ -335,7 +335,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 
 
 ### Sound effects
-
+ 
 
 | Where                                                     | Clip                                                                                                                                                                                                      | Author / pack                    | License   | Source                                                                         |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | --------- | ------------------------------------------------------------------------------ |
@@ -361,6 +361,7 @@ RUX Research. (n.d.). *The Game User Experience Satisfaction Scale (GUESS)*. [ht
 | Ep3 wrong pick or call                                    | BUZZER OR WRONG ANSWER                                                                                                                                                                                    | eritnhut1992                     | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/buzzer-or-wrong-answer-20582/)     |
 | Ep3 shell game won                                        | You're doing a good job (female, spoken)                                                                                                                                                                  | faespencer                       | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/youx27re-doing-a-good-job-femalespoken-212818/) |
 | Ep3 blackjack won                                         | Congratulations (Deep Voice)                                                                                                                                                                              | VoiceBosch                       | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/congratulations-deep-voice-172193/) |
+| Ep3 casino cleared (all games won)                        | Me saying good job I'm so proud of you (spoken)                                                                                                                                                           | freesound_community (Pixabay)    | Pixabay Content License | [Pixabay](https://pixabay.com/sound-effects/me-saying-good-job-im-am-so-proud-of-you-100765/) |
 | Ep3 casino games (`Casino Assets/Sound/`)                 | shellStart, Shell, flip1, Flip2, shuffle, winBlackJackHand, PlayerLoseBJ, SlotCrank, Payout, loseMinigame, winWholeLevel, chaching (trimmed and edited by the team)                                       | freeSFX                          | freeSFX End User License (credit with site URL) | [freesfx.co.uk](https://www.freesfx.co.uk/)                                    |
 
 

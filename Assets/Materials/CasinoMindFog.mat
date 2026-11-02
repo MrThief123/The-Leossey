@@ -38,8 +38,8 @@ Material:
     - _VignetteStrength: 0.8
     m_Colors:
     - _FogColour: {r: 0.5411765, g: 0.30980393, b: 0.81960785, a: 1}
-    - _Station1: {r: 0, g: 0, b: 0, a: 0}
-    - _Station2: {r: 0, g: 0, b: 0, a: 0}
-    - _Station3: {r: 0, g: 0, b: 0, a: 0}
+    - _Station1: {r: 0.24542615, g: 0.4792001, b: 0.10607159, a: 0}
+    - _Station2: {r: 0.5484878, g: 0.4792001, b: 0.10607159, a: 0}
+    - _Station3: {r: 0.42922655, g: 0.78782874, b: 0.07278016, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -43,7 +43,7 @@ public class CasinoFogController : MonoBehaviour
     [SerializeField] private float claritySpeed = 0.4f;
 
     [Tooltip("Clarity at the start of the episode. 0 = fully fogged.")]
-    [SerializeField] private float startClarity = 0.5f;
+    [SerializeField] private float startClarity = 0.7f;
 
     [Tooltip("How much clarity is lost per second while stations are unsolved.")]
     [SerializeField] private float thickenRate = 0.015f;
