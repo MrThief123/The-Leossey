@@ -45,6 +45,9 @@ public class TrainEpisode : MonoBehaviour
     [SerializeField] private AudioClip grabbedClip;
     [SerializeField] private AudioClip completeClip;
 
+    // Hashed once rather than on every call.
+    private static readonly int WatchTargetId = Shader.PropertyToID("_WatchTarget");
+
     private PlayerController leo;
 
     private GameFlow flow;
@@ -127,6 +130,10 @@ public class TrainEpisode : MonoBehaviour
         }
 
         if (this.player == null) return;
+
+        // Every billboard reads this to "watch" Leo as it passes his carriage.
+        // A global, so the 30 panels need no reference to him.
+        Shader.SetGlobalVector(WatchTargetId, this.player.position);
 
         // Bank the furthest door he has walked through.
         foreach (var z in this.checkpointZ)

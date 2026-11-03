@@ -27,17 +27,23 @@ Material:
     m_Floats:
     - _Amplitude: 0.12
     - _Frequency: 6
+    - _HeatPower: 1.5
     - _Ka: 1
     - _Kd: 1
     - _Ks: 1
     - _MaxTilt: 1
     - _NormalFix: 1
     - _Phase: 0
+    - _PulseRate: 8
     - _SpecN: 40
     - _Speed: 2
+    - _Threat: 0
+    - _ThreatSwell: 1
     m_Colors:
     - _AmbientColour: {r: 0.35, g: 0.37, b: 0.42, a: 1}
     - _BaseColour: {r: 0.42, g: 0.44, b: 0.48, a: 1}
     - _CrestColour: {r: 0.62, g: 0.44, b: 0.34, a: 1}
+    - _HeatColour: {r: 2, g: 0.15, b: 0.05, a: 1}
+    - _TargetDir: {r: 0, g: 0, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
