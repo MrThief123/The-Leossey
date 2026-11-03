@@ -13,6 +13,11 @@ public class GameFlow : MonoBehaviour
 
     private bool isPaused;
 
+    // True while an episode is being reloaded after a fail, so an episode can
+    // put Leo back at a checkpoint instead of the very start (Ep4's gate).
+    // Every fresh way into an episode clears it.
+    public static bool Retrying { get; private set; }
+
     private void Awake()
     {
         // Leaving from the pause menu would otherwise keep the new scene muted.
@@ -106,6 +111,7 @@ public class GameFlow : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        Retrying = false;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene("StartScene");
     }
@@ -114,6 +120,7 @@ public class GameFlow : MonoBehaviour
     // into Episode 1's.
     public void StartGame()
     {
+        Retrying = false;
         Time.timeScale = 1.0f;
 
         var shots = IntroCutscene.Join(IntroCutscene.Opening, IntroCutscene.ForEpisode("Ep1_Office"));
@@ -127,6 +134,7 @@ public class GameFlow : MonoBehaviour
     // directly, so dying doesn't replay the cutscene every time.
     private static void LoadEpisodeScene(string sceneName)
     {
+        Retrying = false;
         IntroCutscene.PlaySequence(IntroCutscene.ForEpisode(sceneName), () => SceneManager.LoadScene(sceneName));
     }
 
@@ -249,6 +257,7 @@ public class GameFlow : MonoBehaviour
         this.failing = false;
         Time.timeScale = 1.0f;
         HUD.SkipNextIntro = true;
+        Retrying = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

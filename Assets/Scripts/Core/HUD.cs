@@ -139,10 +139,22 @@ public class HUD : MonoBehaviour
         if (this.introObjective != null) this.introObjective.text = this.objective;
     }
 
+    // The pill's width in the prefab, and the room the label leaves either side.
+    private const float PillMinWidth = 520.0f;
+    private const float PillPadding = 56.0f;
+
     private void WriteObjective(string text)
     {
         this.objective = text;
         this.objectiveLabel.text = text;
+
+        // Long objectives ("Spear assembled - throw it at the camera [Space]")
+        // wrapped onto a second line and spilled out of the pill, so the pill
+        // now widens to fit its text instead.
+        var pill = (RectTransform)this.objectivePill.transform;
+        var textWidth = this.objectiveLabel.GetPreferredValues(text).x;
+        pill.sizeDelta = new Vector2(Mathf.Max(PillMinWidth, textWidth + PillPadding), pill.sizeDelta.y);
+
         this.objectivePill.SetActive(!this.introPlaying && !string.IsNullOrEmpty(text));
     }
 

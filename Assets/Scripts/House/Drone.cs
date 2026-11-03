@@ -34,7 +34,8 @@ public class Drone : MonoBehaviour, IInteractable
     // Extra trigger radius so Leo's interact scan finds the drone from further
     // away. Only drones get this, so the shared interact range in the other
     // episodes stays the same. Keep the punch ring in Ep4_House in sync.
-    [SerializeField] private float punchReach = 0.8f;
+    // Cut from 0.8 after the retest to make the fight a little harder.
+    [SerializeField] private float punchReach = 0.55f;
 
     [Header("Prompt")]
     [SerializeField] private string prompt = "Punch drone";
