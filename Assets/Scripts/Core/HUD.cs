@@ -127,7 +127,7 @@ public class HUD : MonoBehaviour
         this.interactPill.SetActive(chromeVisible && !string.IsNullOrEmpty(prompt));
         if (!string.IsNullOrEmpty(prompt))
         {
-            this.interactLabel.text = $"[Space] {prompt}";
+            this.interactLabel.text = prompt.StartsWith("Locked") ? prompt : $"[Space] {prompt}";
         }
 
         // Re-asserted every frame: WriteObjective can re-enable the pill at

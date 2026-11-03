@@ -6,8 +6,7 @@
 // now X"; the shader decides what that looks like on screen.
 //
 // The fog thickens over time. Solving the stations in order pushes it back,
-// a wrong station thickens it, and if it closes in completely the episode
-// restarts.
+// a wrong station thickens it.
 //
 // Setup in Ep3_Casino (run COMP30019 → Setup Casino Scene):
 //   • fogMaterial  — CasinoMindFog material on the full-screen UI Image.
@@ -57,7 +56,7 @@ public class CasinoFogController : MonoBehaviour
     [Header("Minigames")]
     [Tooltip("Extra clarity shown while a minigame is open, so the board stays readable " +
              "through the fog. Eased in and out; the stored clarity is never changed.")]
-    [SerializeField] private float minigameClarityBoost = 0.25f;
+    [SerializeField] private float minigameClarityBoost = 0.5f;
 
     [Tooltip("How fast a minigame's clarity pulse decays back to zero (clarity per second).")]
     [SerializeField] private float pulseDecay = 0.6f;
@@ -220,9 +219,10 @@ public class CasinoFogController : MonoBehaviour
 
         // Push perspective-corrected viewport data every frame so clearing
         // circles follow station objects correctly if the camera moves.
-        UpdateStationVector(PropStation1, station1Transform, stationSolved[0]);
-        UpdateStationVector(PropStation2, station2Transform, stationSolved[1]);
-        UpdateStationVector(PropStation3, station3Transform, stationSolved[2]);
+        // No holes while a minigame covers the screen.
+        UpdateStationVector(PropStation1, station1Transform, stationSolved[0] && !minigameActive);
+        UpdateStationVector(PropStation2, station2Transform, stationSolved[1] && !minigameActive);
+        UpdateStationVector(PropStation3, station3Transform, stationSolved[2] && !minigameActive);
 
         // Once all stations are solved and fog has finished clearing, reveal
         // the exit and activate the door trigger so the player drives the
