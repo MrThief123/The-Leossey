@@ -536,7 +536,14 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 
 ### Ishan
 
-TODO - Episode 1 (Office) end to end: level build, mechanics and scripting; the cut scenes; the flashlight shader; and the title screen.
+- **Episode 1 (Office):** I developed the first level from my Project 1 prototype to the shipped version. Leo wakes up in a dark office, collects three spear pieces and avoids the sweeping security camera, then escapes through to a train station platform. I built the office and train station layout, and added the level's sound effects ([`Ep1_Office.unity`](Assets/Scenes/Ep1_Office.unity)).
+- **Flashlight shader and effects:** I wrote the flashlight shader, which lights up a cone in the dark environment so that Leo can only see what he points the torch at ([`FlashLightLighting.shader`](Assets/Shaders/FlashLightLighting.shader), [`FlashlightLens.shader`](Assets/Shaders/FlashlightLens.shader)). I also set up the flashlight model and its effects, including the flicker ([`FlashlightFlicker.cs`](Assets/Scripts/FlashlightFlicker.cs)).
+- **Mechanics:** I made the security camera mechanic. The camera sweeps side to side, restarts the episode if Leo is caught in its cone, and is destroyed by the spear ([`OfficeCyclops.cs`](Assets/Scripts/OfficeCyclops.cs)). I also made the door animations ([`SwingDoor.cs`](Assets/Scripts/SwingDoor.cs)).
+- **Title screen and scene flow:** I created the home and title screen, and linked every scene together so the game runs from title to ending. I also did general bug fixes and flow control ([`MenuCityscape.cs`](Assets/Scripts/Core/MenuCityscape.cs), [`GameFlow.cs`](Assets/Scripts/Core/GameFlow.cs)).
+- **Cutscenes and trailer:** I created the cutscenes that play between levels ([`IntroCutscene.cs`](Assets/Scripts/Core/IntroCutscene.cs)). I also built the animations and shots used in the gameplay trailer ([`TrailerChapters.cs`](Assets/Editor/TrailerChapters.cs)).
+- **Story and GDD:** I contributed to the story and flow control sections of the GDD.
+- **Testing:** I ran observational testing sessions and playtested the game throughout development.
+- **Acting on feedback:** I fixed the bugs and feedback from testing. I raised the Office's brightness (lights went from 13 to 43) and made the level objective obvious: the spear pieces now pulse and a red arrow points to the nearest one ([`SpearPieceGlow.cs`](Assets/Scripts/Core/SpearPieceGlow.cs), [`FollowArrow.cs`](Assets/Scripts/Core/FollowArrow.cs)). I also improved the story flow and cutscenes between levels.
 
 ### Shwethan Potu
 
