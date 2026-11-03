@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // The Episode 1 camera-Cyclops. It sweeps side to side, and if Leo is inside
 // its cone with nothing in the way, the episode restarts. Once Leo has all
-// three spear pieces he can throw the spear at it from close range, which
+// four spear pieces he can throw the spear at it from close range, which
 // destroys it and opens the exit.
 public class OfficeCyclops : MonoBehaviour
 {
