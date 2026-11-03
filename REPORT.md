@@ -258,51 +258,30 @@ TODO - see specification for details
 
 ### Shwethan Potu
 
-**Episode 2 (Train).** I owned this episode in both projects. For Project 2 I
-rebuilt it from a blockout into the shipped level: five carriages, four doors
-that Leo has to hold Interact to force open (`CarriageDoor.cs`), 25 commuters
-who reach for him as he passes (`PassengerReach.cs`, `PhoneChatter.cs`), and a
-90-second clock (`TrainEpisode.cs`). I place the carriage with ten editor
-tools rather than by hand, so one pass retunes the whole level. The one that
-mattered most is `TrainPassengerDensity`. Two passengers on opposite benches
-can seal the aisle between them, so it measures every placement against the
-grab radius and rejects any pair that would make a carriage impassable.
+**Episode 2 (Train).** I owned the train in both projects and rebuilt it for
+this one: five carriages, four doors held open with Interact, 25 commuters who
+reach for Leo, and a 90-second clock. Ten editor tools place the carriage
+rather than hand placement. `TrainPassengerDensity` checks every passenger
+against the grab radius, so no two of them can seal the aisle.
 
-**Holographic billboard shader.** The procedural hologram on the billboards
-outside the train, reused on EVA in Episode 3. I wrote it for Project 1, and
-the Shaders section above documents it.
+**Shader.** The procedural holographic billboards outside the train, reused on
+EVA in Episode 3.
 
-**UI and HUD.** The spear badge fills as Leo collects the four pieces and
-empties when he throws it (`SpearBadge.cs`, `SpearGraphic.cs`). I draw the
-spear from UI geometry instead of importing a sprite, which keeps it out of
-the 250 MB asset budget. I also wrote the reunion card that ends the game
-(`EndingScreen.cs`) and the died screen every episode shares on failure.
-
-**Audio.** I synthesised the five Episode 2 sound effects for this project
-instead of sourcing them (`Assets/Audio/Ep2/`), and wrote the editor tool that
-wires them through the SFX mixer group.
+**UI and audio.** The spear badge, the reunion card and the shared died
+screen, plus the five Episode 2 sound effects, which I synthesised rather than
+sourced.
 
 **Evaluation.** I wrote the Participants and Recruitment subsections of the
-Evaluation Plan, and ran recruitment, group allocation, consent and
-scheduling, including the consent forms for both groups. I also produced the
-T4 session log, which is a simulated run rather than a recruited participant,
-and the notes sheet labels it as one.
+plan, and ran recruitment, allocation, consent and scheduling.
 
-**Evaluation fixes.** The sessions produced three tickets against Episode 2.
-Passengers were grabbing Leo from outside any visible reach, so I narrowed the
-grab radius from 1.3 m to 1.05 m, lengthened the warning on the grab that
-fires without a telegraph, and made passengers turn to face him. Participants
-restarted so often that one of them gave up on the episode, so a grab now
-returns Leo to the start of his current carriage with the clock still running.
-They also missed the 90-second clock and the fact that doors open by holding
-rather than pressing, so both now have their own place on screen in
-`TrainHud.cs`, and a red vignette flashes on each grab.
+**Fixes from the evaluation.** Passengers were grabbing Leo from outside their
+visible reach, so I cut the grab radius to 1.05 m and lengthened the warning.
+Players restarted so often that one quit the episode, so a grab now costs a
+carriage rather than the whole run. The clock and the door hold each have
+their own place on screen.
 
-**Documentation.** I credited the art and audio packs that were in the build
-but missing from the References section, and reviewed the shader report. I
-also brought the GDD in `README.md` back in line with the build. Six passages
-still described a grab as restarting the whole episode, and one block still
-listed the intro cutscene, the ending and EVA's model as unbuilt.
+**Report and GDD.** The asset and audio references, a review of the shader
+report, and a pass over the GDD to match the shipped build.
 
 ## References and External Resources
 
