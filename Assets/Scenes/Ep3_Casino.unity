@@ -1398,7 +1398,7 @@ MonoBehaviour:
   thickenRate: 0.015
   solveBoost: 0.2
   wrongPenalty: 0.1
-  minigameClarityBoost: 0.25
+  minigameClarityBoost: 0.5
   pulseDecay: 0.6
 --- !u!4 &340677341
 Transform:

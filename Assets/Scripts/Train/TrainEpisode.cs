@@ -40,7 +40,7 @@ public class TrainEpisode : MonoBehaviour
     // it he can land inside someone's radius and be grabbed on the next frame.
     [SerializeField] private float respawnGrace = 1.2f;
 
-    [Header("Audio (clips assigned once GRA-66 lands)")]
+    [Header("Audio")]
     [SerializeField] private AudioSource sfx;
     [SerializeField] private AudioClip grabbedClip;
     [SerializeField] private AudioClip completeClip;
@@ -201,7 +201,7 @@ public class TrainEpisode : MonoBehaviour
 
         // Same failure shape as every other episode: reset to the start of
         // this chapter, no game-over screen, no branch (GDD, Failure).
-        if (this.flow != null) this.flow.RestartEpisode(reason);
+        if (this.flow != null) this.flow.RestartEpisode(reason, "TIME'S UP");
     }
 
     private void Complete()

@@ -125,8 +125,15 @@ public class StoryCard : MonoBehaviour
         label.alpha = 0.0f;
 
         // The menu's own typeface, so the cards read as the same game.
-        var menuText = Object.FindFirstObjectByType<TextMeshProUGUI>();
-        if (menuText != null && menuText != label) label.font = menuText.font;
+        if (HUD.Font != null)
+        {
+            label.font = HUD.Font;
+        }
+        else
+        {
+            var menuText = Object.FindFirstObjectByType<TextMeshProUGUI>();
+            if (menuText != null && menuText != label) label.font = menuText.font;
+        }
 
         return label;
     }
