@@ -91,10 +91,18 @@ public class OfficeCyclops : MonoBehaviour
         // head, or the arrow would wobble side to side with every sweep.
         if (Episode1HUD.HasSpear) FollowArrow.PointTo(this.transform);
 
-        if (Episode1HUD.HasSpear && ThrowPressed() && InRange(this.throwRange) && CanSee())
+        if (Episode1HUD.HasSpear && ThrowPressed())
         {
-            ThrowSpear();
-            return;
+            if (InRange(this.throwRange) && CanSee())
+            {
+                ThrowSpear();
+                return;
+            }
+
+            // Pressing throw out of range or behind a wall used to do nothing,
+            // so the button felt broken. Say which one it is.
+            if (!InRange(this.throwRange)) HUD.ShowHint("Too far. I need to get closer to the camera.");
+            else HUD.ShowHint("I can't see the camera from here.");
         }
 
         // Tried to throw within range but the spear isn't assembled yet --

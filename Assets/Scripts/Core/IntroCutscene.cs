@@ -295,7 +295,8 @@ public class IntroCutscene : MonoBehaviour
         BuildSkipRing(root.transform, label.font);
     }
 
-    // "Hold to skip" with a ring that fills clockwise, top right. On the
+    // "Hold to skip" with a ring that fills clockwise, top right. Made bigger
+    // after the retest: at 26pt it was easy to miss. On the
     // caption canvas so the black fades cover it too.
     private void BuildSkipRing(Transform parent, TMP_FontAsset font)
     {
@@ -305,7 +306,7 @@ public class IntroCutscene : MonoBehaviour
         rect.anchorMin = new Vector2(1.0f, 1.0f);
         rect.anchorMax = new Vector2(1.0f, 1.0f);
         rect.pivot = new Vector2(1.0f, 1.0f);
-        rect.sizeDelta = new Vector2(320.0f, 64.0f);
+        rect.sizeDelta = new Vector2(460.0f, 84.0f);
         rect.anchoredPosition = new Vector2(-40.0f, -40.0f);
         this.skipGroup = holder.AddComponent<CanvasGroup>();
         this.skipGroup.blocksRaycasts = false;
@@ -326,11 +327,11 @@ public class IntroCutscene : MonoBehaviour
         labelRect.anchorMin = Vector2.zero;
         labelRect.anchorMax = Vector2.one;
         labelRect.offsetMin = Vector2.zero;
-        labelRect.offsetMax = new Vector2(-64.0f - 14.0f, 0.0f);
+        labelRect.offsetMax = new Vector2(-64.0f - 18.0f, 0.0f);
         var label = labelHolder.AddComponent<TextMeshProUGUI>();
         label.font = font;
         label.text = "Hold Space to skip";
-        label.fontSize = 26.0f;
+        label.fontSize = 36.0f;
         label.alignment = TextAlignmentOptions.MidlineRight;
         label.color = new Color(0.95f, 0.93f, 0.89f, 0.8f);
         label.raycastTarget = false;
@@ -344,7 +345,7 @@ public class IntroCutscene : MonoBehaviour
         rect.anchorMin = new Vector2(1.0f, 0.5f);
         rect.anchorMax = new Vector2(1.0f, 0.5f);
         rect.pivot = new Vector2(1.0f, 0.5f);
-        rect.sizeDelta = new Vector2(48.0f, 48.0f);
+        rect.sizeDelta = new Vector2(64.0f, 64.0f);
         var image = holder.AddComponent<Image>();
         image.sprite = sprite;
         image.color = colour;

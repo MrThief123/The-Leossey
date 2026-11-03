@@ -253,7 +253,7 @@ Across the run, difficulty is paced by escalating **pressure**: tighter timing w
 
 ### Failure
 
-There is no game over screen and no permanent death. Losing a chapter, by being caught by the camera, running out of time on the train, or being overrun by drones, resets Leo to the start of the current episode only. Two chapters are gentler than that. In the casino, four mistakes in one of EVA's games restarts only that game. On the train, a grab returns Leo to the start of the carriage he was in rather than the front of the train, and the clock keeps running, so repeated grabs still cost him the episode. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
+There is no game over screen and no permanent death. Losing a chapter, by being caught by the camera, running out of time on the train, or being overrun by drones, resets Leo to the start of the current episode only. Three chapters are gentler than that. In the casino, four mistakes in one of EVA's games restarts only that game. On the train, a grab returns Leo to the start of the carriage he was in rather than the front of the train, and the clock keeps running, so repeated grabs still cost him the episode. At the house, a drone catch after the gate puts Leo back just inside the gate and restarts the waves, rather than at the far end of the street. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
 
 
 ### Gameplay Mechanics
@@ -309,7 +309,7 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 4 — House (Drones / Suitors).**
 
 - A doorstep **clear-out**, not a boss with a health bar: drones arrive as corporate enforcement over the Trojan Horse virus ("get these drones out of here"). Target length ~2 min, then the reunion cinematic.
-- Combat uses the same two actions as every episode: move to outrun the drones and kite them around cover, `Interact`/`Use` to punch a drone once it's in range. A drone touching Leo resets the episode.
+- Combat uses the same two actions as every episode: move to outrun the drones and kite them around cover, `Interact`/`Use` to punch a drone once it's in range. A drone touching Leo restarts the fight from just inside the gate.
 - Three waves: three drones, then five, then ten on a larger doorstep arena so the final swarm has room to spread. The last drone opens the front door; Pen appears in the doorway, and Leo interacts with her to trigger the reunion.
 - The arena is broken up by solid cover (a parked car, crate stacks and planters). Drones path around it rather than through it, so Leo can loop an obstacle to split the swarm and pick drones off one at a time. Cover is walked around, never climbed, so no new controls are needed.
 - Drones are solid to each other as well as to cover, so a wave spreads out and approaches from several sides instead of stacking into one point.
@@ -386,7 +386,7 @@ flowchart LR
 | Transit | Office exit, station platform, parked trains                              | Set dressing on a ~10-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
 | Train   | Grabbing passengers (**a setback volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then returns him to the start of his current carriage with the clock still running. **The 90-second timer is the only way to fail the episode outright.** The billboards outside the windows are non-interactive background — they showcase our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow, and the red eye that follows Leo as each panel passes his carriage). The eye is visual only: the billboards never block, hold or fail Leo. |
 | Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** in the centre diamond       | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
-| House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, Pen appears in the doorway, and Leo interacts with her to trigger the reunion. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
+| House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, Pen appears in the doorway, and Leo interacts with her to trigger the reunion. No boss health bar. Drones chase Leo and restart the fight from the gate on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
 
 Objects & layout mood board
 
@@ -402,7 +402,7 @@ Objects & layout mood board
 - **Office — spear throw**: a straight-line projectile from player to camera, fired when Leo is in range and in the camera's line of sight; needs tuning against the flashlight shader's visibility radius and the flickering emergency lights so the throw is readable in low light (flagged as a risk in Possible Challenges).
 - **Train — dodge**: proximity-based hazard detection (grabbing passengers) rather than full ragdoll/physics. Contact suspends player input and pulls Leo toward the passenger through the same `CharacterController` for a short beat, then returns him to the start of the carriage he was in. The 90 s clock keeps running, so only running out of time restarts the episode.
 - **Casino**: three station trigger-volumes that open 2D games, not physics-driven; no combat physics in this episode.
-- **House — combat**: hits are simple distance checks, not physics collisions: a punch lands on a drone within reach, and a drone that gets within touching distance of Leo resets the episode; three waves (peak of ten), kept within the WebGL frame budget.
+- **House — combat**: hits are simple distance checks, not physics collisions: a punch lands on a drone within reach, and a drone that gets within touching distance of Leo restarts the fight from the gate; three waves (peak of ten), kept within the WebGL frame budget.
 - **House — movement**: drones navigate on a baked NavMesh, treating cover and each other as solid, so they route around obstacles and spread out instead of stacking. Leo's character controller collides with the same cover. No rigidbody physics or knockback.
 
 ## Art and Audio

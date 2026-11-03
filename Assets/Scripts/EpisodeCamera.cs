@@ -78,6 +78,17 @@ public class EpisodeCamera : MonoBehaviour
             transform.position, DesiredPosition(), ref this.followVelocity, this.damping);
     }
 
+    // Jump straight to Leo, for when he is teleported (Ep4's retry at the
+    // gate) and the usual smooth follow would fly across the level.
+    public void SnapToTarget()
+    {
+        ResolveTarget();
+        if (this.target == null) return;
+
+        transform.position = DesiredPosition();
+        this.followVelocity = Vector3.zero;
+    }
+
     private void ResolveTarget()
     {
         if (this.target != null) return;
