@@ -239,9 +239,8 @@ We followed the protocol in the [Evaluation Plan](#evaluation-plan). The differe
 | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | T sessions on 13–19 Oct                  | Ran 21–29 Oct because of scheduling. Q responses came in 13–27 Oct.                                              |
 | Facilitator says nothing except "keep talking" | Hints were given 4 times (T1, T2, T4, T5), and T4 was also helped out of a stuck door. Each is logged and marked assisted. |
-| Same build for everyone                  | All T sessions used the M3 submission build `28e2bd7`. The Q build was not recorded.                              |
 
-Four team members facilitated the sessions. Sean double-checked the scoring and the issue coding (GRA-98).
+As planned, all ten participants (T1–T5 and Q1–Q5) played the same build, the M3 submission build `28e2bd7`. Four team members facilitated the sessions. Sean double-checked the scoring and the issue coding (GRA-98).
 
 ### Participants
 
@@ -269,6 +268,8 @@ All five Q participants said they knew the Odyssey "well".
 | **Full run (15:00)** | 15:30  | 14:50           | 17:05   | 20:10   | 22:15   | **1/5**          |
 
 The median full run was **17:05** (range 14:50–22:15), against a benchmark of at most 15 minutes. The only run under 15 minutes was T2's, and T2 skipped the Train. Only Office met the 4/5 per-episode benchmark.
+
+**Game length and the 10-minute rule.** These are first-time runs, most with retries, so the full game takes longer than the specification's 10 minutes to play through. To keep every feature testable within 10 minutes, the game has a skip-to-episode menu on both the main menu and the pause menu, which jumps straight to any of the four episodes. The [GDD](README.md#menus) explains why it is a designed part of the game rather than a debug screen.
 
 **Restarts and resets.** ✗ marks a count above the expected number from the plan.
 
@@ -361,15 +362,15 @@ Fixes followed the plan's rule: always fix Blockers, and make design changes onl
 | --- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | 1   | Invisible walls around the Transit platform. If Leo still falls below the platform, he returns to his last grounded spot. A green arrow now points to the train. | `142f77f`, `b2f2700` (#25) |
 | 2   | Each door now picks one swing direction per opening and no longer collides with Leo. In a 390-run simulation, blocked runs fell from 149 to 27 and the door stopped flipping direction (350 flips to 0). | `142f77f` (#25)           |
-| 3   | TODO (GRA-93)                                                                                                                                       | TODO                      |
-| 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24, open)           |
+| 3   | Passengers now grab from 1.05 m instead of 1.3 m, so a grab only lands inside their visible reach. Passengers who grab without a wind-up now reach for 0.4 s instead of 0.3 s, their arms start moving earlier, and they turn to face Leo as they reach. A grab now sends Leo back to the start of his current carriage with the clock still running, instead of restarting the episode. | `422d7e3` (#29)           |
+| 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24)           |
 | 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. | `a520261`                 |
-| 6   | TODO (GRA-92)                                                                                                                                       | TODO                      |
+| 6   | The story cards were replaced with captioned cutscenes built from our trailer shots, including a new scene where EVA introduces herself before the Casino. A shot is skipped by holding Space, Enter or the mouse button for a second while a ring fills, so pressing quickly can't skip the story by accident. The captions were later restyled as outlined subtitles. | `c9f9076`, `dbfe860`, `d90746f` (#32) |
 | 7   | Spear pieces now pulse, a red arrow points to the nearest piece after 60 s, and throwing early shows "I need to collect all the pieces first". Office lights went from 13 to 43. | `b2f2700` (#25)           |
 | 8   | Removed a stray mesh and every empty material slot. Office went from 15+ unassigned slots to 0, and we checked that the other scenes also have 0.                                    | `142f77f` (#25)           |
 | 9   | Between waves the objective reads "Wave 1 cleared! Wave 2/3 incoming", and during a wave it shows the wave number. Ambient light is 1.5x brighter with the same dusk tint, and the main light went from 1 to 1.5. | `a520261`                 |
-| 10  | TODO (GRA-94)                                                                                                                                       | TODO                      |
-| 11  | A beacon now shows the correct next station. Fog is lighter at the start and the "yay" sound is gone.                                              | `d8eba21` (#24, open)           |
+| 10  | The 90 s clock now has its own large label at the top centre, which turns red and pulses in the last 15 s. Holding a door fills a bar at the bottom of the screen, and the screen edges flash red on every grab. | `697580d` (#30)           |
+| 11  | A beacon now shows the correct next station. Fog is lighter at the start and the "yay" sound is gone.                                              | `d8eba21` (#24)           |
 
 We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
 
@@ -386,7 +387,7 @@ We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
 - **Odyssey familiarity.** Every Q participant was aged 18–21 and said they knew the Odyssey well, so their 4/5 Odyssey recognition says little about whether the game itself makes the link clear.
 - **Timing records.** For T3, the segment times add up to 16:10, but the total recorded is 17:05. T5's Transit time is the same as their Office time (2:37); Sean queried this in GRA-98 and it has not been confirmed. T3 is marked "assisted" without a logged hint.
 - **Late schedule.** Sessions ran a week later than planned, which left about four days between the last session and code freeze. We had to prioritise Blockers and could not retest the fixes with new participants.
-- **Build changes.** Testing used build `28e2bd7`. The cutscenes changed afterwards in `5408bb2` (26 Oct), so the story findings describe the earlier version.
+- **Build changes.** Testing used build `28e2bd7`, which told the story with text cards. Later builds added cutscenes (`5408bb2`, 26 Oct) and then replaced the cards with captioned cutscenes (`c9f9076`, `dbfe860` and `d90746f`), so the story findings describe the card version, and the new cutscenes have not been tested with participants.
 
 ## Shaders and Special Effects
 
@@ -402,15 +403,15 @@ All GIFs below were recorded from the game camera during play, without the HUD.
 
 The shader makes the drone ripple, creating the visual effect of the outer layer of the drone being alive. This is done with a custom shader built in two stages, a vertex and a fragment:
 
-- **Vertex stage.** Each vertex is moved along its normal, by a sum of three sine waves. Each wave moves in a unique (`WAVE_DIR_0/1/2`) and the directions are chosen so they aren't parallel, meaning the ripples cross each other rather than lining up. Each wave doubles the frequency and halves the amplitude, and each scrolls at a different speed (×1, ×1.6, ×2.3), chosen to be not normal e.g. 1x, 2x, 3x, so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
-- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
+- **Vertex stage.** Each vertex is moved along its normal, by a sum of three sine waves. Each wave moves in its own direction (`WAVE_DIR_0/1/2`), and the directions are chosen so they aren't parallel, so the ripples cross each other rather than lining up. Each wave doubles the frequency and halves the amplitude, and each scrolls at a different speed (×1, ×1.6, ×2.3). These are deliberately not whole-number multiples like ×1, ×2, ×3, so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
+- **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage remove the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
 - **Threat glow (Project 2).** `Drone.cs` sends two values every frame: `_Threat`, which goes from 0 at 5 m from Leo up to 1 at the 1 m catch radius, and `_TargetDir`, the direction from the drone to Leo. The vertex stage multiplies the wave amplitude by `1 + _Threat * _ThreatSwell`, so the hull swells as the drone closes in. Only the amplitude changes, not the speed: the wave phase is `speed * time`, so changing the speed would make the ripples jump. In the fragment stage, `pow(saturate(dot(N, _TargetDir)), _HeatPower)` picks out the side of the hull facing Leo. It uses the corrected normal, so the glow follows the ripples. The glow is stronger on the crests, pulses with a sine (offset by `_Phase`, so drones don't pulse together), and is scaled by `_Threat`. It is added after the lighting as emission, so it still shows when that side of the drone is in shadow.
 
 If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend its normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
 
 #### How it is used in the game
 
-In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. In testing, T2 and T5 both went over the House restart limit, and nothing showed the punch range or timing (issue 5, GRA-99). With the threat glow, the drone about to catch Leo is the one that swells and glows red on the side facing him, so the player can see which drone to punch first. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
+In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look alive and futuristic. In testing, T2 and T5 both went over the House restart limit, and nothing showed the punch range or timing (issue 5, GRA-99). With the threat glow, the drone about to catch Leo is the one that swells and glows red on the side facing him, so the player can see which drone to punch first. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
 
 | Episode 4 during play (drone waves arriving) | Follow camera on a single drone until it is punched |
 | --- | --- |
@@ -551,7 +552,7 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 
 ### Ishan
 
-- **Episode 1 (Office):** I developed the first level from my Project 1 prototype to the shipped version. Leo wakes up in a dark office, collects three spear pieces and avoids the sweeping security camera, then escapes through to a train station platform. I built the office and train station layout, and added the level's sound effects ([`Ep1_Office.unity`](Assets/Scenes/Ep1_Office.unity)).
+- **Episode 1 (Office):** I developed the first level from my Project 1 prototype to the shipped version. Leo wakes up in a dark office, collects four spear pieces and avoids the sweeping security camera, then escapes through to a train station platform. I built the office and train station layout, and added the level's sound effects ([`Ep1_Office.unity`](Assets/Scenes/Ep1_Office.unity)).
 - **Flashlight shader and effects:** I wrote the flashlight shader, which lights up a cone in the dark environment so that Leo can only see what he points the torch at ([`FlashLightLighting.shader`](Assets/Shaders/FlashLightLighting.shader), [`FlashlightLens.shader`](Assets/Shaders/FlashlightLens.shader)). I also set up the flashlight model and its effects, including the flicker ([`FlashlightFlicker.cs`](Assets/Scripts/FlashlightFlicker.cs)).
 - **Mechanics:** I made the security camera mechanic. The camera sweeps side to side, restarts the episode if Leo is caught in its cone, and is destroyed by the spear ([`OfficeCyclops.cs`](Assets/Scripts/OfficeCyclops.cs)). I also made the door animations ([`SwingDoor.cs`](Assets/Scripts/SwingDoor.cs)).
 - **Title screen and scene flow:** I created the home and title screen, and linked every scene together so the game runs from title to ending. I also did general bug fixes and flow control ([`MenuCityscape.cs`](Assets/Scripts/Core/MenuCityscape.cs), [`GameFlow.cs`](Assets/Scripts/Core/GameFlow.cs)).
@@ -628,7 +629,7 @@ Eval report section: made the observational Google Form and Excel template for t
 - **Story and UI:** I made the story cards, chapter intros and controls card ([`StoryCard.cs`](Assets/Scripts/Core/StoryCard.cs)). Later I turned Ishan's cutscenes into captioned scenes with hold-to-skip ([`TrailerCutscenes.cs`](Assets/Editor/TrailerCutscenes.cs)).
 - **Gameplay video:** I shot and edited a large part of the M3 video. I structured it as five chapters following the Odyssey, set up custom cameras for staged cinematic shots, captured them in 4K, and cut them together with real gameplay clips.
 - **Evaluation:** I wrote the techniques, timeline and responsibilities in the Evaluation Plan. I ran think-aloud sessions T4 and T5, wrote the Evaluation Report, and fixed the two House issues it found.
-- **Project management:** I set up the repo, created and assigned our Linear tickets, merged 29 of 31 PRs, kept the GDD and References up to date, and made the Gradescope submissions.
+- **Project management:** I set up the repo, created and assigned our Linear tickets, reviewed and merged most PRs and handled branch management, kept the GDD and References up to date, and made the Gradescope submissions.
 
 ## References and External Resources
 
