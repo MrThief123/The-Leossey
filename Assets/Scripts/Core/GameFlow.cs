@@ -209,11 +209,12 @@ public class GameFlow : MonoBehaviour
     // untouched; episode owners can pass one when they want the died screen to
     // say what happened ("A passenger grabbed you"), and it reads sensibly
     // without.
-    public void RestartEpisode(string reason = null)
+    public void RestartEpisode(string reason = null, string headline = "CAUGHT")
     {
         if (this.failing) return;
         this.failing = true;
         this.failReason = reason;
+        this.failHeadline = headline;
 
         // The died screen freezes time the moment it starts, so Leo's fall
         // has to play out first or nobody would ever see it.
@@ -232,10 +233,11 @@ public class GameFlow : MonoBehaviour
     [SerializeField] private float deathBeat = 1.0f;
 
     private string failReason;
+    private string failHeadline;
 
     private void ShowDiedScreen()
     {
-        DiedScreen.Play(this.failReason, Reload);
+        DiedScreen.Play(this.failReason, this.failHeadline, Reload);
     }
 
     private void Reload()

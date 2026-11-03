@@ -37,10 +37,10 @@ public class DiedScreen : MonoBehaviour
     // Episodes never call this directly -- GameFlow.RestartEpisode does, so
     // every fail in the game routes through the same screen whether the owner
     // remembered about it or not.
-    public static void Play(string reason, System.Action then)
+    public static void Play(string reason, string headline, System.Action then)
     {
         if (current == null) current = Build();
-        current.StartCoroutine(current.Run(reason, then));
+        current.StartCoroutine(current.Run(reason, headline, then));
     }
 
     private static DiedScreen Build()
@@ -118,9 +118,9 @@ public class DiedScreen : MonoBehaviour
         return label;
     }
 
-    private IEnumerator Run(string reason, System.Action then)
+    private IEnumerator Run(string reason, string title, System.Action then)
     {
-        this.headline.text = "CAUGHT";
+        this.headline.text = title;
         this.headline.color = HUD.Accent;
 
         this.subline.text = string.IsNullOrEmpty(reason)
