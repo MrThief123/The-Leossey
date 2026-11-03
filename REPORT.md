@@ -390,7 +390,7 @@ We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
 
 ## Shaders and Special Effects
 
-The game uses two custom Cg/HLSL shaders and one custom particle system. Both shaders were first written for Project 1. Their code is unchanged, but in Project 2 they now run in the final episodes during normal play rather than only in test scenes. The drone shader is used on every enemy in Episode 4. The billboard shader is used on the train in Episode 2, and its material was retuned for EVA in Episode 3. The particle system is new for Project 2.
+The game uses two custom Cg/HLSL shaders and one custom particle system. Both shaders were first written for Project 1. In Project 2, each was extended to react to Leo: the drones glow on the side facing him as they close in, and the train billboards turn red and watch him as they pass his carriage. Both now run in the final episodes during normal play rather than only in test scenes. The drone shader is used on every enemy in Episode 4. The billboard shader is used on the train in Episode 2, and its material was retuned for EVA in Episode 3. The particle system is new for Project 2.
 
 All GIFs below were recorded from the game camera during play, without the HUD.
 
@@ -404,18 +404,19 @@ The shader makes the drone ripple, creating the visual effect of the outer layer
 
 - **Vertex stage.** Each vertex is moved along its normal, by a sum of three sine waves. Each wave moves in a unique (`WAVE_DIR_0/1/2`) and the directions are chosen so they aren't parallel, meaning the ripples cross each other rather than lining up. Each wave doubles the frequency and halves the amplitude, and each scrolls at a different speed (×1, ×1.6, ×2.3), chosen to be not normal e.g. 1x, 2x, 3x, so the pattern never loops in an obvious way. Pushing along the normal keeps the hull closed. Pushing along a fixed axis would split it at the seams. The vertex stage also passes the gradient of the waves (the derivative of each sine) and the total displacement to the fragment stage.
 - **Fragment stage.** Moving the vertices does not change the mesh normals, so the lighting would still look flat, like an undeformed hull. To fix this, we make the fragment stage removes the part of the wave gradient that lies along the normal and tilts the normal by the rest. The tilt is clamped to `_MaxTilt` by length (not per component), so high frequencies can't flip a normal inside out. The displacement height also tints the albedo from `_BaseColour` towards a copper `_CrestColour`, so the crests read as stretched, hot metal. Lighting is Blinn-Phong (ambient + diffuse + specular) from the main directional light.
+- **Threat glow (Project 2).** `Drone.cs` sends two values every frame: `_Threat`, which goes from 0 at 5 m from Leo up to 1 at the 1 m catch radius, and `_TargetDir`, the direction from the drone to Leo. The vertex stage multiplies the wave amplitude by `1 + _Threat * _ThreatSwell`, so the hull swells as the drone closes in. Only the amplitude changes, not the speed: the wave phase is `speed * time`, so changing the speed would make the ripples jump. In the fragment stage, `pow(saturate(dot(N, _TargetDir)), _HeatPower)` picks out the side of the hull facing Leo. It uses the corrected normal, so the glow follows the ripples. The glow is stronger on the crests, pulses with a sine (offset by `_Phase`, so drones don't pulse together), and is scaled by `_Threat`. It is added after the lighting as emission, so it still shows when that side of the drone is in shadow.
 
-If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend it's normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
+If we did not use a custom shader, we would have to rewrite every vertex of the drone per frame, and reupload the mesh. Even then, the Standard shader wouldn't be able to bend its normals to match. By using a custom shader on the GPU, each drone only needs a few sines per vertex.
 
 #### How it is used in the game
 
-In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
+In Episode 4, the drones play the suitors of the Odyssey, the final fight Leo faces, and are enemies Leo has to punch. The drones spawn in 3 waves after the player walks through the gate, and the wave effect is what makes them look like alive and futuristic. In testing, T2 and T5 both went over the House restart limit, and nothing showed the punch range or timing (issue 5, GRA-99). With the threat glow, the drone about to catch Leo is the one that swells and glows red on the side facing him, so the player can see which drone to punch first. After killing a drone, the drone shatters into the particle effect below; its copper debris matches the copper crests.
 
 | Episode 4 during play (drone waves arriving) | Follow camera on a single drone until it is punched |
 | --- | --- |
 | ![Drone waves in Episode 4](Images/shader-ep4-drone-gameplay.gif) | ![Close-up of the drone deformation](Images/shader-ep4-drone-closeup.gif) |
 
-The close-up shows the deformation changing over time. The ripples cross the hull in three directions, the copper tint follows the crests, and the specular highlight bends with the ripples because of the normal correction.
+The close-up shows the deformation changing over time. The ripples cross the hull in three directions, the copper tint follows the crests, and the specular highlight bends with the ripples because of the normal correction. As the drone flies in towards Leo, its hull swells and the side facing him glows red and pulses, until it is punched and shatters. In the gameplay GIF, the drones closest to Leo are the ones glowing.
 
 #### Setup
 
@@ -430,6 +431,11 @@ The close-up shows the deformation changing over time. The ripples cross the hul
   | `_BaseColour` / `_CrestColour` | grey-blue (0.42, 0.44, 0.48) / copper (0.62, 0.44, 0.34) | Cold machine colour in the troughs, warm stretched metal on the crests |
   | `_AmbientColour` | (0.35, 0.37, 0.42) | `UNITY_LIGHTMODEL_AMBIENT` comes out black with Skybox ambient, so ambient is set on the material instead |
   | `_Ka`, `_Kd`, `_Ks`, `_SpecN` | 1, 1, 1, 40 | Standard Blinn-Phong weights from workshop 5 |
+  | `_HeatColour` | HDR red (2, 0.15, 0.05) | Above 1 so it reads as hot against the copper crests and the warm street lighting; at 1 it was lost |
+  | `_HeatPower` | 1.5 | A wide glow that covers about half the hull, visible from the top-down camera |
+  | `_PulseRate` | 8 | A fast pulse that reads as a warning |
+  | `_ThreatSwell` | 1 | Ripples double in height at full threat, without the hull losing its shape |
+- **Uniforms set from C#: `_Threat` and `_TargetDir`.** `UpdateThreat` in [`Assets/Scripts/House/Drone.cs`](Assets/Scripts/House/Drone.cs) runs every frame. It works out the threat from the distance to Leo's chest (`alertRange` 5 m down to `killRadius` 1 m), and sends it with the direction to Leo through the same `MaterialPropertyBlock` as `_Phase`. It calls `GetPropertyBlock` first, so it doesn't wipe the phase. Both are hidden in the material inspector, as only the script sets them.
 - **Uniform set from C#: `_Phase`.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
 - **Spawning.** [`Assets/Scripts/House/DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs) loads the prefab from `Resources` and spawns waves of 3, 5 and 10 drones around the gate once Leo walks through it.
 
@@ -437,6 +443,7 @@ The close-up shows the deformation changing over time. The ripples cross the hul
 
 - The shader only uses the main directional light (`ForwardBase`). There is no additional-light pass.
 - Shadows come from the `Fallback "Diffuse"` shadow caster, which uses the undeformed mesh, so the shadow doesn't ripple. From the top-down camera, this is hard to notice.
+- The threat only uses distance, not line of sight, so a drone behind a car still glows.
 
 #### External resources
 
@@ -455,15 +462,16 @@ The shader draws a see-through, glitching hologram without any texture. Everythi
 - **Refresh sweep.** A bright band travels up the panel on its own cycle, like a projector redrawing.
 - **Rim and border.** A fresnel rim, `1 - |N·V|`, makes edges turning away from the camera glow. The `abs` is needed because the shader is two-sided (`Cull Off`), so back faces arrive with flipped normals. Seen head-on, the rim is almost zero, so a border drawn from the UVs keeps the frame visible.
 - **Glitch.** The shader divides time into ticks. On about 20% of ticks (`step(0.80, Hash(tick))`), a glitch fires. The vertex stage shoves the whole panel sideways in object space, and the fragment stage tears horizontal bands sideways by different amounts. A flicker term dims the whole panel slightly at random.
+- **Watching Leo (Project 2).** `TrainEpisode.cs` sets a global `_WatchTarget` to Leo's position every frame. In the vertex stage, each panel takes its centre from the model matrix, and works out `watch`: 1 when the panel is level with Leo along the track, fading to 0 over `_WatchRange` either side. It also turns the direction to Leo into the panel's own axes, so its x and y line up with the UVs. In the fragment stage, the ad rows fade into an eye while `watch` rises: a ring for the iris and a filled disc for the pupil, which is pushed towards Leo. The UVs are scaled by the panel's width over its height first, so the eye stays round. The tint and edge glow fade from cyan to `_AlertColour` red at the same time. The eye is drawn after the glitch tear, so it glitches like the ads do.
 - **Transparency.** Alpha follows brightness, so the gaps between scanlines and rows are mostly clear and the city shows through. The pass uses `Blend SrcAlpha OneMinusSrcAlpha` and `ZWrite Off`, so near panels don't cut holes in far ones.
 
 None of this is possible with the Standard shader. Faking it in C# would need a render texture per panel redrawn every frame. Here it is roughly 30 lines of fragment code and no texture memory, which also helps with the 250 MB build limit.
 
 #### How it is used in the game
 
-- **Episode 2 (train).** The train tracks have 30 billboards on either side that fly past to simulate a train moving, visible outside the carriage windows. If we didn't have them, the view would be empty, and the train would feel stationary, not moving. They glitch out of sync, making the skyline feel alive.
+- **Episode 2 (train).** The train tracks have 30 billboards on either side that fly past to simulate a train moving, visible outside the carriage windows. If we didn't have them, the view would be empty, and the train would feel stationary, not moving. They glitch out of sync, making the skyline feel alive. As each panel passes Leo's carriage, it drops its ad, turns red and shows an eye that follows him, then goes back to its ad once it has passed.
 - **Episode 3 (casino).** The casino host is EVA, a hologram. We use the same shader, layered over her body and clothes as a second material, so that EVA can glow at the edges and seem like a hologram, showing to the player she's not a normal human.
-  | Episode 2 from the carriage during play | Close-up of one panel (content rows, scanlines, sweep, glitch) |
+  | Episode 2 from the carriage during play (panels level with Leo turn red) | Close-up of one panel as it passes Leo (ad, eye, then ad again) |
   | --- | --- |
   | ![Billboards passing the train](Images/shader-ep2-billboards-gameplay.gif) | ![Close-up of a billboard](Images/shader-ep2-billboard-closeup.gif) |
 
@@ -480,13 +488,20 @@ None of this is possible with the Standard shader. Faking it in C# would need a 
   | `_ScanDensity`, `_ScanStrength` | 140, 0.55 | Clear scanlines without hiding the content |
   | `_GlitchRate`, `_GlitchTear`, `_GlitchPush` | 4, 0.09, 0.06 | Glitches roughly once per second per panel |
   | `_FresnelStrength`, `_BorderStrength` | 1, 1.2 | The frame is visible even when the panel faces the camera |
-- **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
+  | `_WatchAmount` | 1 | Turns watching on. It is 0 by default, so other materials using the shader ignore Leo |
+  | `_WatchRange` | 12 | About half a carriage either side of Leo (doors are 22 m apart), so only the panels next to him watch |
+  | `_AlertColour` | red (1, 0.2, 0.25) | Reads as a warning against the cyan of everything else in the episode |
+  | `_EyeSize` | 0.3 | The iris fills most of the panel's height |
+- **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. `_WatchAmount` is left at 0, so EVA is not affected by the Project 2 extension. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
 - **Uniform set from C#: `_Phase`.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
+- **Global uniform set from C#: `_WatchTarget`.** [`Assets/Scripts/Train/TrainEpisode.cs`](Assets/Scripts/Train/TrainEpisode.cs) calls `Shader.SetGlobalVector` with Leo's position every frame. A global means the 30 panels need no reference to Leo. `_WatchTarget` is declared as a uniform but not in `Properties`, because a material's own value would override the global.
 
 #### Limitations
 
 - Because it uses `ZWrite Off`, overlapping transparent panels aren't sorted per pixel. Panels are sorted per object, which is fine with flat billboards spaced out along a row.
 - On EVA, cyan on her ivory outfit is low-contrast, so the effect is strongest on her outline and darker parts.
+- Watching only compares positions along the track (z), which works because the train runs straight. A curved track would need the full distance.
+- Globals stay set after a scene changes, so `_WatchTarget` still holds Leo's last train position in later episodes. This is harmless because only the train material has `_WatchAmount` above 0.
 
 #### External resources
 
@@ -607,7 +622,7 @@ Eval report section: made the observational Google Form and Excel template for t
 ### Skanda Ramanan
 
 - **Episode 4 (House):** I took my Project 1 prototype to the shipped level. Leo walks down the street, fights three waves of drones, and the front door opens to his reunion with Pen. I also did the episode's art, lighting and sound ([`DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs), [`Drone.cs`](Assets/Scripts/House/Drone.cs)).
-- **Shader and particles:** I wrote the drone deformation shader, which makes each drone's hull ripple ([`DroneShader.shader`](Assets/Shaders/DroneShader.shader)), and the shatter burst when Leo punches a drone ([`DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)). I also wrote both of their report sections and recorded their GIFs.
+- **Shader and particles:** I wrote the drone deformation shader, which makes each drone's hull ripple ([`DroneShader.shader`](Assets/Shaders/DroneShader.shader)), and the shatter burst when Leo punches a drone ([`DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)). For Project 2, I extended the drone shader with a threat glow, so a drone swells and glows red on the side facing Leo as it closes in. I also wrote both of their report sections and recorded their GIFs.
 - **Leo:** I wrote the player controller and camera ([`PlayerController.cs`](Assets/Scripts/PlayerController.cs)), and rigged and animated Leo's model ([`Leo.controller`](Assets/Prefabs/Leo.controller)).
 - **Audio:** I set up the mixer and volume sliders, music for every scene that crossfades on scene change, and footsteps ([`MusicPlayer.cs`](Assets/Scripts/Core/MusicPlayer.cs), [`VolumeControl.cs`](Assets/Scripts/Core/VolumeControl.cs)).
 - **Story and UI:** I made the story cards, chapter intros and controls card ([`StoryCard.cs`](Assets/Scripts/Core/StoryCard.cs)). Later I turned Ishan's cutscenes into captioned scenes with hold-to-skip ([`TrailerCutscenes.cs`](Assets/Editor/TrailerCutscenes.cs)).

@@ -3,6 +3,7 @@
 // Transparency and blending adapted from workshop 6:
 // https://github.com/feit-comp30019/workshop-6
 // GRA-45: procedural hologram surface (theme 2)
+// P2 extension: panels watch Leo (_WatchTarget from TrainEpisode).
 
 //UNITY_SHADER_NO_UPGRADE
 
@@ -46,6 +47,13 @@ Shader "COMP30019/HolographicBillboard"
 		_GlitchBands ("Glitch band count", Range(1.0, 60.0)) = 18.0
 		_GlitchTear ("Glitch tear (fragment)", Range(0.0, 0.5)) = 0.09
 		_GlitchPush ("Glitch push (vertex)", Range(0.0, 0.5)) = 0.06
+
+		[Header(Watching Leo (P2))]
+		// 0 by default, so EVA and the test materials ignore _WatchTarget
+		_WatchAmount ("Watch amount", Range(0.0, 1.0)) = 0.0
+		_WatchRange ("Watch range along track (m)", Range(1.0, 40.0)) = 12.0
+		_AlertColour ("Alert colour", Color) = (1.0, 0.2, 0.25, 1.0)
+		_EyeSize ("Eye size", Range(0.05, 0.5)) = 0.3
 
 		// per-billboard offset, set by Billboard. Panels share one material,
 		// so without it they all show the same ad and glitch on the same frame
@@ -110,6 +118,13 @@ Shader "COMP30019/HolographicBillboard"
 			uniform float _GlitchPush;
 			uniform float _Phase;
 
+			uniform float _WatchAmount;
+			uniform float _WatchRange;
+			uniform float4 _AlertColour;
+			uniform float _EyeSize;
+
+			uniform float4 _WatchTarget;
+
 			static const float PI = 3.14159265;
 
 			struct vertIn
@@ -126,10 +141,11 @@ Shader "COMP30019/HolographicBillboard"
 				float3 worldNormal : TEXCOORD1;
 				float3 worldVertex : TEXCOORD2;
 				float glitch : TEXCOORD3; // this frame's glitch strength
+				float watch : TEXCOORD4; // 0 = showing the ad, 1 = watching Leo
+				float2 look : TEXCOORD5; // which way Leo is, in the panel's x/y
 			};
 
-			// pseudo-random in [0, 1), so every pixel hashing the same band
-			// agrees without talking to its neighbours
+			// random between [0, 1), so every pixel hashing the same band agrees
 			float Hash(float n)
 			{
 				return frac(sin(n * 12.9898) * 43758.5453);
@@ -165,6 +181,15 @@ Shader "COMP30019/HolographicBillboard"
 				o.worldVertex = mul(unity_ObjectToWorld, float4(displaced, 1.0)).xyz;
 				o.glitch = glitch;
 
+				// watch Leo: full when the panel is level with him along the
+				// track (z), fading out over _WatchRange either side
+				float3 centre = unity_ObjectToWorld._m03_m13_m23;
+				o.watch = (1.0 - saturate(abs(centre.z - _WatchTarget.z) / _WatchRange)) * _WatchAmount;
+
+				// direction to Leo in the panel's own axes, so x/y line up with UVs
+				float3 toLeo = mul((float3x3)unity_WorldToObject, _WatchTarget.xyz - centre);
+				o.look = normalize(toLeo).xy;
+
 				return o;
 			}
 
@@ -194,6 +219,16 @@ Shader "COMP30019/HolographicBillboard"
 				float bar = step(start, uv.x) * step(uv.x, start + barLength);
 				float content = present * gutter * bar;
 
+				// the ad gives way to an eye while the panel watches Leo. Scale
+				// x by the panel's aspect, or the eye stretches on wide panels
+				float aspect = length(unity_ObjectToWorld._m00_m10_m20) / length(unity_ObjectToWorld._m01_m11_m21);
+				float2 p = (uv - 0.5) * float2(aspect, 1.0);
+				float iris = smoothstep(0.03, 0.0, abs(length(p) - _EyeSize));
+				float2 pupilCentre = i.look * _EyeSize * 0.45;
+				float pupil = smoothstep(_EyeSize * 0.4, _EyeSize * 0.35, length(p - pupilCentre));
+				float eye = max(iris, pupil);
+				content = lerp(content, eye, i.watch);
+
 				// frac gives a repeating sawtooth, sin(PI * saw) rounds each
 				// tooth into a band, the exponent tightens it
 				float saw = frac(uv.y * _ScanDensity + time * _ScanSpeed);
@@ -221,8 +256,12 @@ Shader "COMP30019/HolographicBillboard"
 				float body = 0.18 + _ContentStrength * content;
 				float luminance = (body + sweep) * scan * flicker;
 
-				float3 colour = _TintColour.rgb * luminance * _Brightness;
-				colour += _GlowColour.rgb * (rim + border) * flicker;
+				// cyan advert -> red alert while watching
+				float3 tint = lerp(_TintColour.rgb, _AlertColour.rgb, i.watch);
+				float3 glowColour = lerp(_GlowColour.rgb, _AlertColour.rgb, i.watch);
+
+				float3 colour = tint * luminance * _Brightness;
+				colour += glowColour * (rim + border) * flicker;
 
 				float alpha = saturate(luminance * 0.9 + rim + border) * _Opacity;
 

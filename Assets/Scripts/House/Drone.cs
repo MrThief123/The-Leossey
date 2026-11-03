@@ -47,12 +47,26 @@ public class Drone : MonoBehaviour, IInteractable
     [SerializeField] private Transform[] rotors;
     [SerializeField] private float rotorSpeed = 1080.0f;
 
+    [Header("Threat glow")]
+    // How far away the hull starts to heat up in DroneShader. It is fully hot
+    // at killRadius, so the player can see which drone is about to catch them
+    // (T2 and T5 were caught without warning, GRA-99).
+    [SerializeField] private float alertRange = 5.0f;
+
     // Fired when punched, so DroneWaves knows when a wave is clear.
     public event Action<Drone> Punched;
+
+    // Hash the property names once instead of on every call.
+    private static readonly int ThreatId = Shader.PropertyToID("_Threat");
+    private static readonly int TargetDirId = Shader.PropertyToID("_TargetDir");
 
     private Transform leo;
     private GameFlow flow;
     private NavMeshAgent agent;
+
+    // The hull renderer (the one with DronePhase) and its property block.
+    private MeshRenderer body;
+    private MaterialPropertyBlock block;
 
     public string Prompt => this.prompt;
 
@@ -77,6 +91,10 @@ public class Drone : MonoBehaviour, IInteractable
         }
 
         this.flow = FindFirstObjectByType<GameFlow>();
+
+        var phase = GetComponentInChildren<DronePhase>();
+        if (phase != null) this.body = phase.GetComponent<MeshRenderer>();
+        this.block = new MaterialPropertyBlock();
     }
 
     private void Update()
@@ -97,6 +115,10 @@ public class Drone : MonoBehaviour, IInteractable
         // routing round cover and other drones.
         this.agent.SetDestination(this.leo.position);
 
+        // Leo's transform sits at his feet, so compare against his centre.
+        var centre = this.leo.position + Vector3.up;
+        UpdateThreat(centre);
+
         // Still flying down, so it can't catch Leo yet.
         if (this.agent.baseOffset > this.hoverHeight)
         {
@@ -104,13 +126,27 @@ public class Drone : MonoBehaviour, IInteractable
             return;
         }
 
-        // Leo's transform sits at his feet, so compare against his centre.
-        var centre = this.leo.position + Vector3.up;
         if ((transform.position - centre).sqrMagnitude > this.killRadius * this.killRadius) return;
 
         // This is a fail, not a kill, so don't let DroneWaves count it.
         this.Punched = null;
         if (this.flow != null) this.flow.RestartEpisode("A drone caught you.");
+    }
+
+    // Tells DroneShader how close Leo is (0 = out of range, 1 = about to catch
+    // him) and which way he is, so the side facing him heats up.
+    private void UpdateThreat(Vector3 centre)
+    {
+        if (this.body == null) return;
+
+        var toLeo = centre - transform.position;
+        var threat = 1.0f - Mathf.Clamp01((toLeo.magnitude - this.killRadius) / (this.alertRange - this.killRadius));
+
+        // Read first, so DronePhase's _Phase isn't wiped.
+        this.body.GetPropertyBlock(this.block);
+        this.block.SetFloat(ThreatId, threat);
+        this.block.SetVector(TargetDirId, toLeo.normalized);
+        this.body.SetPropertyBlock(this.block);
     }
 
     // Called by PlayerController on the interact press.

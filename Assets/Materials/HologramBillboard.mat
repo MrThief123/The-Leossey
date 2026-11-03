@@ -32,6 +32,7 @@ Material:
     - _ContentRows: 14
     - _ContentScroll: 0.35
     - _ContentStrength: 0.8
+    - _EyeSize: 0.3
     - _FlickerAmount: 0.18
     - _FlickerSpeed: 22
     - _FresnelPower: 2.2
@@ -41,6 +42,7 @@ Material:
     - _GlitchRate: 4
     - _GlitchTear: 0.09
     - _Opacity: 0.85
+    - _Phase: 0
     - _ScanDensity: 140
     - _ScanSharpness: 1.6
     - _ScanSpeed: -1.5
@@ -48,7 +50,10 @@ Material:
     - _SweepSpeed: 0.45
     - _SweepStrength: 1.1
     - _SweepWidth: 0.12
+    - _WatchAmount: 1
+    - _WatchRange: 12
     m_Colors:
+    - _AlertColour: {r: 1, g: 0.19999996, b: 0.24999997, a: 1}
     - _GlowColour: {r: 0.75, g: 1, b: 1, a: 1}
     - _TintColour: {r: 0.24699995, g: 0.878, b: 0.91, a: 1}
   m_BuildTextureStacks: []
