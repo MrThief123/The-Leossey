@@ -586,8 +586,7 @@ screen, plus the five Episode 2 sound effects, which I synthesised rather than
 sourced.
 
 **Evaluation.** I wrote the Participants and Recruitment subsections of the
-plan, and ran recruitment, allocation, consent and scheduling, and produced
-the T4 session log.
+plan, and ran recruitment, allocation, consent and scheduling.
 
 **Fixes from the evaluation.** Passengers were grabbing Leo from outside their
 visible reach, so I cut the grab radius to 1.05 m and lengthened the warning.
