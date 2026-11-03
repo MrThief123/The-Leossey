@@ -222,14 +222,15 @@ Everyone reads the plan, calibrates the protocol and runs at least one T session
 
 ## Evaluation Report
 
-We ran the plan above with 10 participants: five think-aloud sessions (T1–T5) and five silent-play GUESS-18 responses (Q1–Q5). Raw data is in [`Evaluation Results/`](Evaluation%20Results/): the [think-aloud logs](Evaluation%20Results/The_Leossey_Think_Aloud_T1-T5%20%281%29.xlsx) and the [GUESS-18 and supplement responses](Evaluation%20Results/The%20Leossey%20—%20GUESS-18%20+%20Diagnostic%20Supplement%20%28Responses%29.xlsx). Everything needed to follow the results is reproduced below.
+We ran the plan above with 10 participants: five think-aloud sessions (T1–T5) and five silent-play GUESS-18 responses (Q1–Q5). Raw data is in [`Evaluation Results/`](Evaluation%20Results/): the [think-aloud logs](Evaluation%20Results/The_Leossey_Think_Aloud_T1-T5.xlsx) and the [GUESS-18 and supplement responses](Evaluation%20Results/The%20Leossey%20—%20GUESS-18%20+%20Diagnostic%20Supplement%20%28Responses%29.xlsx). Everything needed to follow the results is reproduced below.
 
 **Key findings**
 
 - Players liked the game. The median GUESS-18 total was 54.5 out of 63, and 4/5 Q called the ending satisfying.
 - No T participant finished without help. Four of the five think-aloud runs needed a logged hint or skip, and T3's run was also recorded as assisted.
 - The median think-aloud run took 17:05, which misses our 15-minute benchmark. Most of the extra time came from four problems: falling off the Transit platform, passenger grabs on the Train, the Casino slot machine, and House combat.
-- Story delivery was the weakest part. Two T participants skipped or misread the story cards. In the Q group, 0/5 recalled all three story beats.
+- Story delivery was the weakest part. All five T participants had trouble with it: T3 and T5 skipped the story cards, T1 and T2 found them hard to follow, and T4 said EVA was never introduced. In the Q group, 0/5 recalled all three story beats.
+- After the fixes below, two external participants and the team replayed the updated build informally. This was a check that the fixes worked, not a second survey (see [Checking the fixes](#checking-the-fixes)).
 
 ### Method as run
 
@@ -292,6 +293,21 @@ The median full run was **17:05** (range 14:50–22:15), against a benchmark of 
 
 **What worked.** Participants praised the music and sound (T1, T2, T4). T1 liked the look of the Train, and T2 liked Leo's slide. T3 understood the ending.
 
+**In their words.** A selection from the logs, quoted as the facilitators wrote them down:
+
+| Who | Where | What they said | Issue |
+| --- | ----- | -------------- | ----- |
+| T2 | Train | "I'm so confused. Wait do they hit me? It's a bit unclear the way they're moving." | 3 |
+| T3 | Office | Found the fourth spear piece "tucked way out of the way". | 7 |
+| T3 | Casino slots | The pattern "doesn't really make sense". | 4 |
+| T2 | Casino slots | "Slots watch section is not clear on what supposed to do." | 4 |
+| T5 | Opening | "I didn't read them" (the story cards). | 6 |
+| T2 | Opening | The opening's words "don't make sense". | 6 |
+| T5 | House | "Can't see anything." | 9 |
+| T2 | Transit | "Idk what the green dot is but I'm gonna assume it's a good thing." | 1 |
+| T2 | Casino | "This reminds me why I don't gamble." | – |
+| T1 | Title screen | The start scene "looks ugly". | – |
+
 ### GUESS-18 results (Q1–Q5)
 
 We scored the responses as planned. The boredom item is reverse-scored (8 − response), and each subscale is the mean of its two items. There were no N/A answers, so every subscale and total could be scored.
@@ -328,6 +344,22 @@ We scored the responses as planned. The boredom item is reverse-scored (8 − re
 | S9 Bugs                       | 0/5 reported a bug in S9, but Q4 criticised the train hitboxes under S0                                                                                  |
 | S10 Menus and prompts         | 0/5 had trouble                                                                                                                                 |
 | S11 Ending                    | 4/5 positive ("satisfying. well set up", "emotionally satisfying"). Q2 left it blank.                                                              |
+
+### Results against the goals
+
+Each goal from the plan, scored against the evidence it named. "Met" needs both groups to support it; "Partly" means one group or one part of the goal fell short.
+
+| #   | Goal | Result | Evidence | Issues |
+| --- | ---- | ------ | -------- | ------ |
+| G1  | Learn controls and episode objectives without help | **Not met** | 0/5 T finished without help (four logged hints or a skip, and T3 recorded as assisted). In S4, Q worked out casino order 5/5, punch 5/5 and the train door 4/5, but the spear throw only 3/5. | 3, 4, 5, 7 |
+| G2  | Understand failures and what to change on retry | **Partly** | 3/5 Q said failures were clear (S5); Q4 was ambiguous and Q2 blank. 5/5 T were grabbed on the Train from outside the passenger's visible reach, so those failures did not explain themselves. | 3, 5 |
+| G3  | Fair difficulty and pacing | **Partly** | Q rated most episodes "about right" (S6), and 4/5 estimated 10–15 minutes (S7). T missed the benchmarks: median 17:05 against 15:00, and only Office met the 4/5 per-episode target. | 1, 3, 4, 5 |
+| G4  | Understand the story, Odyssey link and mood | **Not met** | 0/5 Q recalled all three story beats and only 1/5 described the journey home (S8). 4/5 Q named the Odyssey, but all five already knew it well. 5/5 T had trouble with the story. | 6 |
+| G5  | Stable WebGL build | **Partly** | All ten participants loaded and played the build, and 0/5 Q reported a bug in S9. In T, the Transit fall (3/5), the door pin (1/5) and the magenta artifacts (2/5) were real defects. | 1, 2, 8 |
+| G6  | Navigate menus and understand objective/Interact prompts | **Partly** | 0/5 Q had trouble with menus or prompts (S10). In T, the House had no punch prompt (2/5) and the train timer went unnoticed (1/5 T, 1/5 Q). | 5, 10 |
+| G7  | Clear and satisfying reunion ending | **Met** | 4/5 Q described the ending positively (S11), and T3 said it was clear that Leo had been trying to get home. | – |
+
+G1 and G4 were the two clear failures. They drove the largest changes: hold-to-skip captioned cutscenes for the story, and on-screen prompts for each mechanic.
 
 ### Issues identified
 
@@ -381,13 +413,16 @@ We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
 - Music could be more exciting (T4)
 - Being able to shoot in the House (T2). Punching is the core mechanic of Episode 4 in the GDD.
 
+### Checking the fixes
+
+Once the fixes were merged, two external participants and the four of us played the updated build from title screen to ending. This round was informal. Participants were not surveyed again, and we did not record timings, restarts or a think-aloud log, so it produces no scores. Its purpose was to confirm that each fix in the table above works in the browser build and doesn't break anything around it, not to measure whether the game improved.
+
 ### Limitations
 
 - **Small sample.** There were five participants per method, recruited by convenience, so all results are descriptive.
 - **Odyssey familiarity.** Every Q participant was aged 18–21 and said they knew the Odyssey well, so their 4/5 Odyssey recognition says little about whether the game itself makes the link clear.
 - **Timing records.** For T3, the segment times add up to 16:10, but the total recorded is 17:05. T5's Transit time is the same as their Office time (2:37); Sean queried this in GRA-98 and it has not been confirmed. T3 is marked "assisted" without a logged hint.
-- **Late schedule.** Sessions ran a week later than planned, which left about four days between the last session and code freeze. We had to prioritise Blockers and could not retest the fixes with new participants.
-- **Build changes.** Testing used build `28e2bd7`, which told the story with text cards. Later builds added cutscenes (`5408bb2`, 26 Oct) and then replaced the cards with captioned cutscenes (`c9f9076`, `dbfe860` and `d90746f`), so the story findings describe the card version, and the new cutscenes have not been tested with participants.
+- **Build changes.** Testing used build `28e2bd7`, which told the story with text cards. Later builds added cutscenes (`5408bb2`, 26 Oct) and then replaced the cards with captioned cutscenes (`c9f9076`, `dbfe860` and `d90746f`), so the story findings describe the card version. The new cutscenes were only seen in the informal check, so we have no formal evidence that they fixed the story problems in issue 6.
 
 ## Shaders and Special Effects
 
@@ -553,7 +588,7 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 ### Ishan
 
 - **Episode 1 (Office):** I developed the first level from my Project 1 prototype to the shipped version. Leo wakes up in a dark office, collects four spear pieces and avoids the sweeping security camera, then escapes through to a train station platform. I built the office and train station layout, and added the level's sound effects ([`Ep1_Office.unity`](Assets/Scenes/Ep1_Office.unity)).
-- **Flashlight shader and effects:** I wrote the flashlight shader, which lights up a cone in the dark environment so that Leo can only see what he points the torch at ([`FlashLightLighting.shader`](Assets/Shaders/FlashLightLighting.shader), [`FlashlightLens.shader`](Assets/Shaders/FlashlightLens.shader)). I also set up the flashlight model and its effects, including the flicker ([`FlashlightFlicker.cs`](Assets/Scripts/FlashlightFlicker.cs)).
+- **Flashlight shader and effects:** I wrote the flashlight lens shader, which makes the torch's lens glow as the visible source of the beam ([`FlashlightLens.shader`](Assets/Shaders/FlashlightLens.shader)). The beam itself is a Unity spot light. An earlier cone-lighting shader ([`FlashLightLighting.shader`](Assets/Shaders/FlashLightLighting.shader)) is still in the project, but the shipped build doesn't use it. I also set up the flashlight model and its effects, including the flicker ([`FlashlightFlicker.cs`](Assets/Scripts/FlashlightFlicker.cs)).
 - **Mechanics:** I made the security camera mechanic. The camera sweeps side to side, restarts the episode if Leo is caught in its cone, and is destroyed by the spear ([`OfficeCyclops.cs`](Assets/Scripts/OfficeCyclops.cs)). I also made the door animations ([`SwingDoor.cs`](Assets/Scripts/SwingDoor.cs)).
 - **Title screen and scene flow:** I created the home and title screen, and linked every scene together so the game runs from title to ending. I also did general bug fixes and flow control ([`MenuCityscape.cs`](Assets/Scripts/Core/MenuCityscape.cs), [`GameFlow.cs`](Assets/Scripts/Core/GameFlow.cs)).
 - **Cutscenes and trailer:** I created the cutscenes that play between levels ([`IntroCutscene.cs`](Assets/Scripts/Core/IntroCutscene.cs)). I also built the animations and shots used in the gameplay trailer ([`TrailerChapters.cs`](Assets/Editor/TrailerChapters.cs)).
