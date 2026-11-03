@@ -24,16 +24,32 @@ public static class TrainPassengerTuning
     // more often, so more of them land as the player walks past.
     private const float Interval = 1.9f;
 
-    // Metres of reach. Bounded by the seats: with 0.45 m benches the aisle is
-    // 2.7 m, and a reach past ~1.3 leaves a gap beside the passenger narrower
-    // than Leo can walk through. Frequency does the work instead.
-    private const float Radius = 1.3f;
+    // Metres of reach. Was 1.3, which is wider than the passenger's arms
+    // look, so grabs landed from outside any visible reach -- the most
+    // reported problem in the think-aloud sessions (T2, T3, T4, T5 and Q4).
+    // 1.05 sits between the two: 0.9 was small enough that Leo could walk
+    // into a passenger without being taken. It also relaxes the
+    // aisle-sealing constraint in TrainPassengerDensity: a passenger at
+    // x = +/-0.85 now denies only sqrt(1.05^2 - 0.85^2) = 0.62 m of the centre
+    // line instead of 0.98 m, so the existing layout stays valid and simply
+    // becomes more passable. Frequency, not reach, carries the difficulty.
+    private const float Radius = 1.05f;
 
     // Seconds of each cycle that can actually catch.
     private const float Reach = 0.7f;
 
     // Seconds of standing in range before being caught regardless of cycle.
-    private const float Linger = 0.3f;
+    // This is the second way to be caught and the one with no telegraph: at
+    // 0.3 s a passenger standing upright on their phone could take Leo with
+    // about a quarter of a second of arms-out warning. 0.4 s widens that
+    // without letting Leo walk clean through someone: at 0.6 s he could brush
+    // past a passenger who was not mid-reach and never be caught at all.
+    private const float Linger = 0.4f;
+
+    // Extension at which PassengerReach starts the arms-out animation. Also
+    // serialized per passenger, so it needs the same sweep. Lowered from 0.15
+    // so the arms begin moving earlier in both the telegraph and the linger.
+    private const float ReachThreshold = 0.08f;
 
     [MenuItem("Tools/Leossey/Tune Ep2 Passenger Reach")]
     public static void Tune()
@@ -58,6 +74,13 @@ public static class TrainPassengerTuning
             serialised.FindProperty("reach").floatValue = Reach;
             serialised.FindProperty("linger").floatValue = Linger;
             serialised.ApplyModifiedProperties();
+
+            var reach = passenger.GetComponent<PassengerReach>();
+            if (reach == null) continue;
+
+            var reachSerialised = new SerializedObject(reach);
+            reachSerialised.FindProperty("threshold").floatValue = ReachThreshold;
+            reachSerialised.ApplyModifiedProperties();
         }
 
         // Phases were spread for the old interval; wrap them into the new one
@@ -69,7 +92,8 @@ public static class TrainPassengerTuning
             serialised.ApplyModifiedProperties();
         }
 
-        Debug.Log($"Tuned {passengers.Length} passengers: interval {Interval}s, radius {Radius}m. "
+        Debug.Log($"Tuned {passengers.Length} passengers: interval {Interval}s, radius {Radius}m, "
+                  + $"linger {Linger}s, reach threshold {ReachThreshold}. "
                   + "Save the scene to keep it.");
     }
 }
