@@ -31,6 +31,10 @@ public class IntroCutscene : MonoBehaviour
         public string scene;
         public string[] lines;
 
+        // The game's last shot holds its final frame (time stopped) for the
+        // title card to sit over, instead of fading to black.
+        public bool freezeAtEnd;
+
         public Shot(string scene, params string[] lines)
         {
             this.scene = scene;
@@ -136,7 +140,7 @@ public class IntroCutscene : MonoBehaviour
             "(a GPT model, $13.99 a month.)"),
         new Shot("Trailer_Blackout",
             "The voyage is over, but the chaos has only begun.",
-            "<b>You have broken Musk's Law, and ended the age of Silicon.</b>"),
+            "<b>You have broken Musk's Law, and ended the age of Silicon.</b>") { freezeAtEnd = true },
     };
 
     private static string Big(string text)
@@ -514,6 +518,18 @@ public class IntroCutscene : MonoBehaviour
 
             yield return null;
             t += Time.unscaledDeltaTime;
+        }
+
+        if (shot.freezeAtEnd)
+        {
+            // Jump to the final pose even if the shot was skipped, then stop
+            // time so the idle animations freeze too. ReturnToMainMenu puts
+            // timeScale back. The last caption has already faded out.
+            rig.time = rig.duration;
+            Time.timeScale = 0.0f;
+            this.captionGroup.alpha = 0.0f;
+            this.skipGroup.alpha = 0.0f;
+            yield break;
         }
 
         yield return Fade(1.0f);

@@ -137,6 +137,10 @@ public class GameFlow : MonoBehaviour
         StoryCard.Play(new[] { StoryCard.Controls }, () =>
         {
             Time.timeScale = 1.0f;
+
+            // Skipping from the pause menu left all audio paused, and cutscene
+            // scenes have no GameFlow to undo it, so the intro played silent.
+            AudioListener.pause = false;
             LoadEpisodeScene(sceneName);
         });
     }
@@ -193,10 +197,10 @@ public class GameFlow : MonoBehaviour
         if (this.finishing) return;
         this.finishing = true;
 
-        // The ending cutscene, then the title over black; the run finishes at
+        // The ending cutscene, then the title over its frozen last frame; the run finishes at
         // the menu once the player leaves it.
         IntroCutscene.PlaySequence(IntroCutscene.Ending,
-            () => StoryCard.Play(new[] { "<size=200%>THE LEOSSEY</size>" }, ReturnToMainMenu));
+            () => StoryCard.PlayTitle("THE LEOSSEY", ReturnToMainMenu));
     }
 
     // Set while the died screen is playing, so a second hazard landing during
