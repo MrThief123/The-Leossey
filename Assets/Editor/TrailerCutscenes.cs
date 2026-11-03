@@ -34,21 +34,21 @@ public static partial class TrailerSceneBuilder
         TrailerControl.Log("CUTSCENES OK");
     }
 
-    // The first shot of each chapter's intro starts that chapter's music, so
-    // the last chapter's song fades out as the cutscene begins and the new
-    // one carries straight on into the episode (MusicPlayer won't restart a
-    // song that's already playing). Copied from the episode's own SceneMusic,
-    // so changing a chapter's track only needs doing in one place. Ep4 has
-    // no track until the fight, so its intro fades to silence.
+    // The first shot of each chapter's intro sets the music for the cutscene.
+    // Chapters II-IV copy the opening's music settings from Trailer_Agamemnon
+    // but only loop The Odyssey's opening chords (cut before the guitar comes
+    // in), and the chapter's own song fades in when the episode loads. Chapter I's intro copies Ep1_Office's track instead, so the
+    // opening hands straight over to it (MusicPlayer won't restart a song
+    // that's already playing).
     [MenuItem("Trailer/Add Cutscene Music")]
     public static void AddCutsceneMusic()
     {
         string[,] pairs =
         {
             { "Ep1_Office", "Trailer_IntroOffice" },
-            { "Ep2_Train", "Trailer_Station" },
-            { "Ep3_Casino", "Trailer_TrainArrival" },
-            { "Ep4_House", "Trailer_IntroHouse" },
+            { "Trailer/Trailer_Agamemnon", "Trailer_Station" },
+            { "Trailer/Trailer_Agamemnon", "Trailer_TrainArrival" },
+            { "Trailer/Trailer_Agamemnon", "Trailer_IntroHouse" },
         };
 
         for (int i = 0; i < pairs.GetLength(0); i++)
@@ -64,6 +64,10 @@ public static partial class TrailerSceneBuilder
             Object track = from.FindProperty("track").objectReferenceValue;
             Object group = from.FindProperty("musicGroup").objectReferenceValue;
             float volume = from.FindProperty("volume").floatValue;
+            if (pairs[i, 0] == "Trailer/Trailer_Agamemnon")
+            {
+                track = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/Music/Cutscene_OdysseyChords.wav");
+            }
 
             var scene = EditorSceneManager.OpenScene(SceneDir + "/" + pairs[i, 1] + ".unity");
             var music = Object.FindFirstObjectByType<SceneMusic>();
@@ -619,14 +623,25 @@ public static partial class TrailerSceneBuilder
 
     // ------------------------------------------------- Ending: the blackout
 
+    // Rebuilds just this shot, so the other cutscene scenes aren't touched.
+    [MenuItem("Trailer/Build Blackout")]
+    public static void BuildBlackoutOnly()
+    {
+        BuildBlackout();
+        AssetDatabase.SaveAssets();
+        TrailerControl.Log("BLACKOUT OK");
+    }
+
     // Leo and Pen from behind, watching the city. District by district the
-    // lights go out; the drones lose power and drop. Cut to black.
+    // lights go out; the drones lose power and drop. Pen stays lit but
+    // glitches once the power dies. They reach for each other and hold hands, and
+    // the game freezes on the last frame under the title card
+    // (IntroCutscene.Ending), so there is no cut to black.
     private static void BuildBlackout()
     {
         Stage st = NewStage("Trailer_Blackout", new Color(0.06f, 0.05f, 0.09f), new Color(0.08f, 0.06f, 0.12f), 0.01f, new Color(0.05f, 0.04f, 0.09f));
         TrailerRig rig = st.rig;
-        rig.duration = 7.6f;
-        rig.blackoutAt = 7.45f;
+        rig.duration = 10.0f;
 
         Material roof = Mat("CS_Roof", new Color(0.05f, 0.05f, 0.06f), Color.black, 0.2f, 0.4f);
         Material block = Mat("C_Block", new Color(0.07f, 0.06f, 0.09f), Color.black, 0.1f, 0.3f);
@@ -665,8 +680,17 @@ public static partial class TrailerSceneBuilder
         GameObject leo = MakeLeo(new Vector3(-0.45f, 0, 2.0f), 0);
         ArmsDown(rig, leo);
         GameObject pen = MakePen(new Vector3(0.45f, 0, 2.0f), 0, 1.65f);
-        Renderer penBody = pen.GetComponentInChildren<Renderer>();
-        rig.glows.Add(new TrailerRig.Glow { renderer = penBody, t0 = 5.3f, t1 = 5.5f, a = new Color(0.15f, 0.6f, 0.9f), b = Color.black });
+
+        // Pen stays lit, but when the last district goes out her glow, head
+        // and body together, starts cutting in and out, and keeps doing it
+        // over the frozen last frame until the player moves on.
+        Color penGlow = new Color(0.15f, 0.6f, 0.9f);
+        foreach (Renderer part in pen.GetComponentsInChildren<Renderer>())
+        {
+            rig.glows.Add(new TrailerRig.Glow { renderer = part, t0 = 5.3f, t1 = 9999.0f, a = penGlow, b = penGlow, flickerFreq = 3.0f });
+        }
+
+        HoldHands(rig, leo, pen);
 
         Light moon = AddLight("Moon", LightType.Directional, new Color(0.4f, 0.5f, 0.9f), 0.35f, Vector3.zero, 0);
         moon.transform.rotation = Quaternion.Euler(25, 160, 0);
@@ -674,6 +698,13 @@ public static partial class TrailerSceneBuilder
         rim.transform.rotation = Quaternion.LookRotation(new Vector3(0, 1.3f, 2.0f) - rim.transform.position);
         rim.spotAngle = 50;
         rig.lights.Add(new TrailerRig.LightAnim { light = rim, t0 = 3.5f, t1 = 5.5f, intA = 4, intB = 0.4f });
+
+        // With the city dark, a soft moonlit rim from beyond the railing keeps
+        // the two of them readable as silhouettes in the last shot.
+        Light coupleRim = AddLight("CoupleRim", LightType.Spot, new Color(0.55f, 0.65f, 1.0f), 0, new Vector3(0, 3.2f, 5.5f), 12);
+        coupleRim.transform.rotation = Quaternion.LookRotation(new Vector3(0, 1.0f, 2.0f) - coupleRim.transform.position);
+        coupleRim.spotAngle = 45;
+        rig.lights.Add(new TrailerRig.LightAnim { light = coupleRim, t0 = 6.0f, t1 = 7.5f, intA = 0, intB = 2.5f });
 
         rig.shots.Add(new TrailerRig.CamShot
         {
@@ -688,7 +719,53 @@ public static partial class TrailerSceneBuilder
             lookA = new Vector3(0.6f, 2.2f, 14), lookB = new Vector3(0.6f, 1.6f, 14), fovA = 46, fovB = 44, ease = Ease.Linear,
         });
 
+        // Wide from behind as they take hands, slowly pushing in. The game
+        // freezes on this shot's last frame for the title card.
+        rig.shots.Add(new TrailerRig.CamShot
+        {
+            t0 = 6.0f, t1 = 10.0f,
+            posA = new Vector3(0.0f, 2.0f, -4.2f), posB = new Vector3(0.0f, 1.9f, -3.6f),
+            lookA = new Vector3(0, 1.2f, 12), lookB = new Vector3(0, 1.3f, 12), fovA = 40, fovB = 38, ease = Ease.Out,
+        });
+
         SaveStage(st);
+    }
+
+    // After the drones drop, Leo and Pen take a step in towards each other,
+    // reach for each other's hand, and lean their heads together. Both face
+    // +z with Leo on the left, so Leo uses his right arm and Pen the arm on
+    // Leo's side. The angles are the knobs to tune if the hands don't meet.
+    private static void HoldHands(TrailerRig rig, GameObject leo, GameObject pen)
+    {
+        // Pen is much shorter than Leo, so they meet halfway: Leo's hand comes
+        // down and in towards her, and she lifts her arm up to it.
+        Transform r = leo.transform;
+        Vector3 reach = (Vector3.down + r.right * 0.26f).normalized;
+        ArmPose(rig, Bone(r, "UpperArm.R"), Bone(r, "LowerArm.R"), Bone(r, "Wrist.R"), reach, reach, 6.4f, 7.6f);
+        Transform leoHead = Bone(r, "Head");
+        Phase(rig, leoHead, 7.4f, 8.4f, Quaternion.AngleAxis(-8, Vector3.forward) * leoHead.rotation);
+
+        // Pen's Kenney rig has one bone per arm and an idle animation. Start
+        // from the idle's first frame so the reach is measured from how her
+        // arms really hang. These poses don't hold before they start, so the
+        // idle keeps playing until then.
+        Animator anim = pen.GetComponentInChildren<Animator>();
+        anim.runtimeAnimatorController.animationClips[0].SampleAnimation(anim.gameObject, 0.0f);
+
+        Transform armL = Bone(pen.transform, "arm-left"), armR = Bone(pen.transform, "arm-right");
+        Transform arm = armL.position.x < armR.position.x ? armL : armR;
+        rig.poses.Add(new TrailerRig.Pose
+        {
+            bone = arm, t0 = 6.4f, t1 = 7.6f, hold = false,
+            rotA = arm.rotation, rotB = Quaternion.AngleAxis(-110, Vector3.forward) * arm.rotation,
+        });
+
+        Transform penHead = Bone(pen.transform, "head");
+        rig.poses.Add(new TrailerRig.Pose
+        {
+            bone = penHead, t0 = 7.4f, t1 = 8.4f, hold = false,
+            rotA = penHead.rotation, rotB = Quaternion.AngleAxis(10, Vector3.forward) * penHead.rotation,
+        });
     }
 
     // ------------------------------------------------------------- helpers

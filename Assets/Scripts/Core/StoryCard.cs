@@ -30,6 +30,10 @@ public class StoryCard : MonoBehaviour
     // accent from, so the colours are set here.
     private static readonly Color Paper = new Color(0.95f, 0.93f, 0.89f, 1.0f);
     private static readonly Color Dust = new Color(0.55f, 0.56f, 0.58f, 1.0f);
+    private static readonly Color Ink = new Color(0.035f, 0.035f, 0.045f, 1.0f);
+
+    // How dark the scrim is over the ending's frozen frame.
+    private const float OverSceneDim = 0.35f;
 
     private static StoryCard current;
 
@@ -37,7 +41,9 @@ public class StoryCard : MonoBehaviour
     public static bool IsPlaying => current != null && current.playing;
 
     private CanvasGroup group;
+    private Image scrim;
     private TMP_Text body;
+    private TMP_Text title;
     private TMP_Text prompt;
     private bool playing;
 
@@ -47,7 +53,16 @@ public class StoryCard : MonoBehaviour
 
         // A double click on Start must not queue the cards twice.
         if (current.playing) return;
-        current.StartCoroutine(current.Run(pages, then));
+        current.StartCoroutine(current.Run(pages, then, false));
+    }
+
+    // The game's title over the frozen last frame of the ending, which shows
+    // through a dimmed scrim. It goes fully black before `then` loads the menu.
+    public static void PlayTitle(string text, System.Action then)
+    {
+        if (current == null) current = Build();
+        if (current.playing) return;
+        current.StartCoroutine(current.Run(new[] { text }, then, true));
     }
 
     private static StoryCard Build()
@@ -73,7 +88,7 @@ public class StoryCard : MonoBehaviour
         // pressed through the cards.
         card.group.blocksRaycasts = true;
 
-        Panel(root.transform, new Color(0.035f, 0.035f, 0.045f, 1.0f));
+        card.scrim = Panel(root.transform, Ink);
 
         card.body = Label(root.transform, "Body", 44.0f, new Vector2(0.0f, 30.0f), new Vector2(1400.0f, 560.0f));
         card.body.color = Paper;
@@ -83,6 +98,8 @@ public class StoryCard : MonoBehaviour
         card.body.fontSizeMin = 26.0f;
         card.body.fontSizeMax = 44.0f;
 
+        card.title = BuildTitle(root.transform);
+
         card.prompt = Label(root.transform, "Prompt", 24.0f, new Vector2(0.0f, -300.0f), new Vector2(600.0f, 60.0f));
         card.prompt.color = Dust;
         card.prompt.text = "[Space] Continue";
@@ -90,7 +107,37 @@ public class StoryCard : MonoBehaviour
         return card;
     }
 
-    private static void Panel(Transform parent, Color colour)
+    // The ending's title: Anton, the main menu title's font, widely spaced,
+    // with a soft shadow so it reads over the frozen frame.
+    private static TMP_Text BuildTitle(Transform parent)
+    {
+        // High in the frame, over the dark skyline, clear of Leo and Pen.
+        var title = Label(parent, "Title", 180.0f, new Vector2(0.0f, 260.0f), new Vector2(1800.0f, 320.0f));
+        title.color = Paper;
+        title.characterSpacing = 18.0f;
+
+        // Not in Resources, but the menu, the HUD and the pause menu all use
+        // it, so it's loaded when this is built. Holding it here keeps it
+        // loaded for the ending.
+        foreach (var font in Resources.FindObjectsOfTypeAll<TMP_FontAsset>())
+        {
+            if (font.name == "Anton SDF") title.font = font;
+        }
+
+        // Same shadow set-up as the cutscene captions.
+        var shadowed = new Material(title.font.material);
+        shadowed.shader = Shader.Find("TextMeshPro/Mobile/Distance Field");
+        shadowed.EnableKeyword(ShaderUtilities.Keyword_Underlay);
+        shadowed.SetColor(ShaderUtilities.ID_UnderlayColor, new Color(0.0f, 0.0f, 0.0f, 0.8f));
+        shadowed.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.6f);
+        shadowed.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0.7f);
+        shadowed.SetFloat(ShaderUtilities.ID_UnderlayDilate, 0.3f);
+        title.fontSharedMaterial = shadowed;
+
+        return title;
+    }
+
+    private static Image Panel(Transform parent, Color colour)
     {
         var holder = new GameObject("Scrim", typeof(RectTransform));
         holder.transform.SetParent(parent, false);
@@ -103,6 +150,7 @@ public class StoryCard : MonoBehaviour
 
         var image = holder.AddComponent<Image>();
         image.color = colour;
+        return image;
     }
 
     private static TMP_Text Label(Transform parent, string name, float size, Vector2 offset, Vector2 box)
@@ -138,18 +186,25 @@ public class StoryCard : MonoBehaviour
         return label;
     }
 
-    private IEnumerator Run(string[] pages, System.Action then)
+    private IEnumerator Run(string[] pages, System.Action then, bool overScene)
     {
         this.playing = true;
         this.group.blocksRaycasts = true;
+
+        // Over the ending, the scrim only dims the frozen frame behind.
+        this.scrim.color = overScene ? new Color(Ink.r, Ink.g, Ink.b, OverSceneDim) : Ink;
+        TMP_Text text = overScene ? this.title : this.body;
+
+        // Under the title over the ending, so it doesn't sit on the two of them.
+        ((RectTransform)this.prompt.transform).anchoredPosition = new Vector2(0.0f, overScene ? 110.0f : -300.0f);
 
         yield return Fade(a => this.group.alpha = a, 0.0f, 1.0f, 0.5f);
 
         foreach (var page in pages)
         {
-            this.body.text = page;
+            text.text = page;
 
-            yield return Fade(a => this.body.alpha = a, 0.0f, 1.0f, 0.6f);
+            yield return Fade(a => text.alpha = a, 0.0f, 1.0f, overScene ? 1.2f : 0.6f);
             this.prompt.alpha = 1.0f;
 
             // Ignores the press that opened the cards, and anything mashed
@@ -158,7 +213,13 @@ public class StoryCard : MonoBehaviour
             while (!Pressed()) yield return null;
 
             this.prompt.alpha = 0.0f;
-            yield return Fade(a => this.body.alpha = a, 1.0f, 0.0f, 0.35f);
+            yield return Fade(a => text.alpha = a, 1.0f, 0.0f, 0.35f);
+        }
+
+        // Black out the frozen frame before the menu loads under it.
+        if (overScene)
+        {
+            yield return Fade(a => this.scrim.color = new Color(Ink.r, Ink.g, Ink.b, a), OverSceneDim, 1.0f, 0.5f);
         }
 
         // Loads while the screen is still black, then fades over the new scene.
