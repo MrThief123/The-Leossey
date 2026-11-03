@@ -396,7 +396,7 @@ Fixes followed the plan's rule: always fix Blockers, and make design changes onl
 | 2   | Each door now picks one swing direction per opening and no longer collides with Leo. In a 390-run simulation, blocked runs fell from 149 to 27 and the door stopped flipping direction (350 flips to 0). | `142f77f` (#25)           |
 | 3   | Passengers now grab from 1.05 m instead of 1.3 m, so a grab only lands inside their visible reach. Passengers who grab without a wind-up now reach for 0.4 s instead of 0.3 s, their arms start moving earlier, and they turn to face Leo as they reach. A grab now sends Leo back to the start of his current carriage with the clock still running, instead of restarting the episode. | `422d7e3` (#29)           |
 | 4   | The watch phase now plays on its own instead of waiting for Space. On-screen text names both phases and says the machine is rigged.               | `e201f5d` (#24)           |
-| 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. | `a520261`                 |
+| 5   | Drones catch Leo at 1.0 m instead of 1.3 m and can be punched from 2.65 m instead of 2.2 m. That nearly doubles the time to punch, from 0.37 s to 0.67 s. A ring at Leo's feet shows the punch range, and the objective names the key ("Wave 1/3: punch the drones [Space]"). The punch animation now lands in 0.11 s instead of 0.57 s, in time with the shatter. The punch range was later cut back to about 2.3 m (see below). | `a520261`, #38            |
 | 6   | The story cards were replaced with captioned cutscenes built from our trailer shots, including a new scene where EVA introduces herself before the Casino. A shot is skipped by holding Space, Enter or the mouse button for a second while a ring fills, so pressing quickly can't skip the story by accident. The captions were later restyled as outlined subtitles. | `c9f9076`, `dbfe860`, `d90746f` (#32) |
 | 7   | Spear pieces now pulse, a red arrow points to the nearest piece after 60 s, and throwing early shows "I need to collect all the pieces first". Office lights went from 13 to 43. | `b2f2700` (#25)           |
 | 8   | Removed a stray mesh and every empty material slot. Office went from 15+ unassigned slots to 0, and we checked that the other scenes also have 0.                                    | `142f77f` (#25)           |
@@ -416,6 +416,12 @@ We also redesigned the title screen after T1 said it "looks ugly" (`5408bb2`).
 ### Checking the fixes
 
 Once the fixes were merged, two external participants and the four of us played the updated build from title screen to ending. This round was informal. Participants were not surveyed again, and we did not record timings, restarts or a think-aloud log, so it produces no scores. Its purpose was to confirm that each fix in the table above works in the browser build and doesn't break anything around it, not to measure whether the game improved.
+
+After this check we made a last round of smaller changes (#38). No participant has played these:
+
+- **House:** a drone catch after the gate now restarts the fight just inside the gate, instead of sending Leo back to the far end of the street. The punch range went from about 2.65 m to 2.3 m and the ring from 2.4 m to 2.1 m, so the fight is a little harder. The 1.0 m catch radius is unchanged.
+- **Office:** in the browser the office was much darker than in the editor, because the browser build uses fewer per-pixel lights. Ambient light is now a fixed level that looks the same in both, and the main light went from 0.08 to 0.2. Pressing throw with the full spear now says why nothing happened when the camera is too far away or out of sight.
+- **HUD and cutscenes:** the objective box widens to fit long objectives instead of letting them spill out. The "Hold Space to skip" label went from 26 pt to 36 pt, with a larger ring.
 
 ### Limitations
 
