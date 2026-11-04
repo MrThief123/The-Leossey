@@ -638,15 +638,11 @@ report, and a pass over the GDD to match the shipped build.
 
 ### Sean
 
-All Casino changes:
-
-1. Changed the casino from a basic greybox scene to a fully completed scene with assets (casino rooftop scene).
-2. Implemented sound effects to enhance gameplay (positive/negative feedback).
-3. Used user testing to fix bugs:
-   1. Extended walls so players can't go around barriers.
-   2. Added a pulsing guide light, which pulses a light on the correct station when players interact with the wrong station.
-
-Eval report section: made the observational Google Form and Excel template for think-aloud user testing.
+- **Episode 3 (Casino):** I developed the casino from a basic greybox scene to a fully completed level with assets (casino rooftop scene), and built the three puzzle stations Leo must solve in order ([`Ep3_Casino.unity`](Assets/Scenes/Ep3_Casino.unity), [`CasinoPuzzleStation.cs`](Assets/Scripts/Casino/CasinoPuzzleStation.cs)).
+- **Mind-fog shader:** I wrote the casino's full-screen fog overlay shader, which fills the screen with animated procedural purple fog from layered sine waves and a radial vignette. The fog clears as Leo solves each station: `CasinoFogController` projects each station into screen space every frame and passes a perspective-corrected UV radius to the shader, which punches a soft circular hole in the fog at that position ([`CasinoMindFog.shader`](Assets/Shaders/CasinoMindFog.shader), [`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
+- **Sound effects:** I implemented the casino sound effects for positive and negative gameplay feedback across all three minigames ([`CasinoSfxBank.cs`](Assets/Scripts/Casino/CasinoSfxBank.cs)).
+- **Fixes from evaluation:** I extended the walls so players cannot go around barriers, and added a pulsing guide light that briefly illuminates the correct next station whenever Leo interacts with one out of order ([`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
+- **Evaluation:** I made the observational Google Form and Excel template for think-aloud user testing.
 
 ### Skanda Ramanan
 
