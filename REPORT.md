@@ -592,7 +592,6 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 ## Summary of Contributions
                                                                                                                       |
 ### Ishan
-
 - **Episode 1 (Office):** I developed the first level from my Project 1 prototype to the shipped version. Leo wakes up in a dark office, collects four spear pieces and avoids the sweeping security camera, then escapes through to a train station platform. I built the office and train station layout, and added the level's sound effects ([`Ep1_Office.unity`](Assets/Scenes/Ep1_Office.unity)).
 - **Flashlight shader and effects:** I wrote the flashlight lens shader, which makes the torch's lens glow as the visible source of the beam ([`FlashlightLens.shader`](Assets/Shaders/FlashlightLens.shader)). The beam itself is a Unity spot light. An earlier cone-lighting shader ([`FlashLightLighting.shader`](Assets/Shaders/FlashLightLighting.shader)) is still in the project, but the shipped build doesn't use it. I also set up the flashlight model and its effects, including the flicker ([`FlashlightFlicker.cs`](Assets/Scripts/FlashlightFlicker.cs)).
 - **Mechanics:** I made the security camera mechanic. The camera sweeps side to side, restarts the episode if Leo is caught in its cone, and is destroyed by the spear ([`OfficeCyclops.cs`](Assets/Scripts/OfficeCyclops.cs)). I also made the door animations ([`SwingDoor.cs`](Assets/Scripts/SwingDoor.cs)).
@@ -604,7 +603,6 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 
 
 ### Shwethan Potu
-
 **Episode 2 (Train).** I owned the train in both projects and rebuilt it for
 this one: five carriages, four doors held open with Interact, 25 commuters who
 reach for Leo, and a 90-second clock. Ten editor tools place the carriage
@@ -627,8 +625,10 @@ Players restarted so often that one quit the episode, so a grab now costs a
 carriage rather than the whole run. The clock and the door hold each have
 their own place on screen.
 
-### Sean
+**Report and GDD.** The asset and audio references, a review of the shader
+report, and a pass over the GDD to match the shipped build.
 
+### Sean
 All Casino changes:
 
 1. Changed the casino from a basic greybox scene to a fully completed scene with assets (casino rooftop scene).
@@ -640,7 +640,6 @@ All Casino changes:
 Eval report section: made the observational Google Form and Excel template for think-aloud user testing.
 
 ### Skanda Ramanan
-
 - **Episode 4 (House):** I took my Project 1 prototype to the shipped level. Leo walks down the street, fights three waves of drones, and the front door opens to his reunion with Pen. I also did the episode's art, lighting and sound ([`DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs), [`Drone.cs`](Assets/Scripts/House/Drone.cs)).
 - **Shader and particles:** I wrote the drone deformation shader, which makes each drone's hull ripple ([`DroneShader.shader`](Assets/Shaders/DroneShader.shader)), and the shatter burst when Leo punches a drone ([`DroneShatter.prefab`](Assets/Prefabs/DroneShatter.prefab)). For Project 2, I extended the drone shader with a threat glow, so a drone swells and glows red on the side facing Leo as it closes in. I also wrote both of their report sections and recorded their GIFs.
 - **Leo:** I wrote the player controller and camera ([`PlayerController.cs`](Assets/Scripts/PlayerController.cs)), and rigged and animated Leo's model ([`Leo.controller`](Assets/Prefabs/Leo.controller)).
@@ -649,9 +648,6 @@ Eval report section: made the observational Google Form and Excel template for t
 - **Gameplay video:** I shot and edited a large part of the M3 video. I structured it as five chapters following the Odyssey, set up custom cameras for staged cinematic shots, captured them in 4K, and cut them together with real gameplay clips.
 - **Evaluation:** I wrote the techniques, timeline and responsibilities in the Evaluation Plan. I ran think-aloud sessions T4 and T5, wrote the Evaluation Report, and fixed the two House issues it found.
 - **Project management:** I set up the repo, created and assigned our Linear tickets, reviewed and merged most PRs and handled branch management, kept the GDD and References up to date, and made the Gradescope submissions.
-
-**Report and GDD.** The asset and audio references, a review of the shader
-report, and a pass over the GDD to match the shipped build.
 
 ## References and External Resources
 
