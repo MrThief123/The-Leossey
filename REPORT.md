@@ -639,10 +639,12 @@ report, and a pass over the GDD to match the shipped build.
 ### Sean
 
 - **Episode 3 (Casino):** I developed the casino from a basic greybox scene to a fully completed level with assets (casino rooftop scene), and built the three puzzle stations Leo must solve in order ([`Ep3_Casino.unity`](Assets/Scenes/Ep3_Casino.unity), [`CasinoPuzzleStation.cs`](Assets/Scripts/Casino/CasinoPuzzleStation.cs)).
-- **Mind-fog shader:** I wrote the casino's full-screen fog overlay shader, which fills the screen with animated procedural purple fog from layered sine waves and a radial vignette. The fog clears as Leo solves each station: `CasinoFogController` projects each station into screen space every frame and passes a perspective-corrected UV radius to the shader, which punches a soft circular hole in the fog at that position ([`CasinoMindFog.shader`](Assets/Shaders/CasinoMindFog.shader), [`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
+- **Minigames:** I made the three minigames: a shell game, blackjack (the Dealer's Deck) and EVA's rigged slot machine. They share one base class and UI ([`CasinoMinigame.cs`](Assets/Scripts/Casino/Minigames/CasinoMinigame.cs), [`ShellGameMinigame.cs`](Assets/Scripts/Casino/Minigames/ShellGameMinigame.cs), [`DealersDeckMinigame.cs`](Assets/Scripts/Casino/Minigames/DealersDeckMinigame.cs), [`RiggedSlotMinigame.cs`](Assets/Scripts/Casino/Minigames/RiggedSlotMinigame.cs)).
+- **Mind-fog shader:** I wrote the casino's full-screen fog shader, an animated purple fog that clears around each station as Leo solves it ([`CasinoMindFog.shader`](Assets/Shaders/CasinoMindFog.shader), [`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
 - **Sound effects:** I implemented the casino sound effects for positive and negative gameplay feedback across all three minigames ([`CasinoSfxBank.cs`](Assets/Scripts/Casino/CasinoSfxBank.cs)).
-- **Fixes from evaluation:** I extended the walls so players cannot go around barriers, and added a pulsing guide light that briefly illuminates the correct next station whenever Leo interacts with one out of order ([`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
-- **Evaluation:** I made the observational Google Form and Excel template for think-aloud user testing.
+- **Fixes from evaluation:** Most players didn't get that the slots were rigged, so the watch phase now plays by itself and the text explains it. I extended the walls so players cannot go around barriers, and added a pulsing guide light that briefly illuminates the correct next station whenever Leo interacts with one out of order. I also made the fog lighter at the start and removed the "yay" sound ([`RiggedSlotMinigame.cs`](Assets/Scripts/Casino/Minigames/RiggedSlotMinigame.cs), [`CasinoFogController.cs`](Assets/Scripts/Casino/CasinoFogController.cs)).
+- **Evaluation:** I made the GUESS-18 Google Form and the think-aloud notes sheet, and double-checked the scoring and issue coding for the Evaluation Report.
+- **GDD:** I wrote the Art and Audio and References sections, and made the mood board, palette and concept art.
 
 ### Skanda Ramanan
 
