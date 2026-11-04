@@ -477,8 +477,8 @@ The close-up shows the deformation changing over time. The ripples cross the hul
   | `_HeatPower` | 1.5 | A wide glow that covers about half the hull, visible from the top-down camera |
   | `_PulseRate` | 8 | A fast pulse that reads as a warning |
   | `_ThreatSwell` | 1 | Ripples double in height at full threat, without the hull losing its shape |
-- **Uniforms set from C#: `_Threat` and `_TargetDir`.** `UpdateThreat` in [`Assets/Scripts/House/Drone.cs`](Assets/Scripts/House/Drone.cs) runs every frame. It works out the threat from the distance to Leo's chest (`alertRange` 5 m down to `killRadius` 1 m), and sends it with the direction to Leo through the same `MaterialPropertyBlock` as `_Phase`. It calls `GetPropertyBlock` first, so it doesn't wipe the phase. Both are hidden in the material inspector, as only the script sets them.
-- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
+- **Uniforms set from C#:** `_Threat` **and** `_TargetDir`**.** `UpdateThreat` in [`Assets/Scripts/House/Drone.cs`](Assets/Scripts/House/Drone.cs) runs every frame. It works out the threat from the distance to Leo's chest (`alertRange` 5 m down to `killRadius` 1 m), and sends it with the direction to Leo through the same `MaterialPropertyBlock` as `_Phase`. It calls `GetPropertyBlock` first, so it doesn't wipe the phase. Both are hidden in the material inspector, as only the script sets them.
+- **Uniform set from C#:** `_Phase`**.** [`Assets/Scripts/House/DronePhase.cs`](Assets/Scripts/House/DronePhase.cs) is on the same `Body` object. In `Awake`, it gives the drone a random phase between 0 and 2π and passes it to the shader through a `MaterialPropertyBlock`. Without this, every drone (up to 10 in the last wave) would ripple in perfect lockstep, because they share one material. A property block is used instead of `renderer.material`, so that Unity doesn't create a new material copy for every drone.
 - **Spawning.** [`Assets/Scripts/House/DroneWaves.cs`](Assets/Scripts/House/DroneWaves.cs) loads the prefab from `Resources` and spawns waves of 3, 5 and 10 drones around the gate once Leo walks through it.
 
 #### Limitations
@@ -535,8 +535,8 @@ None of this is possible with the Standard shader. Faking it in C# would need a 
   | `_AlertColour` | red (1, 0.2, 0.25) | Reads as a warning against the cyan of everything else in the episode |
   | `_EyeSize` | 0.3 | The iris fills most of the panel's height |
 - **Episode 3 material.** [`Assets/Art/EVA/Art/EVA_HologramOverlay.mat`](Assets/Art/EVA/Art/EVA_HologramOverlay.mat) uses the same shader on a person instead of a flat panel. The border is turned off (`_BorderStrength` 0), because the UV edges of a character mesh are seams, not a frame. It uses more, finer content rows (30 rows, density 0.55) so they read as data on clothing. The fresnel is stronger (2) so her outline glows, and the glitch is much weaker (tear 0.03, push 0.01) so she doesn't fall apart while talking. Opacity is 1, because the overlay sits on top of her normal materials rather than replacing them. `_WatchAmount` is left at 0, so EVA is not affected by the Project 2 extension. On [`Assets/Art/EVA/EVA_Host.prefab`](Assets/Art/EVA/EVA_Host.prefab), each body part (body, head, legs, feet, skirt, sleeves and collar) has a child renderer named `Projection scanlines …`, which draws the same mesh again with this material.
-- **Uniform set from C#: `_Phase`.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
-- **Global uniform set from C#: `_WatchTarget`.** [`Assets/Scripts/Train/TrainEpisode.cs`](Assets/Scripts/Train/TrainEpisode.cs) calls `Shader.SetGlobalVector` with Leo's position every frame. A global means the 30 panels need no reference to Leo. `_WatchTarget` is declared as a uniform but not in `Properties`, because a material's own value would override the global.
+- **Uniform set from C#:** `_Phase`**.** [`Assets/Scripts/Train/Billboard.cs`](Assets/Scripts/Train/Billboard.cs) is on every panel. In `Awake`, it sets a random `_Phase` through a `MaterialPropertyBlock`, the same way `DronePhase` does for the drones. The phase is added to every hash and to the sweep timer, so each panel shows a different ad and glitches on different frames while all 30 still share one material. `Billboard.cs` also moves the panel backwards at 14 m/s and wraps it to the far end of the row. The train itself stays still and the world moves past it.
+- **Global uniform set from C#:** `_WatchTarget`**.** [`Assets/Scripts/Train/TrainEpisode.cs`](Assets/Scripts/Train/TrainEpisode.cs) calls `Shader.SetGlobalVector` with Leo's position every frame. A global means the 30 panels need no reference to Leo. `_WatchTarget` is declared as a uniform but not in `Properties`, because a material's own value would override the global.
 
 #### Limitations
 
@@ -604,50 +604,30 @@ When Leo punches a drone, [`Drone.Interact()`](Assets/Scripts/House/Drone.cs) re
 
 ### Shwethan Potu
 
-**Episode 2 (Train).** I owned this episode in both projects. For Project 2 I
-rebuilt it from a blockout into the shipped level: five carriages, four doors
-that Leo has to hold Interact to force open (`CarriageDoor.cs`), 25 commuters
-who reach for him as he passes (`PassengerReach.cs`, `PhoneChatter.cs`), and a
-90-second clock (`TrainEpisode.cs`). I place the carriage with ten editor
-tools rather than by hand, so one pass retunes the whole level. The one that
-mattered most is `TrainPassengerDensity`. Two passengers on opposite benches
-can seal the aisle between them, so it measures every placement against the
-grab radius and rejects any pair that would make a carriage impassable.
+- **Episode 2 (Train).** I owned the train in both projects and rebuilt it for
+this one: five carriages, four doors held open with Interact, 25 commuters who
+reach for Leo, and a 90-second clock. Ten editor tools place the carriage
+rather than hand placement. `TrainPassengerDensity` checks every passenger
+against the grab radius, so no two of them can seal the aisle.
 
-**Holographic billboard shader.** The procedural hologram on the billboards
-outside the train, reused on EVA in Episode 3. I wrote it for Project 1, and
-the Shaders section above documents it.
+- **Shader.** The procedural holographic billboards outside the train, reused on
+EVA in Episode 3.
 
-**UI and HUD.** The spear badge fills as Leo collects the four pieces and
-empties when he throws it (`SpearBadge.cs`, `SpearGraphic.cs`). I draw the
-spear from UI geometry instead of importing a sprite, which keeps it out of
-the 250 MB asset budget. I also wrote the reunion card that ends the game
-(`EndingScreen.cs`) and the died screen every episode shares on failure.
+- **UI and audio.** The spear badge, the reunion card and the shared died
+screen, plus the five Episode 2 sound effects, which I synthesised rather than
+sourced.
 
-**Audio.** I synthesised the five Episode 2 sound effects for this project
-instead of sourcing them (`Assets/Audio/Ep2/`), and wrote the editor tool that
-wires them through the SFX mixer group.
+- **Evaluation.** I wrote the Participants and Recruitment subsections of the
+plan, and ran recruitment, allocation, consent and scheduling.
 
-**Evaluation.** I wrote the Participants and Recruitment subsections of the  
-Evaluation Plan, and ran recruitment, group allocation, consent and  
-scheduling, including the consent forms for both groups. I also produced the  
-T3 session log.
+- **Fixes from the evaluation.** Passengers were grabbing Leo from outside their
+visible reach, so I cut the grab radius to 1.05 m and lengthened the warning.
+Players restarted so often that one quit the episode, so a grab now costs a
+carriage rather than the whole run. The clock and the door hold each have
+their own place on screen.
 
-**Evaluation fixes.** The sessions produced three tickets against Episode 2.
-Passengers were grabbing Leo from outside any visible reach, so I narrowed the
-grab radius from 1.3 m to 1.05 m, lengthened the warning on the grab that
-fires without a telegraph, and made passengers turn to face him. Participants
-restarted so often that one of them gave up on the episode, so a grab now
-returns Leo to the start of his current carriage with the clock still running.
-They also missed the 90-second clock and the fact that doors open by holding
-rather than pressing, so both now have their own place on screen in
-`TrainHud.cs`, and a red vignette flashes on each grab.
-
-**Documentation.** I credited the art and audio packs that were in the build
-but missing from the References section, and reviewed the shader report. I
-also brought the GDD in `README.md` back in line with the build. Six passages
-still described a grab as restarting the whole episode, and one block still
-listed the intro cutscene, the ending and EVA's model as unbuilt.
+- **Report and GDD.** The asset and audio references, a review of the shader
+report, and a pass over the GDD to match the shipped build.
 
 ### Sean
 
