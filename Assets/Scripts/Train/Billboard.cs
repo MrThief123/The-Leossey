@@ -17,6 +17,7 @@ public class Billboard : MonoBehaviour
 {
     // Hashed once rather than on every call.
     private static readonly int PhaseId = Shader.PropertyToID("_Phase");
+    private static readonly int AspectId = Shader.PropertyToID("_Aspect");
 
     [Header("Motion")]
     // Metres per second the scenery travels backwards past the carriage. The
@@ -38,6 +39,11 @@ public class Billboard : MonoBehaviour
         // anything else already set on this renderer.
         target.GetPropertyBlock(block);
         block.SetFloat(PhaseId, Random.Range(0.0f, 2.0f * Mathf.PI));
+
+        // Width over height, so the shader can keep the eye round.
+        var scale = transform.lossyScale;
+        block.SetFloat(AspectId, Mathf.Abs(scale.x / scale.y));
+
         target.SetPropertyBlock(block);
     }
 

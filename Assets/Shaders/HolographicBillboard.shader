@@ -3,7 +3,7 @@
 // Transparency and blending adapted from workshop 6:
 // https://github.com/feit-comp30019/workshop-6
 // GRA-45: procedural hologram surface (theme 2)
-// P2 extension: panels watch Leo (_WatchTarget from TrainEpisode).
+// P2 extension: panels watch Leo (_LeoPos from TrainEpisode).
 
 //UNITY_SHADER_NO_UPGRADE
 
@@ -49,7 +49,7 @@ Shader "COMP30019/HolographicBillboard"
 		_GlitchPush ("Glitch push (vertex)", Range(0.0, 0.5)) = 0.06
 
 		[Header(Watching Leo (P2))]
-		// 0 by default, so EVA and the test materials ignore _WatchTarget
+		// 0 by default, so EVA and the test materials ignore _LeoPos
 		_WatchAmount ("Watch amount", Range(0.0, 1.0)) = 0.0
 		_WatchRange ("Watch range along track (m)", Range(1.0, 40.0)) = 12.0
 		_AlertColour ("Alert colour", Color) = (1.0, 0.2, 0.25, 1.0)
@@ -58,6 +58,9 @@ Shader "COMP30019/HolographicBillboard"
 		// per-billboard offset, set by Billboard. Panels share one material,
 		// so without it they all show the same ad and glitch on the same frame
 		[HideInInspector] _Phase ("Phase offset", Range(0.0, 6.2831853)) = 0.0
+
+		// panel width / height, set by Billboard so the eye stays round
+		[HideInInspector] _Aspect ("Aspect", Float) = 1.0
 	}
 
 	SubShader
@@ -122,8 +125,10 @@ Shader "COMP30019/HolographicBillboard"
 			uniform float _WatchRange;
 			uniform float4 _AlertColour;
 			uniform float _EyeSize;
+			uniform float _Aspect;
 
-			uniform float4 _WatchTarget;
+			// global, set by TrainEpisode every frame
+			uniform float4 _LeoPos;
 
 			static const float PI = 3.14159265;
 
@@ -181,13 +186,16 @@ Shader "COMP30019/HolographicBillboard"
 				o.worldVertex = mul(unity_ObjectToWorld, float4(displaced, 1.0)).xyz;
 				o.glitch = glitch;
 
-				// watch Leo: full when the panel is level with him along the
-				// track (z), fading out over _WatchRange either side
-				float3 centre = unity_ObjectToWorld._m03_m13_m23;
-				o.watch = (1.0 - saturate(abs(centre.z - _WatchTarget.z) / _WatchRange)) * _WatchAmount;
+				// panel centre: the model matrix times the origin, which is just
+				// its translation column
+				float3 centre = mul(unity_ObjectToWorld, float4(0.0, 0.0, 0.0, 1.0)).xyz;
 
-				// direction to Leo in the panel's own axes, so x/y line up with UVs
-				float3 toLeo = mul((float3x3)unity_WorldToObject, _WatchTarget.xyz - centre);
+				// watch Leo: full when the panel is level with him along the
+				// track (z), fading out over _WatchRange either side. 
+				o.watch = (1.0 - saturate(abs(centre.z - _LeoPos.z) / _WatchRange)) * _WatchAmount;
+
+				// direction to Leo in the panel's own axes
+				float3 toLeo = mul((float3x3)unity_WorldToObject, _LeoPos.xyz - centre);
 				o.look = normalize(toLeo).xy;
 
 				return o;
@@ -221,11 +229,14 @@ Shader "COMP30019/HolographicBillboard"
 
 				// the ad gives way to an eye while the panel watches Leo. Scale
 				// x by the panel's aspect, or the eye stretches on wide panels
-				float aspect = length(unity_ObjectToWorld._m00_m10_m20) / length(unity_ObjectToWorld._m01_m11_m21);
-				float2 p = (uv - 0.5) * float2(aspect, 1.0);
-				float iris = smoothstep(0.03, 0.0, abs(length(p) - _EyeSize));
+				float2 p = (uv - 0.5) * float2(_Aspect, 1.0);
+				float d = length(p);
+
+				float iris = step(abs(d - _EyeSize), 0.015);
+
 				float2 pupilCentre = i.look * _EyeSize * 0.45;
-				float pupil = smoothstep(_EyeSize * 0.4, _EyeSize * 0.35, length(p - pupilCentre));
+				float pupil = step(length(p - pupilCentre), _EyeSize * 0.38);
+
 				float eye = max(iris, pupil);
 				content = lerp(content, eye, i.watch);
 

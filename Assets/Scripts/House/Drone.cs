@@ -48,18 +48,11 @@ public class Drone : MonoBehaviour, IInteractable
     [SerializeField] private Transform[] rotors;
     [SerializeField] private float rotorSpeed = 1080.0f;
 
-    [Header("Threat glow")]
-    // How far away the hull starts to heat up in DroneShader. It is fully hot
-    // at killRadius, so the player can see which drone is about to catch them
-    // (T2 and T5 were caught without warning, GRA-99).
-    [SerializeField] private float alertRange = 5.0f;
-
     // Fired when punched, so DroneWaves knows when a wave is clear.
     public event Action<Drone> Punched;
 
-    // Hash the property names once instead of on every call.
-    private static readonly int ThreatId = Shader.PropertyToID("_Threat");
-    private static readonly int TargetDirId = Shader.PropertyToID("_TargetDir");
+    // Hash the property name once instead of on every call.
+    private static readonly int LeoPosId = Shader.PropertyToID("_LeoPos");
 
     private Transform leo;
     private GameFlow flow;
@@ -118,7 +111,7 @@ public class Drone : MonoBehaviour, IInteractable
 
         // Leo's transform sits at his feet, so compare against his centre.
         var centre = this.leo.position + Vector3.up;
-        UpdateThreat(centre);
+        SendLeoToShader(centre);
 
         // Still flying down, so it can't catch Leo yet.
         if (this.agent.baseOffset > this.hoverHeight)
@@ -134,19 +127,15 @@ public class Drone : MonoBehaviour, IInteractable
         if (this.flow != null) this.flow.RestartEpisode("A drone caught you.");
     }
 
-    // Tells DroneShader how close Leo is (0 = out of range, 1 = about to catch
-    // him) and which way he is, so the side facing him heats up.
-    private void UpdateThreat(Vector3 centre)
+    // DroneShader treats Leo like a point light, so the side of the hull facing
+    // him glows as the drone closes in 
+    private void SendLeoToShader(Vector3 centre)
     {
         if (this.body == null) return;
 
-        var toLeo = centre - transform.position;
-        var threat = 1.0f - Mathf.Clamp01((toLeo.magnitude - this.killRadius) / (this.alertRange - this.killRadius));
-
         // Read first, so DronePhase's _Phase isn't wiped.
         this.body.GetPropertyBlock(this.block);
-        this.block.SetFloat(ThreatId, threat);
-        this.block.SetVector(TargetDirId, toLeo.normalized);
+        this.block.SetVector(LeoPosId, centre);
         this.body.SetPropertyBlock(this.block);
     }
 

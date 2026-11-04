@@ -15,7 +15,8 @@
 
 //Linear ticket:
 // GRA-47: vertex displacement + Blinn-Phong shading
-// P2 extension: threat glow (_Threat/_TargetDir from Drone.cs).
+// P2 extension: threat glow. Leo is treated like a point light (lecture 4),
+// and the glow is added as emission (Le in the rendering equation, lecture 6).
 
 //UNITY_SHADER_NO_UPGRADE
 
@@ -43,16 +44,16 @@ Shader "COMP30019/DroneShader"
 		// per-drone offset from DronePhase, as object-to-world phase tied speed to position.
 		_Phase ("Phase offset", Range(0.0, 6.2831853)) = 0.0
 
-		// the side facings Leo heats up as the drone closes in
+		// the side facing Leo heats up as the drone closes in
 		// HDR so it can go past 1 and read as hot against the copper crests
 		[HDR] _HeatColour ("Heat colour", Color) = (2.0, 0.15, 0.05, 1.0)
-		_HeatPower ("Heat facing power", Range(0.5, 8.0)) = 1.5
+		_HeatIntensity ("Heat intensity (I in I/r^2)", Range(0.0, 10.0)) = 2.0
 		_PulseRate ("Heat pulse rate", Range(0.0, 20.0)) = 8.0
 		_ThreatSwell ("Amplitude gain at full threat", Range(0.0, 3.0)) = 1.0
 
-		// set every frame by Drone.cs
-		[HideInInspector] _Threat ("Threat", Range(0.0, 1.0)) = 0.0
-		[HideInInspector] _TargetDir ("Direction to Leo (world)", Vector) = (0.0, 0.0, 1.0, 0.0)
+		// Leo's position, set every frame by Drone.cs. Default is far away so
+		// cutscene and trailer drones (no Drone.cs) never glow
+		[HideInInspector] _LeoPos ("Leo position (world)", Vector) = (0.0, -1000.0, 0.0, 1.0)
 	}
 	SubShader
 	{
@@ -81,11 +82,10 @@ Shader "COMP30019/DroneShader"
 			uniform float _MaxTilt;
 			uniform float _Phase;
 			uniform float4 _HeatColour;
-			uniform float _HeatPower;
+			uniform float _HeatIntensity;
 			uniform float _PulseRate;
 			uniform float _ThreatSwell;
-			uniform float _Threat;
-			uniform float4 _TargetDir;
+			uniform float4 _LeoPos;
 
 			// picked so they're not parallel / axis-aligned
 			static const float3 WAVE_DIR_0 = normalize(float3(1.0, 0.35, 0.15));
@@ -122,8 +122,15 @@ Shader "COMP30019/DroneShader"
 
 				float3 position = v.vertex.xyz;
 
-				// the hull swells as Leo gets close. Amplitude, not speed:
-				float amplitude = _Amplitude * (1.0 + _Threat * _ThreatSwell);
+				// drone centre = the translation column of the model matrix
+				float3 droneCentre = mul(unity_ObjectToWorld, float4(0.0, 0.0, 0.0, 1.0)).xyz;
+
+				// same I/r^2 falloff as a light, capped at 1
+				float r = distance(droneCentre, _LeoPos.xyz);
+				float threat = min(1.0, _HeatIntensity / (r * r));
+
+				// the hull swells as Leo gets close. 
+				float amplitude = _Amplitude * (1.0 + threat * _ThreatSwell);
 
 				// three octaves + _Phase from DronePhase (MaterialPropertyBlock)
 				float4 wave = Wave(position, WAVE_DIR_0, _Frequency, amplitude, _Speed, _Phase)
@@ -148,11 +155,12 @@ Shader "COMP30019/DroneShader"
 			{
 				float3 rawNormal = normalize(v.worldNormal);
 
-				// displace normals with the wave gradient (_NormalFix = 0 to A/B)
+				// same idea as a bump map: the vertices moved but the normals
+				// didn't, so tilt them by the wave's slope or the ripples light up flat
 				float3 gradient = v.waveGradient.xyz;
 				float3 tangentialGradient = gradient - dot(gradient, rawNormal) * rawNormal;
 
-				// lock mag only, don't squash each component
+				// cap how far the normal can tip
 				float tilt = length(tangentialGradient);
 				if (tilt > _MaxTilt)
 				{
@@ -165,7 +173,7 @@ Shader "COMP30019/DroneShader"
 				float crest = saturate(v.waveGradient.w / max(_Amplitude * WAVE_TOTAL, 0.0001));
 				float3 albedo = lerp(_BaseColour.rgb, _CrestColour.rgb, crest);
 
-				// Blinn-Phong (workshop 5), no fAtt, directional light
+				// Blinn-Phong (workshop 5, lecture 4)
 				float3 amb = albedo * _AmbientColour.rgb * _Ka;
 
 				float3 L = normalize(_WorldSpaceLightPos0.xyz);
@@ -175,13 +183,19 @@ Shader "COMP30019/DroneShader"
 				float3 H = normalize(V + L);
 				float3 spe = _LightColor0.rgb * _Ks * pow(saturate(dot(N, H)), _SpecN);
 
-				// threat glow: the rippled normal facing Leo heats up. added lighting
-				float facing = pow(saturate(dot(N, normalize(_TargetDir.xyz))), _HeatPower);
-				float pulse = 0.65 + 0.35 * sin(_Time.y * _PulseRate + _Phase);
-				float heat = facing * lerp(0.35, 1.0, crest) * _Threat * pulse;
-				float3 glow = _HeatColour.rgb * heat;
+				// threat glow: treat Leo like a point light
+				float3 toLeo = _LeoPos.xyz - v.worldVertex.xyz;
+				float r = length(toLeo);
+				float3 wi = toLeo / r;
+				float heat = min(1.0, _HeatIntensity / (r * r)) * max(0.0, dot(N, wi));
 
-				return float4(amb + dif + spe + glow, _BaseColour.a);
+				// pulse so it reads as a warning, offset per drone by _Phase
+				float pulse = 0.65 + 0.35 * sin(_Time.y * _PulseRate + _Phase);
+
+				// emission (Le in the rendering equation)
+				float3 Le = _HeatColour.rgb * heat * pulse;
+
+				return float4(amb + dif + spe + Le, _BaseColour.a);
 			}
 			ENDCG
 		}
