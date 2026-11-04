@@ -25,7 +25,7 @@
 
 ### Core Concept
 
-*The Leossey* is a short 2.5D game: an employee gets laid off from their job in 2177, in the city of Mythica, and must journey back home to their AI wife **Pen**, after they retaliate against their company. Play starts inside the dark, empty office tower he used to work in, and follows the player through 4 chapters, a darkened office building, a train, a casino, and a battle at home, in ten minutes of gameplay.
+*The Leossey* is a short 2.5D game: Leo, an office worker, is laid off from his job in 2177, in the city of Mythica, and must journey back home to his AI wife **Pen** after he retaliates against his company. Play starts inside the dark, empty office tower he used to work in, and follows the player through 4 chapters: a darkened office building, a train, a casino, and a battle at home. The run is designed to take about ten minutes for a player who knows the controls; first-time testers took longer (see [Progression](#progression)).
 
 The city seeks to find and kill Leo for his actions. The obstacles and enemies are a modern retelling of the Odyssey, cameras for cyclopses, ads for sirens, drones for suitors, casinos for lotus flowers. A simple win state exists throughout the game - get back to your wife.
 
@@ -53,7 +53,7 @@ Narrative adventure with 2.5D action: angled third-person, WASD/arrows, episode-
 | Comparable | Shared DNA                                         | How *The Leossey* differs                                            |
 | ---------- | -------------------------------------------------- | -------------------------------------------------------------------- |
 | *Inside*   | Short, dark path through a hostile environment     | Not purely mute dystopia, the end goal is a sincere homecoming       |
-| *Hades*    | Myth retelling players can live through the story, | Not a roguelike; one linear 10-minute epic.                          |
+| *Hades*    | Myth retelling players can live through the story, | Not a roguelike; one short, linear epic.                             |
 | *Stray*    | Future-city voyage through connected chapters      | Not a cat, not an open district: four authored chapters to get home. |
 
 
@@ -83,9 +83,9 @@ The game is a modern retelling of the Odyssey, set in an AI future where technol
 
 ### How the story unfolds
 
-The story runs linearly. Title cards open the game and set the scene, two short cutscene shots follow (Leo being terminated, Pen waiting at home), then four playable chapters. Each chapter is introduced by its own cutscene shot and chapter card. The chapters bring Leo to his house, closing on the drone he destroys and then the reunion with Pen. Failure resets the character within the chapter and has no bearing on the overall story.
+The story runs linearly and is told through rigged, captioned cutscenes with no voiceover. The opening (the AI Leo trained, his termination, the desk and the Trojan, Pen waiting at home) plays straight into four playable chapters. Each chapter opens with its own cutscene, and Episode 1 has a second one when the Eye goes down. Between chapters, Leo stumbles to the station and boards, staggers off the train into the casino, and talks with EVA about what he has forgotten. A drone swarm opens Episode 4. The ending plays the reunion, Pen's reveal and the blackout: the city goes dark and the drones fall, Pen's AI glow glitches on and off, and she and Leo hold hands looking out over the city. The game freezes on that frame, Pen still glitching, and the title card comes up over it. Failure resets the character within the chapter and has no bearing on the overall story.
 
-The scrawl is title-card copy over black, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image. No separate firing illustration.
+The scrawl is captions over the cutscene shots, not a still: AI has taken the role Leo trained it on, and his job is terminated. That beat sits between the office image and the desk image, over the `Trailer_Terminated` shot.
 
 | #   | Stage  | Image                                 | Information                                                                                     |
 | --- | ------ | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -93,13 +93,13 @@ The scrawl is title-card copy over black, not a still: AI has taken the role Leo
 | 2   | Desk   | ![Desk](Images/still-03-desk.png)     | He clears the desk before plugging in a USB marked **Virus** into his computer.                 |
 
 
-> *The two images above illustrate the opening beats for this document. In the build those beats are told with title cards, followed by the `Trailer_Terminated` and `Trailer_PenWaiting` cutscene shots.*
+> *The two images above illustrate the opening beats for this document. In the build those beats are told with the captioned `Trailer_Agamemnon`, `Trailer_Terminated`, `Trailer_Desk` and `Trailer_PenWaiting` cutscene shots.*
 
 These two stills plus the scrawl set the scene. Gameplay starts with Leo still inside the dark office tower he used to work in, now powered down for the night, with the company hunting him through the same camera network that watched over the job he just lost.
 
 From there, the story continues along the voyage:
 
-1. **Episode 1 — Office (playable).** Dark, powered-down office building at night. Flashlight, spear pieces scavenged from desks and supply rooms, a giant security-camera hub (Cyclops) built into the building's network. He must scavenge scrap around the office to make a spear and destroy the camera hub to escape.
+1. **Episode 1 — Office (playable).** Dark, powered-down office building at night. Flashlight, four spear pieces hidden around desks and side rooms, a giant security-camera hub (Cyclops) built into the building's network. He must collect the pieces to assemble a spear and destroy the camera hub to escape.
 2. **Transit (playable, short).** He finds a way out of the building and boards a train.
 3. **Episode 2 — Train (playable).** Reach the front of the train. Mindless passengers on their phone try to grab you, and draw you in to use your phone, as holographic billboards outside display personalised ads like sirens.
 4. **Episode 3 — Casino district (playable).** The lure has two faces: **EVA**, a holographic host, and the games themselves (Lotus). Beating puzzles clears the mind-fog, and your only goal is to escape the casino.
@@ -110,13 +110,13 @@ There is one win: he gets home to his AI wife, Pen.
 ```mermaid
 flowchart TD
   skip["Skip-to-episode menu<br/>tutor / 10-minute path"]
-  stills["Cinematic: text scrawl, then stills<br/>office, desk"]
+  stills["Cutscene: captioned opening<br/>AI, termination, desk, Pen"]
   office["Playable: Episode 1 Office<br/>flashlight, spear, giant camera"]
   station["Playable: transit line<br/>boards the train"]
   train["Playable: Episode 2 Train<br/>phone-grabbers and billboards"]
   casino["Playable: Episode 3 Casino<br/>EVA lure and game-fog"]
   house["Playable: closing House<br/>enforcement drones"]
-  reunion["Cinematic: reunion with Pen"]
+  reunion["Cutscene: reunion with Pen"]
   stills --> office --> station --> train --> casino --> house --> reunion
   skip -.-> office
   skip -.-> train
@@ -134,7 +134,7 @@ flowchart TD
 | **Leo**                       | Odysseus                  | ![Leo](Images/concept-leo.png)<br/>_White shirt and red tie; same model all four episodes._ | Get home to Pen.                                                                  | Player. Replaced at work, not at home.                    |
 | **Pen**                       | Penelope                  | ![Pen](Images/concept-pen.png)<br/>_Watch HUD and chibi on the sheet are flavour; in this GDD she appears at the house reunion._ | Wait for Leo.                                                                     | Partner. Sincere. The only goal of the game.              |
 | **The Camera**                | Cyclops                   | ![The Camera](Images/concept-camera.jpg)<br/>_Sheet explores a sealed dark space with a torch; Episode 1 as shipped is the powered-down office tower, flashlight not torch._ | Watch, detain, keep the building sealed.                                          | First obstacle. Destroying it is how Leo beats Episode 1. |
-| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | The hazard of the train: a grab drags Leo back a carriage and burns his clock. They are a chorus, not named NPCs. |
+| **Passengers and billboards** | Sirens                    | ![Sirens](Images/concept-sirens.jpg)     | Hold attention. Grab, distract, stop the walk to the front.                       | The hazard of the train: a grab sends Leo back to the start of his carriage and burns his clock. They are a chorus, not named NPCs. |
 | **EVA**                       | Calypso / Lotus, combined | ![EVA](Images/eva_gameplay_sheet.jpg)<br/>_Holographic casino host._ | Keep Leo at the tables while the mind-fog closes in. | Beat her three games, clear the fog, and leave.           |
 | **Drones**                    | Suitors                   | ![Drones](Images/concept-drones.jpg)     | Occupy the house; bill the virus and the path home as damage, paid through death. | Last delay. "Get these bots out of here," then you win.   |
 
@@ -222,7 +222,8 @@ Controls stay identical across all four episodes
 | ---------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
 | WASD / Arrow keys      | Move Leo         | 2.5D movement along the room's walkable plane. Spear pieces are picked up by walking over them.             |
 | Space / E / Left click | Interact / Use   | Context-sensitive: throw the spear at the camera, hold to open a train carriage door, open a casino game, punch a drone. |
-| Space / Enter          | Continue         | Advances the story cards.                                                                                   |
+| Space (while grabbed)  | Struggle         | On the train, mashing Space while a passenger holds Leo pushes him back and shortens the grab. |
+| Space / Enter          | Continue         | Advances the controls card. Held for 1 s (or the mouse button), skips the current cutscene shot; a ring fills while held. |
 | Esc                    | Pause menu       | Includes the skip-to-episode tutor menu and volume sliders (see User Interface).                           |
 | Casino game keys       | Play a game      | Shell game `1`–`3`; blackjack `H` hit, `S` stand, `Space` next hand; slot machine `Space` pull, `1`–`5` predict; `Q` walks away. Each game shows its keys on its hint bar. |
 
@@ -239,20 +240,20 @@ Each of the four episodes gates progress behind one clear, escalating challenge.
 
 | Episode / Segment           | Target Length | Player Progression / What the Player Is Doing                                                                                                                         | Main Challenge                                                                                                                                    | Difficulty / Pressure Increase                                                                                                                                                   |
 | --------------------------- | ------------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Opening scrawl + stills** |          ~20s | Title-card copy, then office / desk. Not playable.                                                                                                                  | —                                                                                                                                                 | —                                                                                                                                                                                |
-| **1 — Office**              |        ~3 min | Find four scattered spear pieces made from office scrap, assemble the spear, and destroy the Camera-Cyclops built into the building's security hub to open the exit. | Navigate the darkened office floor while avoiding the camera's sweeping vision cone; once the spear is assembled, throw it to destroy the camera. | Limited visibility from a flashlight and flickering emergency lighting, with increasing risk of detection by the camera.                                                         |
-| **Transit**                 |          ~10s | A "The Journey Begins" card plays as the camera falls, then the objective becomes *Reach the train station*: walk from the office exit to the platform and board the train. No combat.                                                                                             | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
+| **Opening cutscene** | ~35s | Captioned cutscene shots: the AI Leo trained, his termination, the desk and the Trojan, Pen waiting at home. Not playable; holding Space, Enter or the mouse button for a second skips a shot. | —                                                                                                                                                 | —                                                                                                                                                                                |
+| **1 — Office**              |        ~3 min | Find four scattered spear pieces, assemble the spear, and destroy the Camera-Cyclops built into the building's security hub to open the exit. | Navigate the darkened office floor while avoiding the camera's sweeping vision cone; once the spear is assembled, throw it to destroy the camera. | Limited visibility from a flashlight and flickering emergency lighting, with increasing risk of detection by the camera.                                                         |
+| **Transit**                 |          ~10s | A short cutscene plays as the Eye goes down and Leo stumbles out, then the objective becomes *Reach the train station*: walk from the office exit to the platform. The next cutscene shows him boarding the train. No combat. | Walk to platform                                                                                                                                                                      | —                                                                                                                   |
 | **2 — Train**               |      ~1.5 min | Move through the train carriages and reach the front before time runs out.                                                                                            | Weave past phone-obsessed passengers; a grab sends Leo back to the start of the carriage, with the clock still running.                                                                          | Five carriages of passengers, four doors that must be held open while the crowd keeps reaching, all against a 90-second clock.                                                    |
 | **3 — Casino**              |      ~2.5 min | Beat **three numbered games** around EVA, in order: a shell game, blackjack and a rigged slot machine. Winning all three clears the mind-fog and unlocks the exit. | Beat each game through the fog while EVA's lure pulls at the room. | Each game gets harder round by round. Four mistakes in one game and the fog takes Leo: that game starts over, solved games stay solved. |
 | **4 — House**               |        ~2 min | Reach the house, clear **three waves** of drones, then reunite with Pen.                                                                                              | Doorstep drone clear-out rather than a boss health bar.                                                                                           | Wave 1 has three drones; Wave 2 has five; Wave 3 has ten. The last drone opens the front door; Pen appears in the doorway, and Leo interacts with her to trigger the reunion.                                |
 
-**Playable total:** approximately ten minutes. Skip-to-episode allows a tutor to see all four chapters within that window without requiring a full run.
+**Playable total:** the targets above add up to about ten minutes for a player who already knows each mechanic. First-time players take longer: in our think-aloud sessions the median full run was 17:05 (range 14:50–22:15), mostly because of retries ([REPORT.md, Evaluation Report](REPORT.md#think-aloud-results-t1t5)). Skip-to-episode is how a tutor sees all four chapters within ten minutes without a full run.
 
 Across the run, difficulty is paced by escalating **pressure**: tighter timing windows, more simultaneous threats, and less safe space. Leo's toolset—move, interact, throw—does not grow.
 
 ### Failure
 
-There is no game over screen and no permanent death. Losing a chapter, by being caught by the camera, running out of time on the train, or being overrun by drones, resets Leo to the start of the current episode only. Two chapters are gentler than that. In the casino, four mistakes in one of EVA's games restarts only that game. On the train, a grab returns Leo to the start of the carriage he was in rather than the front of the train, and the clock keeps running, so repeated grabs still cost him the episode. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
+There is no game over screen and no permanent death. Losing a chapter, by being caught by the camera, running out of time on the train, or being overrun by drones, resets Leo to the start of the current episode only. Three chapters are gentler than that. In the casino, four mistakes in one of EVA's games restarts only that game. On the train, a grab returns Leo to the start of the carriage he was in rather than the front of the train, and the clock keeps running, so repeated grabs still cost him the episode. At the house, a drone catch after the gate puts Leo back just inside the gate and restarts the waves, rather than at the far end of the street. Failure delays Leo's return to Pen, but never removes his progress permanently or changes the destination.
 
 
 ### Gameplay Mechanics
@@ -262,7 +263,7 @@ There is no game over screen and no permanent death. Losing a chapter, by being 
 **Episode 1 — Office (Camera / Cyclops).**
 
 - Explore a darkened, powered-down office floor lit only by Leo's flashlight and flickering emergency lighting, which defines what the player can see. The camera only sees Leo inside its red cone of light, with nothing blocking its line of sight.
-- Find four scattered spear pieces made from office scrap; walking over one picks it up.
+- Find four scattered spear pieces; walking over one picks it up. Each piece uses the same spear model as the finished spear, so the player can tell at a glance what they are collecting.
 - The last pickup automatically assembles the spear.
 - Throw the spear at the camera-Cyclops hub built into the building's security network: in range and in its line of sight, Interact sends the spear straight into the lens, destroying the hub and opening the exit.
 - Leo fails if he is caught in the camera's red vision cone with nothing blocking its view.
@@ -276,11 +277,11 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 2 — Train (Sirens).**
 
 - A single-direction dodging level: the goal is only ever to reach the front carriage.
-- Phone-fixated passengers reach out to grab Leo if he moves through their space. **A grab costs the carriage, not the run.** Leo is pulled toward the passenger for a brief beat, the screen edges flash red, and he is returned to the start of the carriage he was in. The clock does not stop, so being caught repeatedly still runs it down.
+- Phone-fixated passengers reach out to grab Leo if he moves through their space. **A grab costs the carriage, not the run.** Leo is pulled toward the passenger for a brief beat, the screen edges flash red, and he is returned to the start of the carriage he was in. The clock does not stop, so being caught repeatedly still runs it down. Mashing Space while held is a struggle: each press pushes Leo back from the passenger and shortens the grab, but it can never cancel a grab outright.
 - Four doors join the carriages. Holding Interact for about a second opens one, and Leo has to stay within reach of the door while it does, so a door beside a crowd is where the run is most at risk.
 - The Sirens are deadly, as they are in the Odyssey, where sailors who answer their song never leave. Leo survives the same way Odysseus does: by not stopping for them.
-- Holographic billboards scroll past the train windows in the background, each showing personalised ads; they are dressing / shader showcase only and never hold or fail Leo.
-- Must reach the front of the train within **90 seconds**. Running out of time is the second way to fail.
+- Holographic billboards scroll past the train windows in the background, each showing personalised ads. As a billboard passes Leo's carriage it turns red and its ad becomes an eye that follows him, then it goes back to its ad once it has passed. They are the visual half of the Sirens: the passengers are the physical threat, and the billboards are the city watching Leo the whole way down the train. Their scrolling is also what makes the train read as moving, since the carriage itself stays still. The eye is a warning, not a hazard: billboards never hold or fail Leo.
+- Must reach the front of the train within **90 seconds**. Running out of time is the only way to fail the episode; a grab only costs time.
 
 <div>
   <img src="Images/train_gameplay.png" alt="train gameplay" width="380">
@@ -308,7 +309,7 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 **Episode 4 — House (Drones / Suitors).**
 
 - A doorstep **clear-out**, not a boss with a health bar: drones arrive as corporate enforcement over the Trojan Horse virus ("get these drones out of here"). Target length ~2 min, then the reunion cinematic.
-- Combat uses the same two actions as every episode: move to outrun the drones and kite them around cover, `Interact`/`Use` to punch a drone once it's in range. A drone touching Leo resets the episode.
+- Combat uses the same two actions as every episode: move to outrun the drones and kite them around cover, `Interact`/`Use` to punch a drone once it's in range. A drone touching Leo restarts the fight from just inside the gate.
 - Three waves: three drones, then five, then ten on a larger doorstep arena so the final swarm has room to spread. The last drone opens the front door; Pen appears in the doorway, and Leo interacts with her to trigger the reunion.
 - The arena is broken up by solid cover (a parked car, crate stacks and planters). Drones path around it rather than through it, so Leo can loop an obstacle to split the swarm and pick drones off one at a time. Cover is walked around, never climbed, so no new controls are needed.
 - Drones are solid to each other as well as to cover, so a wave spreads out and approaches from several sides instead of stacking into one point.
@@ -327,10 +328,10 @@ Source: [gif source](https://www.youtube.com/watch?v=Se6BeI5HN-k&t=502s)
 *The Leossey* uses a **Stardew Valley–style angled third-person** 2.5D perspective: 3D-modelled spaces and characters viewed from a fixed, slightly-elevated angle, with camera-facing or layered sprite elements where needed (billboards, UI, some props). This was chosen over full 3D or flat 2D for three reasons:
 
 - **Readability under a 10-minute budget** — a fixed angled camera keeps the player oriented in four very different spaces (office, train, casino, house) without a free camera the player has to fight.
-- **Shader showcase** — the angled view gives room to spotlight per-episode lighting/surface shaders (flashlight falloff, holographic scanlines, mind-fog distortion, drone deformation) without needing full 3D lighting complexity.
+- **Room for per-episode effects** — the angled view keeps each chapter's effect in frame while the player is using it (the flashlight in the dark office, the billboards outside the train, the casino mind-fog, the drone hulls) without needing full 3D lighting complexity.
 - **WebGL performance ceiling** — see [Possible Challenges](#possible-challenges): capping to 2.5D lets us bound draw calls and overdraw (target 30 fps, 250 MB `Assets`) with NPC crowds (train) and swarms (house).
 
-Each episode is a **linear corridor/arena** - matching the "authored path, not a roguelike" design in Gameplay and Mechanics. Lengths match the Progression time-box: Office ~3 min, Transit ~10s, Train ~2 min, Casino ~2.5 min (three stations), House ~2 min (three waves).
+Each episode is a **linear corridor/arena** - matching the "authored path, not a roguelike" design in Gameplay and Mechanics. Lengths match the Progression time-box: Office ~3 min, Transit ~10s, Train ~1.5 min, Casino ~2.5 min (three stations), House ~2 min (three waves).
 
 ### Episode Layouts
 
@@ -383,9 +384,9 @@ flowchart LR
 | ------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Office  | Four spear piece pickups, assembled spear, the camera hub (Cyclops) | Pickups trigger on overlap and the last one assembles the spear; the spear flies straight into the lens when thrown in range; the hub is destroyed on hit and the exit unlocks. The camera's vision cone is the only fail volume — it resets the episode when Leo is caught in the red cone. |
 | Transit | Office exit, station platform, parked trains                              | Set dressing on a ~10-second walk to the objective. No pickups, no hazards, no enemies, nothing that can fail the run — Transit is a connector between Episodes 1 and 2, not a chapter and not a combat space.                                                                            |
-| Train   | Grabbing passengers (**a setback volume**), holographic billboards (**dressing / shader showcase**) | A grabbing passenger pulls Leo toward them for a short beat, then returns him to the start of his current carriage with the clock still running. **The 90-second timer is the only way to fail the episode outright.** The billboards outside the windows are non-interactive background — they showcase our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow) and never block, detect, or hold Leo. |
+| Train   | Grabbing passengers (**a setback volume**), holographic billboards (**the Sirens' watching eyes**) | A grabbing passenger pulls Leo toward them for a short beat, then returns him to the start of his current carriage with the clock still running. **The 90-second timer is the only way to fail the episode outright.** The billboards outside the windows use our custom holographic vertex/fragment shader (scanlines, flicker, fresnel glow). Each one turns red and shows an eye that follows Leo as it passes his carriage, so the city is visibly watching him. Their scrolling is also what makes the train read as moving. They never block, hold or fail Leo. |
 | Casino  | Three game stations — **1 shell game, 2 dealer's deck, 3 slot machine** — plus **EVA** in the centre diamond       | Three different games, played in order; an out-of-turn station thickens the fog. Four mistakes in one game restarts that game. A won game rolls the fog back around it, and winning all three opens the single exit. EVA is a lure, not a threat; the fog thickens on its own while the games are unsolved.        |
-| House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, Pen appears in the doorway, and Leo interacts with her to trigger the reunion. No boss health bar. Drones chase Leo and reset the episode on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
+| House   | Enforcement drones, three waves (3, then 5, then 10); solid cover (parked car, crate stacks, planters) | Clear-out on arrival; the last drone of wave 3 opens the front door, Pen appears in the doorway, and Leo interacts with her to trigger the reunion. No boss health bar. Drones chase Leo and restart the fight from the gate on contact; they path around cover and each other, so the cover is what Leo uses to split and outrun the swarm. |
 
 Objects & layout mood board
 
@@ -399,9 +400,9 @@ Objects & layout mood board
 
 - **Player movement**: simple character-controller movement (WASD/arrows) on a fixed-angle plane per episode — no free-look, no jump puzzles beyond simple traversal.
 - **Office — spear throw**: a straight-line projectile from player to camera, fired when Leo is in range and in the camera's line of sight; needs tuning against the flashlight shader's visibility radius and the flickering emergency lights so the throw is readable in low light (flagged as a risk in Possible Challenges).
-- **Train — dodge**: proximity-based hazard detection (grabbing passengers) rather than full ragdoll/physics. Contact suspends player input and pulls Leo toward the passenger through the same `CharacterController` for a short beat, then the episode restarts.
+- **Train — dodge**: proximity-based hazard detection (grabbing passengers) rather than full ragdoll/physics. Contact suspends player input and pulls Leo toward the passenger through the same `CharacterController` for a short beat, then returns him to the start of the carriage he was in. The 90 s clock keeps running, so only running out of time restarts the episode.
 - **Casino**: three station trigger-volumes that open 2D games, not physics-driven; no combat physics in this episode.
-- **House — combat**: hits are simple distance checks, not physics collisions: a punch lands on a drone within reach, and a drone that gets within touching distance of Leo resets the episode; three waves (peak of ten), kept within the WebGL frame budget.
+- **House — combat**: hits are simple distance checks, not physics collisions: a punch lands on a drone within reach, and a drone that gets within touching distance of Leo restarts the fight from the gate; three waves (peak of ten), kept within the WebGL frame budget.
 - **House — movement**: drones navigate on a baked NavMesh, treating cover and each other as solid, so they route around obstacles and spread out instead of stacking. Leo's character controller collides with the same cover. No rigidbody physics or knockback.
 
 ## Art and Audio
@@ -424,7 +425,8 @@ The game has 4 chapters, with 4 lighting styles. Across the game, we use low-pol
 
 | Swatch      | Name           | Used for                                                                          |
 | ----------- | -------------- | --------------------------------------------------------------------------------- |
-| `#F2EDE3`   | Paper          | Menus, wireframe UI, title cards (see [User Interface](#user-interface)) |
+| `#F2EDE3`   | Paper          | Text on the controls card and the closing title card; wireframe UI (see [User Interface](#user-interface)) |
+| `#F2B806`   | Signal yellow  | Pause menu buttons (including its skip-to-episode list) and its volume slider fills |
 | `#1A1815`   | Ink            | Menu text, rule lines, unlit geometry, the dark the flashlight cuts into          |
 | `#3A3D42`   | Concrete       | Untinted environment: desks, carriage panels, walls, road                 |
 | `#8C8F94`   | Dust           | Mid-value props and edge highlights, keeps silhouettes visible against background  |
@@ -439,7 +441,7 @@ The game has 4 chapters, with 4 lighting styles. Across the game, we use low-pol
 | `#8A4FD1`   | 3 — Casino  | Fog purple — EVA, the mind-fog, the games                   |
 | `#F2A33C`   | 4 — House   | Doorstep amber — porch light, Pen's window, the only warm accent in the game |
 
-Amber is used **only** at the house. Nothing earlier in the run is warm, so the reunion reads as arrival before any dialogue plays.
+In the world, amber is used **only** at the house. Nothing earlier in the run is warm, so the reunion reads as arrival before any dialogue plays.
 
 #### On the concept art in this document
 
@@ -448,7 +450,7 @@ The character and level images throughout this GDD are **2D illustrated concept 
 
 ### Sound and Music
 
-All audio is free to use and credited per clip in REPORT.md's [References](REPORT.md#references-and-external-resources): CC0, CC-BY and CC-BY-SA music and clips from OpenGameArt, Kenney and Freesound, Pixabay clips under the Pixabay Content License, freeSFX clips under the freeSFX licence, and five Episode 2 clips the team synthesised itself. Nothing ships with code attached. The brief is the same as the art direction — **one world, four moods** — with its own track per chapter: a low, tense loop in the Office, an upbeat loop on the Train, jazz in the Casino, and a battle loop at the House that gives way to a warm closing track when the front door opens.
+All audio is free to use and credited per clip in REPORT.md's [References](REPORT.md#references-and-external-resources): CC0, CC-BY and CC-BY-SA music and clips from OpenGameArt and Kenney, Pixabay clips under the Pixabay Content License, freeSFX clips under the freeSFX licence, and five Episode 2 clips the team synthesised itself. Nothing ships with code attached. The brief is the same as the art direction — **one world, four moods** — with its own track per chapter: a low, tense loop in the Office, an upbeat loop on the Train, jazz in the Casino, and a Greek-pantheon battle track at the House that gives way to a warm closing track when the front door opens. The story cutscenes share one track of their own ("The_Odyssey"): it plays in full over the opening, and its opening chords, cut before the guitar comes in, loop under the intros to Chapters II, III and IV. Each chapter's track fades in when play starts. The opening hands straight over to the Office loop on Chapter I's title shot.
 
 
 | Episode          | Player SFX                                                                    | World / ambient                                                                                   | Music                                                                       |
@@ -457,7 +459,7 @@ All audio is free to use and credited per clip in REPORT.md's [References](REPOR
 | **1 — Office**   | Spear piece pickup chime, spear throw whoosh                                  | Camera alarm when Leo is spotted, machine-death burst when the camera is destroyed, office doors, night crickets | Low, tense loop ("When the Shadows Gather")                               |
 | **2 — Train**    | A passenger grabbing Leo (fail), forcing a carriage door                      | Passenger phone ping (the tell before a grab), carriage door sliding open, carriage cleared       | Upbeat loop ("Catchy")                                                      |
 | **3 — Casino**   | Game opened, wrong pick or call (fog thickens), game lost, game won           | Cup shuffles, card flips and shuffles, slot crank and payout, cash register, EVA's spoken praise  | Jazz loop ("Jazz Aug 30")                                                   |
-| **4 — House**    | Drone destroyed (shatter), wave arrives, wave cleared                         | Drone engine hum, front door opening, gate shutting, porch crickets                               | Battle loop ("Cynic Battle Loop"), crossfading to "Together" as the front door opens for the reunion |
+| **4 — House**    | Drone destroyed (shatter), wave arrives, wave cleared                         | Drone engine hum, front door opening, gate shutting, porch crickets                               | Battle loop ("Sons of the Storm", trimmed so the drums land as wave 1 arrives), crossfading to "Finally Home" as the front door opens for the reunion |
 
 **Sources used** (every clip and track is credited individually in REPORT.md's [References](REPORT.md#references-and-external-resources)):
 
@@ -466,7 +468,6 @@ All audio is free to use and credited per clip in REPORT.md's [References](REPOR
 | ---------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------------------------------------------------- |
 | [OpenGameArt — audio](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13)      | CC0 / CC-BY / CC-BY-SA (GPL avoided) | All music; Office alarm, throw whoosh and camera destroyed; crickets |
 | [Kenney — Audio packs](https://kenney.nl/assets/category:Audio)                                     | CC0                            | Footsteps, doors, pickup chime, drone hum, shatter and wave sounds |
-| [Freesound](https://freesound.org)                                                                  | CC0 — checked per clip         | Opening story-card knock                                    |
 | [Pixabay Sound Effects](https://pixabay.com/sound-effects/)                                         | Pixabay Content License        | Casino wrong-answer buzzer, card shuffle and EVA's spoken praise |
 | [freeSFX](https://www.freesfx.co.uk/)                                                               | freeSFX End User License (credit with site URL) | Casino game sounds: cups, cards, slot crank and payout, win and lose stings |
 
@@ -498,7 +499,7 @@ All third-party assets are artistic only — models, textures, animations, audio
 
 ### Aesthetic
 
-The menus are deliberately **paper-and-ink**: the flat off-white, hand-ruled look in the wireframes below is the shipped aesthetic rather than a placeholder for something glossier, because the framing UI belongs to Leo — an office worker with a paper trail — and not to the city that replaced him. Everything drawn *inside* the world is the opposite, **neon-on-dark**: the objective prompt, interact prompt and episode title card pick up the chapter's own light (camera red, holographic cyan, fog purple, doorstep amber), so the HUD reads as part of the environment it sits in instead of a layer on top of it. The skip-to-episode menu is styled and labelled like every other menu rather than hidden as a debug screen, because it is a deliberate part of the design: it exists so a tutor can see all four chapters inside ten minutes without a clean run.
+The pause menu is a **dimmed freeze-frame**: the live scene stays visible under a dark overlay, with solid signal-yellow buttons and dark labels on top, so the player can see exactly where they stopped. The controls card keeps a **paper-and-ink** feel in a dark form: off-white paper text on a near-black panel (the closing title card is the same paper text in the menu title's Anton, over a dimmed freeze of the last shot instead of the panel), because the framing text belongs to Leo — an office worker with a paper trail — and not to the city that replaced him. The main menu sits over a live **neon cityscape** (drones overhead, traffic on the street) with cyan-outlined buttons, so the first screen already shows the city Leo has to cross. The wireframes below show the layout of these screens, not their final look. Everything drawn *inside* the world is **neon-on-dark**: the objective prompt, interact prompt and the chapter titles in each intro cutscene pick up the chapter's own light (camera red, holographic cyan, fog purple, doorstep amber), so the HUD reads as part of the environment it sits in instead of a layer on top of it. Story beats are told in cutscenes with large white captions at the bottom of the screen. Each caption has a dark outline and a soft shadow instead of a backing band, so it reads over any shot without covering it, and it never sits over the HUD. The skip-to-episode menu is styled and labelled like every other menu rather than hidden as a debug screen, because it is a deliberate part of the design: it exists so a tutor can see all four chapters inside ten minutes without a clean run.
 
 ### HUD
 
@@ -509,17 +510,17 @@ Minimal HUD so the frame stays on the world, not the UI, across a 10-minute run:
 | ------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | Objective prompt   | Always, top or corner       | Short current-goal text per episode (e.g. "Find spear pieces", "Reach the front carriage", "Solve the games", "Clear the drones") |
 | Interact prompt    | Near an interactable object | Contextual hint (puzzle station, door, Pen); spear pieces are walk-over pickups, and the throw hint is part of the objective text once the spear is assembled                                                                                   |
-| Episode title card | On episode entry            | Brief fade-in title (e.g. "Episode 1 — Office") reused as the skip-menu label                                                     |
+| Chapter title      | In each chapter's intro cutscene | The chapter's numeral and name (e.g. "CHAPTER I — THE CYCLOPS") over the intro shot, before play starts                                  |
 
 
-No health bar/score HUD — failure is binary per episode (caught/grabbed/out of time/overrun resets the episode, per Story and Narrative; in the casino only the current game resets), so a fail state is communicated as a quick prompt + restart rather than a persistent meter.
+No health bar/score HUD — failure is binary per episode (caught/out of time/overrun resets the episode, per Story and Narrative; a train grab only sends Leo back to the start of his carriage, and in the casino only the current game resets), so a fail state is communicated as a quick prompt + restart rather than a persistent meter.
 
 ### Menus
 
 
 | Menu                 | Access                      | Contents                                                                                                                                                                      |
 | -------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Main menu            | Game launch                 | Start, Skip-to-Episode, Quit (desktop and editor only; hidden in the browser build, where quitting does nothing)                                                             |
+| Main menu            | Game launch                 | Start, Skip-to-Episode, Master / Music / SFX volume sliders (the same saved settings as the pause menu), Quit (desktop and editor only; hidden in the browser build, where quitting does nothing) |
 | Skip-to-Episode menu | Main menu, or pause menu    | Direct entry into Office / Train / Casino / House — required so a tutor can review all content inside the 10-minute mark without a full playthrough (see Possible Challenges) |
 | Pause menu           | In-episode, Esc/pause input | Resume, Skip-to-Episode, Master / Music / SFX volume sliders (saved between scenes), Quit to main menu. All game audio pauses while it is open.                              |
 
@@ -551,12 +552,12 @@ Low-fi structural renders. Full interactive version: [ui-wireframes.html](https:
 
 | Package                    | Version | Used for                                                                                             |
 | -------------------------- | ------- | ---------------------------------------------------------------------------------------------------- |
-| `com.unity.inputsystem`    | 1.19.0  | All keyboard and mouse input: movement, interact/throw, casino game keys, story cards, pause menu    |
+| `com.unity.inputsystem`    | 1.19.0  | All keyboard and mouse input: movement, interact/throw, casino game keys, cutscene skip, controls card, pause menu    |
 | `com.unity.ai.navigation`  | 2.0.13  | Ep 4 drones path around cover and each other on a baked NavMesh                                      |
-| `com.unity.timeline`       | 1.8.12  | Planned for the final build: opening still-image sequence and reunion cinematic (M1 uses text cards) |
+| `com.unity.timeline`       | 1.8.12  | Installed but unused: the cutscenes are keyframed in code by the team's own rig (`TrailerRig`) instead |
 | `com.unity.cloud.gltfast`  | 6.16.0  | Imports the Ep 3 Sketchfab props and rooftop (`.gltf` / `.glb`)                                       |
 
-The fixed angled camera (`EpisodeCamera`) and every visual effect (flashlight, bloom, holographic billboards, mind-fog, drones) are our own scripts and Cg/HLSL shaders rather than package features.
+The fixed angled camera (`EpisodeCamera`) and every visual effect (flashlight lens and flicker, bloom, holographic billboards, mind-fog, drones) are our own scripts and Cg/HLSL shaders rather than package features. The flashlight beam itself is a standard Unity spot light.
 
 
 ### Version control
@@ -605,8 +606,9 @@ The fixed angled camera (`EpisodeCamera`) and every visual effect (flashlight, b
 
 ### Timeline
 
+The table below is the plan we made in Project 1, kept for reference. The Project 2 schedule we actually followed, from the evaluation demo through testing, fixes and the final report, is in the [timeline in `REPORT.md`](REPORT.md#timeline).
 
-| Deliverable                               | Owner      | W6 (now–30 Aug) | W7 (31 Aug–6 Sep) | W8 (7–13 Sep) | W9 (14–20 Sep) | P2 (21 Sep–4 Nov) |
+| Deliverable                               | Owner      | W6 (24–30 Aug)  | W7 (31 Aug–6 Sep) | W8 (7–13 Sep) | W9 (14–20 Sep) | P2 (21 Sep–4 Nov) |
 | ----------------------------------------- | ---------- | --------------- | ----------------- | ------------- | -------------- | ----------------- |
 | GDD sections                              | All        | ████            | ██                |               |                |                   |
 | GDD assembly + **M2 submit (6 Sep)**      | Ishan      |                 | ████              |               |                |                   |
@@ -633,9 +635,9 @@ Real risks for *The Leossey* — scoped to this game, not generic Unity advice. 
 | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Four distinct chapters in one 10-minute game, don't cohesively blend or get too large** | Office (explore / build / use), train (dodge passengers & move forward), casino (clear puzzles / fog), and house (drone clear-out) each need a working loop. Scope creep on any one episode eats the others and breaks the tutor 10-minute path.                        | Confirm a clear order before Week 7, and what to cut first: shorten casino puzzles first, then simplify the drone fight to a clear-out, **never** cut the homecoming or reunion. Prototype one episode each (E.g. Ishan: office; Shwethan: train; Sean: casino; Skanda: house) so chapters are proven in isolation before assembly. |
 | **2.5D camera + WebGL performance (30 fps, 250 MB** `Assets`**)**                         | Stardew-style angled third person plus train NPCs, billboards, and a drone swarm on the doorstep can spike draw calls and overdraw in WebGL, especially with shaders running.                                                                                         | Cap visible NPCs and layers per scene; use simple sprites and materials that are batch-friendly in the prototype builds. Map each episode's performance on the WebGL trial submit; if train or house dips, reduce density before adding polish.                                                                                   |
-| **Office readability vs spear throw + flashlight shader**                                 | Episode 1 is dark by design. The player must find spear pieces, build and throw it, and destroy the Cyclops camera while a custom flashlight shader and flickering emergency lights define what is visible — bad contrast or throw feedback makes the opening chapter unplayable. | Prototype office + flashlight shader together in Week 7 (Ishan). Test throw arc and piece pickup against lit vs unlit areas early; tune shader radius and a simple aim indicator before art polish.                                                                                                                               |
+| **Office readability vs spear throw + flashlight**                                        | Episode 1 is dark by design. The player must find spear pieces, build and throw it, and destroy the Cyclops camera while the flashlight's spot light (with our custom glowing-lens shader) and flickering emergency lights define what is visible — bad contrast or throw feedback makes the opening chapter unplayable. | Prototype office + flashlight together in Week 7 (Ishan). Test throw arc and piece pickup against lit vs unlit areas early; tune the light's radius and a simple aim indicator before art polish.                                                                                                                               |
 | **Four students working on one Unity project and one Repo**                               | Parallel work on levels, shaders, UI, and opening stills in the same repo could cause merge conflicts and broken scenes — especially near Milestone 2 assembly and Milestone 3 prototype deadlines.                                                                    | Named ownership per episode and shader; one person combines (Ishan) for the GDD. Branch per feature, merge through Discord review; keep shared scenes (`StartScene`, skip menu) owned by one person per week. Skanda to manage github, resolve merge conflicts, ensure branch protection.                                         |
-| **Shader rules (handwritten vert/frag only, no Shader Graph)**                            | Project 2 requires **two custom vertex/fragment shaders** and **one custom particle system**, fully integrated into gameplay. Shaders in the build: `FlashlightLens` and `SimpleBloom` (Office), `HolographicBillboard` (Train), `CasinoMindFog` (Casino) and `DroneShader` (House); particle system: `DroneShatter`, the burst when a drone is punched. *The Leossey* leans on lighting (office flashlight/emergency lighting, train/casino/house effects), so Shader Graph is impractical and a shader that only runs in editor fails the spec.                    | Assign one shader owner per effect; implement in `.shader` files only. Week 7 deliverable: each prototype scene shows its shader in a WebGL build, not just Scene view.                                                                                                                                                           |
+| **Shader rules (handwritten vert/frag only, no Shader Graph)**                            | Project 2 requires **two custom vertex/fragment shaders** and **one custom particle system**, fully integrated into gameplay. The two submitted for assessment are `DroneShader` (House: the drones' hull ripple and threat glow) and `HolographicBillboard` (Train billboards, reused on EVA in the Casino); the particle system is `DroneShatter`, the burst when a drone is punched. All three are documented in [REPORT.md](REPORT.md#shaders-and-special-effects). The build also uses three more shaders of our own that are not submitted for assessment: `FlashlightLens` and `SimpleBloom` (Office) and `CasinoMindFog` (Casino). *The Leossey* leans on lighting (office flashlight/emergency lighting, train/casino/house effects), so Shader Graph is impractical and a shader that only runs in editor fails the spec.                    | Assign one shader owner per effect; implement in `.shader` files only. Week 7 deliverable: each prototype scene shows its shader in a WebGL build, not just Scene view.                                                                                                                                                           |
 | **Episode length vs skip-to-episode tutor path**                                          | Requirement for tutor to see all content in 10 minutes. If game runs long, the full run exceeds the window even with fast playthrough.                                                                                                                                | Time-box each episode in the GDD (target minutes per chapter). Cut puzzle count / office floor size before cutting episodes. Finally, add a skip button to the pause menu to enable easy skipping ahead for a tutor, if sections remain too long to complete in 10 minutes.                                                       |
 | **Narrative–mechanics drift across sections in GDD**                                      | Odyssey-inspired story (Cyclops camera, Siren grabs, Lotus casino, Suitor drones) must stay across Overview, Narrative, mechanics, and layouts. Contradictions confuse game implementation and weaken feasibility of the game.                                        | This GDD treats **Story and Narrative** as the source of truth; mechanics and layouts reference episode chapters without inventing new terms. Short alignment pass, reviewing all the work before submission.                                                                                                                     |
 
@@ -654,7 +656,6 @@ Asset sources that ship in the build. Every individual model, music track and so
 | [Quaternius](https://quaternius.com) — [Ultimate Modular Men Pack](https://quaternius.com/packs/ultimatemodularcharacters.html) | CC0 | Leo's model (recoloured) and animations |
 | [Sketchfab](https://sketchfab.com/3d-models?features=downloadable) | CC-BY 4.0 (each model listed below) | Ep 3 casino props and rooftop |
 | [OpenGameArt](https://opengameart.org) — [audio](https://opengameart.org/art-search-advanced?field_art_type_tid%5B%5D=13) | CC0 / CC-BY / CC-BY-SA (GPL avoided) | All music; Ep 1 alarm, throw whoosh and camera destroyed; crickets |
-| [Freesound](https://freesound.org) | CC0 — verified per clip | Opening story-card knock |
 | [Pixabay — Sound Effects](https://pixabay.com/sound-effects/) | Pixabay Content License | Ep 3 casino sound effects (some clips edited by the team) |
 | [Kenney — Audio packs](https://kenney.nl/assets/category:Audio)                                                                                                                                                                                                                                   | CC0                             | Interface, impact and interaction SFX                        |
 | [Unity Asset Store](https://assetstore.unity.com)                                                                                                                                                                                                                                                 | Per-asset                       | Artistic imports only                                        |
@@ -702,7 +703,7 @@ Third-party imagery used **inside this document only**, as tone and gameplay ref
 | ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | [Unity Manual](https://docs.unity3d.com/Manual/index.html) and [Scripting API](https://docs.unity3d.com/ScriptReference/) | General Unity reference                |
 | [Unity ShaderLab / Cg-HLSL documentation](https://docs.unity3d.com/Manual/SL-Reference.html)                              | Shader authoring reference             |
-| [Project specification](https://github.com/feit-comp30019/project-1-specification)                                        | Assignment requirements                |
+| [Project 1 specification](https://github.com/feit-comp30019/project-1-specification) | Original GDD design requirements, which still apply in Project 2 |
 | COMP30019 workshops [4](https://github.com/feit-comp30019/workshop-4), [5](https://github.com/feit-comp30019/workshop-5), [6](https://github.com/feit-comp30019/workshop-6) | Drone shader: sine displacement (4), Blinn-Phong lighting (5), layered sums of sines (6) |
 
 
@@ -717,7 +718,8 @@ Every use of an AI tool **in producing this document** is itemised below, per th
 | Mermaid diagrams (Story flow, Core Loop, Levels connectivity) | Claude (Cursor chat) | Turned the team's locked chapter order and per-episode challenge loops into Mermaid flowchart markdown. Episode list and mechanics were already decided in Story / Gameplay; the tool only wrote the diagram syntax. Prompt: *"Turn this chapter order into Mermaid flowchart markdown."* |
 | User Interface — wireframes (`Images/wireframe-*.png`) | Claude Opus 5 | The UI structure — which screens exist, what is on each, the paper-and-ink aesthetic — is the team's design, written up in *User Interface*. AI was used only to write [`render_wireframes.py`](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/wireframes/render_wireframes.py), which screenshots the wireframe frames out of [`ui-wireframes.html`](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/wireframes/ui-wireframes.html) so the PNGs cannot drift from the interactive version. Not an image generator — the script and page are in the Project 1 repo. |
 | Episode Layouts — `Images/office-floorplan.jpg`, `Images/casino-floorplan.jpg`, `Images/house-floorplan.jpg` | Claude Opus 5, rendering through Matplotlib; updated with Claude Opus 5.5 (Claude Code) | The layouts are team design decisions, taken from the locked Levels and Gameplay text (corridor + spear-piece pockets + camera hub at the far end; EVA centred with three stations on a ring, one exit; fenced doorstep arena with cover). AI was used only to draw them: it wrote the [plotting script](https://github.com/feit-comp30019/2026s2-project-1-goats-unite/blob/main/docs/floorplans/make_floorplans.py), which renders the sketches deterministically. Not an image generator — no AI-generated pixels, and the script is in the Project 1 repo. For M1, Claude Code edited a local copy of that script so the office and casino sketches match the build (Leo starts in the lobby, four spear pieces, exit to the train station; the three shipped casino games and the four-mistake rule) and re-rendered them; the House sketch is unchanged. Prompt: *"Draw a paper-style top-down sketch of Episode 1: crash site at one end, main corridor, two side offices as spear-piece pockets, camera hub at the far end, exit beyond it. Then a second sketch of the casino ring: EVA centre, three stations, one exit."* |
-| Art and Audio — *Art Style* and *Sound and Music* subsections | Claude Opus 5 (Claude Code) | Drafted the prose for these two subsections from decisions the team had already locked elsewhere in this GDD: the per-episode light colours stated in *User Interface*, the low-poly / smooth-shaded style target stated in *Assets*, and the team-written per-episode list of sound events. The tool proposed the palette hex values and the shape-language wording; both were reviewed and confirmed by the team before commit. Also used to check this GDD against the project specification and list defects to fix. No design decision originated with the tool. |
+| Art and Audio — *Art Style* and *Sound and Music* subsections | Claude Opus 5 (Claude Code) | Drafted the prose for these two subsections from decisions the team had already locked elsewhere in this GDD: the per-episode light colours stated in *User Interface*, the low-poly / smooth-shaded style target stated in *Assets*, and the team-written per-episode list of sound events. The tool proposed the palette hex values and the shape-language wording; both were reviewed and confirmed by the team before commit. Also used to check this GDD against the project specification and list defects to fix. Later used to update the *Sound and Music* track names and credits after the team swapped in new opening, fight and ending tracks. No design decision originated with the tool. |
+| Final consistency pass (Overview, Progression, Gameplay Mechanics, Objects, Art Style palette, User Interface, Possible Challenges) | Claude (Claude Code) | Checked this GDD against the shipped build and the evaluation results, then redrafted the passages that no longer matched: the ten-minute claim (now stated as a design target, with the measured first-run times), the role of the train billboards, the stale story-card mentions, and which two shaders are submitted for assessment. No design decision originated with the tool, and the team reviewed every change. |
 | Story Stills | MetaAI | Generating Images for intro exposition story beats |
 | Story still 1 — office (`Images/still-01-office.jpg`) | MetaAI | Initial Prompt:  New Scene, opening game exposition 2D comic panel: LEO (from the reference) at his workstation at his office. A seemingly completely regular beige cubicle office. except all the other coworkers are AI, he works as a data janitor. |
 | Story still 2 — desk / USB (`Images/still-03-desk.png`) | MetaAI | Used for initial generation but had to be further edited with Canva. Prompt (same message thread as first still): LEO inserting a black plain USB, make his expression such that he is looking over his shoulder / trying to be sneaky. keep all else constant. |

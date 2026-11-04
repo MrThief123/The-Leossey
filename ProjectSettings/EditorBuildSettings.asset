@@ -48,10 +48,28 @@ EditorBuildSettings:
     path: Assets/Scenes/Trailer/Trailer_Mast.unity
     guid: 0788c030860bc4b2bbe705d5827629e2
   - enabled: 1
-    path: Assets/Scenes/Trailer/Trailer_DroneBurst.unity
-    guid: 7071b553599f4407b858f73f6d7cd397
-  - enabled: 1
     path: Assets/Scenes/Trailer/Trailer_Home.unity
     guid: 2904cf1650fb742d4a50098d82e89397
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_EyeDown.unity
+    guid: 76f49beb482d949e2964d65ebf302570
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_Station.unity
+    guid: 99f45cf0a55b141a79557153e3d6fdcb
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_TrainArrival.unity
+    guid: 3cf8b6728738246a4aba58356c9e2d68
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_EvaTalk.unity
+    guid: 030ca719924684ddb9f27c669d533032
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_DroneOpening.unity
+    guid: 4da26271f4eda4044bb01a18b91695f2
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_PenReveal.unity
+    guid: f1afa3f82fac546c0a2d3912915c58b7
+  - enabled: 1
+    path: Assets/Scenes/Trailer/Trailer_Blackout.unity
+    guid: 2d5a22276c48441569a0b694cab199dc
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

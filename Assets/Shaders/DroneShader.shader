@@ -13,8 +13,9 @@
 // Layered sums-of-sines approach from workshop 6:
 // https://github.com/feit-comp30019/workshop-6
 
-//Linear ticket: 
+//Linear ticket:
 // GRA-47: vertex displacement + Blinn-Phong shading
+// P2 extension: threat glow (_Threat/_TargetDir from Drone.cs).
 
 //UNITY_SHADER_NO_UPGRADE
 
@@ -41,6 +42,17 @@ Shader "COMP30019/DroneShader"
 
 		// per-drone offset from DronePhase, as object-to-world phase tied speed to position.
 		_Phase ("Phase offset", Range(0.0, 6.2831853)) = 0.0
+
+		// the side facings Leo heats up as the drone closes in
+		// HDR so it can go past 1 and read as hot against the copper crests
+		[HDR] _HeatColour ("Heat colour", Color) = (2.0, 0.15, 0.05, 1.0)
+		_HeatPower ("Heat facing power", Range(0.5, 8.0)) = 1.5
+		_PulseRate ("Heat pulse rate", Range(0.0, 20.0)) = 8.0
+		_ThreatSwell ("Amplitude gain at full threat", Range(0.0, 3.0)) = 1.0
+
+		// set every frame by Drone.cs
+		[HideInInspector] _Threat ("Threat", Range(0.0, 1.0)) = 0.0
+		[HideInInspector] _TargetDir ("Direction to Leo (world)", Vector) = (0.0, 0.0, 1.0, 0.0)
 	}
 	SubShader
 	{
@@ -68,6 +80,12 @@ Shader "COMP30019/DroneShader"
 			uniform float _NormalFix;
 			uniform float _MaxTilt;
 			uniform float _Phase;
+			uniform float4 _HeatColour;
+			uniform float _HeatPower;
+			uniform float _PulseRate;
+			uniform float _ThreatSwell;
+			uniform float _Threat;
+			uniform float4 _TargetDir;
 
 			// picked so they're not parallel / axis-aligned
 			static const float3 WAVE_DIR_0 = normalize(float3(1.0, 0.35, 0.15));
@@ -103,10 +121,14 @@ Shader "COMP30019/DroneShader"
 				vertOut o;
 
 				float3 position = v.vertex.xyz;
+
+				// the hull swells as Leo gets close. Amplitude, not speed:
+				float amplitude = _Amplitude * (1.0 + _Threat * _ThreatSwell);
+
 				// three octaves + _Phase from DronePhase (MaterialPropertyBlock)
-				float4 wave = Wave(position, WAVE_DIR_0, _Frequency, _Amplitude, _Speed, _Phase)
-				            + Wave(position, WAVE_DIR_1, _Frequency * 2.0, _Amplitude * 0.5, _Speed * 1.6, _Phase)
-				            + Wave(position, WAVE_DIR_2, _Frequency * 4.0, _Amplitude * 0.25, _Speed * 2.3, _Phase);
+				float4 wave = Wave(position, WAVE_DIR_0, _Frequency, amplitude, _Speed, _Phase)
+				            + Wave(position, WAVE_DIR_1, _Frequency * 2.0, amplitude * 0.5, _Speed * 1.6, _Phase)
+				            + Wave(position, WAVE_DIR_2, _Frequency * 4.0, amplitude * 0.25, _Speed * 2.3, _Phase);
 
 				// displace along normal so the hull doesn't open up
 				float4 displaced = float4(position + v.normal.xyz * wave.w, 1.0);
@@ -153,7 +175,13 @@ Shader "COMP30019/DroneShader"
 				float3 H = normalize(V + L);
 				float3 spe = _LightColor0.rgb * _Ks * pow(saturate(dot(N, H)), _SpecN);
 
-				return float4(amb + dif + spe, _BaseColour.a);
+				// threat glow: the rippled normal facing Leo heats up. added lighting
+				float facing = pow(saturate(dot(N, normalize(_TargetDir.xyz))), _HeatPower);
+				float pulse = 0.65 + 0.35 * sin(_Time.y * _PulseRate + _Phase);
+				float heat = facing * lerp(0.35, 1.0, crest) * _Threat * pulse;
+				float3 glow = _HeatColour.rgb * heat;
+
+				return float4(amb + dif + spe + glow, _BaseColour.a);
 			}
 			ENDCG
 		}

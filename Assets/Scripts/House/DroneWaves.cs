@@ -35,6 +35,14 @@ public class DroneWaves : MonoBehaviour
     // How long after Leo walks through the gate before the first wave.
     [SerializeField] private float arrivalDelay = 3.0f;
 
+    // Where Leo starts again if a drone catches him: just inside the gate.
+    // Before this, a catch sent him back to the far end of the street, a
+    // long walk back to the fight every time.
+    [SerializeField] private Vector3 retryPoint = new Vector3(0.0f, 0.1f, -16.5f);
+
+    // Static so it survives the scene reload after a catch.
+    private static bool reachedGate;
+
     // Turned on once Leo is through, so he can't go back out to the street.
     [SerializeField] private GameObject gateBlocker;
 
@@ -57,8 +65,9 @@ public class DroneWaves : MonoBehaviour
     [Header("Punch ring")]
     // A flat ring around Leo's feet showing how far the punch reaches, shown
     // only during the fight. Playtesters couldn't tell (GRA-99). Drawn at
-    // 2.4 m, just inside the measured 2.65 m punch range at hover height, so
-    // a drone inside the ring can always be punched.
+    // 2.1 m, just inside the ~2.3 m punch range at hover height, so a drone
+    // inside the ring can always be punched. Was 2.4 m / 2.65 m, but the
+    // fight was too easy in the retest.
     [SerializeField] private Transform punchRing;
 
     [Header("Sounds")]
@@ -90,6 +99,17 @@ public class DroneWaves : MonoBehaviour
 
         HUD.SetObjective("Get home");
         if (this.punchRing != null) this.punchRing.gameObject.SetActive(false);
+
+        // A fresh visit to the episode starts at the end of the street.
+        if (!GameFlow.Retrying) reachedGate = false;
+
+        // Caught after the gate: skip the walk and start the fight again.
+        if (reachedGate && player != null)
+        {
+            player.GetComponent<PlayerController>().Teleport(this.retryPoint);
+            if (this.rig != null) this.rig.SnapToTarget();
+            StartFight();
+        }
     }
 
     // LateUpdate, so the ring follows Leo after he has moved this frame.
@@ -103,7 +123,13 @@ public class DroneWaves : MonoBehaviour
     {
         // Only start once, even if Leo steps back and forth over the line.
         if (this.started || !other.CompareTag("Player")) return;
+        StartFight();
+    }
+
+    private void StartFight()
+    {
         this.started = true;
+        reachedGate = true;
 
         if (this.gateBlocker != null) this.gateBlocker.SetActive(true);
         PlaySound(this.gateClip);

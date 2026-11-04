@@ -68,6 +68,12 @@ public class TrailerRig : MonoBehaviour
         public Renderer renderer;
         public float t0, t1;
         [ColorUsage(false, true)] public Color a, b;
+
+        // Above zero, the glow cuts out in short irregular blinks between t0
+        // and t1, like a faulty screen. Zero is a plain fade from a to b.
+        // The blinks run on real time, not the shot clock, so they keep going
+        // over a frozen last frame.
+        public float flickerFreq;
     }
 
     [Serializable]
@@ -197,7 +203,10 @@ public class TrailerRig : MonoBehaviour
             if (g.renderer == null) continue;
             Material mat = g.renderer.material;
             mat.EnableKeyword("_EMISSION");
-            mat.SetColor("_EmissionColor", Color.Lerp(g.a, g.b, Frac(t, g.t0, g.t1)));
+            Color c = Color.Lerp(g.a, g.b, Frac(t, g.t0, g.t1));
+            bool flickering = g.flickerFreq > 0.0f && t >= g.t0 && t < g.t1;
+            if (flickering && Mathf.PerlinNoise(Time.unscaledTime * g.flickerFreq, 0.37f) < 0.3f) c = Color.black;
+            mat.SetColor("_EmissionColor", c);
         }
 
         foreach (TextKey k in this.textKeys)

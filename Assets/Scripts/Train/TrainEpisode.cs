@@ -40,10 +40,13 @@ public class TrainEpisode : MonoBehaviour
     // it he can land inside someone's radius and be grabbed on the next frame.
     [SerializeField] private float respawnGrace = 1.2f;
 
-    [Header("Audio (clips assigned once GRA-66 lands)")]
+    [Header("Audio")]
     [SerializeField] private AudioSource sfx;
     [SerializeField] private AudioClip grabbedClip;
     [SerializeField] private AudioClip completeClip;
+
+    // Hashed once rather than on every call.
+    private static readonly int WatchTargetId = Shader.PropertyToID("_WatchTarget");
 
     private PlayerController leo;
 
@@ -128,6 +131,10 @@ public class TrainEpisode : MonoBehaviour
 
         if (this.player == null) return;
 
+        // Every billboard reads this to "watch" Leo as it passes his carriage.
+        // A global, so the 30 panels need no reference to him.
+        Shader.SetGlobalVector(WatchTargetId, this.player.position);
+
         // Bank the furthest door he has walked through.
         foreach (var z in this.checkpointZ)
         {
@@ -194,7 +201,7 @@ public class TrainEpisode : MonoBehaviour
 
         // Same failure shape as every other episode: reset to the start of
         // this chapter, no game-over screen, no branch (GDD, Failure).
-        if (this.flow != null) this.flow.RestartEpisode(reason);
+        if (this.flow != null) this.flow.RestartEpisode(reason, "TIME'S UP");
     }
 
     private void Complete()

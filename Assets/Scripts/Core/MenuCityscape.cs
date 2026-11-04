@@ -72,7 +72,7 @@ public static class MenuCityscape
 
     private static void HideMenuBackgrounds()
     {
-        var canvas = Object.FindFirstObjectByType<Canvas>();
+        var canvas = MenuLook.MenuCanvas();
         if (canvas == null) return;
 
         HideBackground(canvas.transform.Find("MainMenu/Background"));
@@ -260,9 +260,8 @@ public static class MenuCityscape
 
         for (int i = 0; i < centres.Length; i++)
         {
-            var drone = Object.Instantiate(prefab, parent);
+            var drone = SpawnStripped(prefab, parent);
             drone.name = "MenuDrone";
-            StripGameplayComponents(drone);
 
             var patrol = drone.AddComponent<Patrol>();
             patrol.centre = centres[i];
@@ -278,10 +277,22 @@ public static class MenuCityscape
     // no colliders, since here it's purely decorative.
     private static void StripGameplayComponents(GameObject instance)
     {
-        foreach (var behaviour in instance.GetComponentsInChildren<MonoBehaviour>()) Object.Destroy(behaviour);
-        foreach (var collider in instance.GetComponentsInChildren<Collider>()) Object.Destroy(collider);
-        foreach (var agent in instance.GetComponentsInChildren<UnityEngine.AI.NavMeshAgent>()) Object.Destroy(agent);
-        foreach (var cc in instance.GetComponentsInChildren<CharacterController>()) Object.Destroy(cc);
+        foreach (var behaviour in instance.GetComponentsInChildren<MonoBehaviour>(true)) Object.DestroyImmediate(behaviour);
+        foreach (var collider in instance.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(collider);
+        foreach (var agent in instance.GetComponentsInChildren<UnityEngine.AI.NavMeshAgent>(true)) Object.DestroyImmediate(agent);
+        foreach (var cc in instance.GetComponentsInChildren<CharacterController>(true)) Object.DestroyImmediate(cc);
+    }
+
+    // Spawned under an inactive holder so nothing wakes up (e.g. a NavMeshAgent warning) before it is stripped.
+    private static GameObject SpawnStripped(GameObject prefab, Transform parent)
+    {
+        var holder = new GameObject();
+        holder.SetActive(false);
+        var instance = Object.Instantiate(prefab, holder.transform);
+        StripGameplayComponents(instance);
+        instance.transform.SetParent(parent, false);
+        Object.Destroy(holder);
+        return instance;
     }
 
     // A two-lane street at the foot of the buildings, with a handful of
@@ -303,6 +314,20 @@ public static class MenuCityscape
             new Color(0.16f, 0.16f, 0.19f, 1.0f));
         Bar(parent, "RoadLine", new Vector3(0.0f, -1.88f, roadZ), new Vector3(220.0f, 0.03f, 0.35f),
             new Color(0.95f, 0.9f, 0.4f, 1.0f));
+
+        // Pavement in front of the road, so the bottom of the screen isn't empty black.
+        var paving = new Color(0.1f, 0.1f, 0.12f, 1.0f);
+        var joint = new Color(0.06f, 0.06f, 0.08f, 1.0f);
+        Bar(parent, "Pavement", new Vector3(0.0f, -1.95f, -1.5f), new Vector3(220.0f, 0.1f, 10.0f), paving);
+        Bar(parent, "Kerb", new Vector3(0.0f, -1.9f, 3.4f), new Vector3(220.0f, 0.15f, 0.3f), new Color(0.3f, 0.3f, 0.33f, 1.0f));
+        for (float z = -4.5f; z < 3.0f; z += 2.5f)
+        {
+            Bar(parent, "PavementJoint", new Vector3(0.0f, -1.89f, z), new Vector3(220.0f, 0.02f, 0.06f), joint);
+        }
+        for (float x = -40.0f; x <= 40.0f; x += 2.5f)
+        {
+            Bar(parent, "PavementJoint", new Vector3(x, -1.89f, -1.5f), new Vector3(0.06f, 0.02f, 10.0f), joint);
+        }
 
         Car(parent, -60.0f, roadZ - 2.7f, 5.0f);
         Car(parent, -20.0f, roadZ - 2.7f, 4.2f);
@@ -361,9 +386,8 @@ public static class MenuCityscape
         var leoPrefab = Resources.Load<GameObject>("Leo");
         if (leoPrefab == null) return;
 
-        var leo = Object.Instantiate(leoPrefab, parent);
+        var leo = SpawnStripped(leoPrefab, parent);
         leo.name = "MenuLeo";
-        StripGameplayComponents(leo);
         leo.transform.position = new Vector3(-50.0f, ChaseGroundY, ChaseZ);
         leo.transform.rotation = Quaternion.LookRotation(Vector3.right);
 
@@ -377,9 +401,8 @@ public static class MenuCityscape
         var dronePrefab = Resources.Load<GameObject>("Drone");
         if (dronePrefab == null) return;
 
-        var drone = Object.Instantiate(dronePrefab, parent);
+        var drone = SpawnStripped(dronePrefab, parent);
         drone.name = "MenuChaseDrone";
-        StripGameplayComponents(drone);
         drone.transform.position = new Vector3(-57.0f, ChaseGroundY + 2.5f, ChaseZ + 1.0f);
         drone.transform.rotation = Quaternion.LookRotation(Vector3.right);
 

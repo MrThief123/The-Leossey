@@ -22,7 +22,7 @@ public static class MenuLook
 
     public static void Install()
     {
-        var canvas = Object.FindFirstObjectByType<Canvas>();
+        var canvas = MenuCanvas();
         if (canvas == null) return;
 
         AddTextBacking(canvas.transform.Find("MainMenu"));
@@ -30,6 +30,17 @@ public static class MenuLook
         BrightenTitle(canvas.transform.Find("MainMenu/Title"));
         BrightenTitle(canvas.transform.Find("MainMenu/Caption"));
         BrightenTitle(canvas.transform.Find("SkipEpisodeMenu/Title"));
+        BrightenTitle(canvas.transform.Find("MainMenu/Volume/MasterLabel"));
+        BrightenTitle(canvas.transform.Find("MainMenu/Volume/MusicLabel"));
+        BrightenTitle(canvas.transform.Find("MainMenu/Volume/SfxLabel"));
+
+        // Quit is hidden on WebGL, so pull the volume row up into its spot.
+        var quit = canvas.transform.Find("MainMenu/QUIT");
+        var volume = canvas.transform.Find("MainMenu/Volume") as RectTransform;
+        if (quit != null && volume != null && !quit.gameObject.activeSelf)
+        {
+            volume.anchoredPosition += new Vector2(0.0f, 120.0f);
+        }
 
         StyleButton(canvas.transform.Find("MainMenu/Start Button"));
         StyleButton(canvas.transform.Find("MainMenu/SKIP TO EPISODE"));
@@ -39,6 +50,18 @@ public static class MenuLook
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Episode 3"));
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Episode 4"));
         StyleButton(canvas.transform.Find("SkipEpisodeMenu/Back"));
+    }
+
+    // The menu's own canvas, found by its MainMenu panel. Not just the first
+    // Canvas: the cutscene and story-card canvases outlive their scenes, so
+    // after the ending one of those could be found first instead.
+    public static Canvas MenuCanvas()
+    {
+        foreach (var canvas in Object.FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+        {
+            if (canvas.transform.Find("MainMenu") != null) return canvas;
+        }
+        return null;
     }
 
     // The title and caption sit right in front of the skyline, which has
@@ -59,8 +82,8 @@ public static class MenuLook
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
         rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0.0f, 95.0f);
-        rect.sizeDelta = new Vector2(950.0f, 280.0f);
+        rect.anchoredPosition = new Vector2(0.0f, 270.0f);
+        rect.sizeDelta = new Vector2(950.0f, 290.0f);
 
         var image = holder.AddComponent<Image>();
         image.color = new Color(0.02f, 0.025f, 0.035f, 0.55f);
@@ -92,7 +115,9 @@ public static class MenuLook
     // button that happened to carry over.
     private static void StyleButton(Transform button)
     {
-        if (button == null) return;
+        // A hidden button (Quit on WebGL) would still leave its border
+        // showing as a blank frame, since the border is a sibling.
+        if (button == null || !button.gameObject.activeSelf) return;
 
         var image = button.GetComponent<Image>();
         if (image == null) return;

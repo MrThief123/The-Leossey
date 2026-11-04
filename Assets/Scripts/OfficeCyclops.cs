@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // The Episode 1 camera-Cyclops. It sweeps side to side, and if Leo is inside
 // its cone with nothing in the way, the episode restarts. Once Leo has all
-// three spear pieces he can throw the spear at it from close range, which
+// four spear pieces he can throw the spear at it from close range, which
 // destroys it and opens the exit.
 public class OfficeCyclops : MonoBehaviour
 {
@@ -91,10 +91,18 @@ public class OfficeCyclops : MonoBehaviour
         // head, or the arrow would wobble side to side with every sweep.
         if (Episode1HUD.HasSpear) FollowArrow.PointTo(this.transform);
 
-        if (Episode1HUD.HasSpear && ThrowPressed() && InRange(this.throwRange) && CanSee())
+        if (Episode1HUD.HasSpear && ThrowPressed())
         {
-            ThrowSpear();
-            return;
+            if (InRange(this.throwRange) && CanSee())
+            {
+                ThrowSpear();
+                return;
+            }
+
+            // Pressing throw out of range or behind a wall used to do nothing,
+            // so the button felt broken. Say which one it is.
+            if (!InRange(this.throwRange)) HUD.ShowHint("Too far. I need to get closer to the camera.");
+            else HUD.ShowHint("I can't see the camera from here.");
         }
 
         // Tried to throw within range but the spear isn't assembled yet --
@@ -216,10 +224,10 @@ public class OfficeCyclops : MonoBehaviour
             FollowArrow.PointTo(this.exitMarker.transform);
         }
 
-        // The eye is down: one card for the walk out, frozen so nothing moves
-        // behind it, then the objective points at the platform.
+        // The eye is down: a short cutscene of it dying, frozen so nothing
+        // moves behind it, then the objective points at the platform.
         Time.timeScale = 0.0f;
-        StoryCard.Play(new[] { StoryCard.JourneyBegins }, () =>
+        IntroCutscene.PlayOver(IntroCutscene.EyeDown, () =>
         {
             Time.timeScale = 1.0f;
             HUD.SetObjective("Reach the train station");

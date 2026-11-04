@@ -235,8 +235,8 @@ public static partial class TrailerSceneBuilder
         Prim("DoorWallR", PrimitiveType.Cube, null, new Vector3(2.5f, 1.5f, 1.2f), new Vector3(3.0f, 3, 0.2f), wall);
         Prim("Lintel", PrimitiveType.Cube, null, new Vector3(0, 2.6f, 1.2f), new Vector3(2.1f, 0.9f, 0.2f), wall);
         Prim("Couch", PrimitiveType.Cube, null, new Vector3(1.9f, 0.3f, -2.2f), new Vector3(2.2f, 0.6f, 0.9f), couch);
-        Prim("LampPole", PrimitiveType.Cylinder, null, new Vector3(-2.1f, 0.8f, -1.0f), new Vector3(0.05f, 0.8f, 0.05f), block);
-        Prim("LampShade", PrimitiveType.Sphere, null, new Vector3(-2.1f, 1.7f, -1.0f), new Vector3(0.35f, 0.3f, 0.35f), shade);
+        Prim("LampPole", PrimitiveType.Cylinder, null, new Vector3(-1.5f, 0.8f, -1.0f), new Vector3(0.05f, 0.8f, 0.05f), block);
+        Prim("LampShade", PrimitiveType.Sphere, null, new Vector3(-1.5f, 1.7f, -1.0f), new Vector3(0.35f, 0.3f, 0.35f), shade);
 
         // The wet street outside, neon city, two drones searching.
         Prim("Street", PrimitiveType.Plane, null, new Vector3(0, -0.02f, 14), new Vector3(3, 1, 2.6f), wet);
@@ -316,7 +316,7 @@ public static partial class TrailerSceneBuilder
         TrailerControl.Log("pen bounds " + pb.size + " scale " + k2);
         MoveRot(rig, pen.transform, 0.4f, 3.2f, new Vector3(0, -10, 0), Ease.InOut);
 
-        Light lamp = AddLight("LampWarm", LightType.Point, new Color(1.0f, 0.65f, 0.35f), 1.3f, new Vector3(-2.0f, 1.7f, -1.0f), 8);
+        Light lamp = AddLight("LampWarm", LightType.Point, new Color(1.0f, 0.65f, 0.35f), 1.3f, new Vector3(-1.4f, 1.7f, -1.0f), 8);
         rig.lights.Add(new TrailerRig.LightAnim { light = lamp, t0 = 0, t1 = rig.duration, intA = 1.3f, intB = 1.3f, flickerAmp = 0.05f, flickerFreq = 4 });
         AddLight("RoomFill", LightType.Point, new Color(1.0f, 0.7f, 0.45f), 0.35f, new Vector3(0, 2.6f, -2.5f), 7);
         AddLight("NeonPink", LightType.Point, new Color(1.0f, 0.2f, 0.6f), 2.0f, new Vector3(1.0f, 1.8f, 4), 8);

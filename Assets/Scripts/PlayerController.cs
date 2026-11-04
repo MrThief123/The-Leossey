@@ -70,6 +70,8 @@ public class PlayerController : MonoBehaviour
     // back to where he was standing.
     public void Teleport(Vector3 position)
     {
+        this.heldUntil = 0.0f;
+
         if (this.controller == null)
         {
             transform.position = position;
@@ -231,8 +233,8 @@ public class PlayerController : MonoBehaviour
         {
             // Floored, so mashing loosens the grip but can never end it on the
             // very frame of a press.
-            this.heldUntil = Mathf.Max(
-                this.heldUntil - this.struggleRelief, this.heldFrom + this.minimumHold);
+            var floor = Mathf.Min(this.heldUntil, this.heldFrom + this.minimumHold);
+            this.heldUntil = Mathf.Max(this.heldUntil - this.struggleRelief, floor);
 
             if (toward.sqrMagnitude > 0.01f)
             {

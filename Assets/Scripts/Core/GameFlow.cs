@@ -8,13 +8,15 @@ public class GameFlow : MonoBehaviour
     // Left empty in StartScene: the main menu has nothing to pause.
     [SerializeField] private GameObject pauseMenu;
 
-    // The knock under the opening's story cards. StartScene only.
-    [SerializeField] private AudioSource openingKnock;
-
     // Main menu Quit. Hidden in the browser, where Application.Quit does nothing.
     [SerializeField] private GameObject quitButton;
 
     private bool isPaused;
+
+    // True while an episode is being reloaded after a fail, so an episode can
+    // put Leo back at a checkpoint instead of the very start (Ep4's gate).
+    // Every fresh way into an episode clears it.
+    public static bool Retrying { get; private set; }
 
     private void Awake()
     {
@@ -82,7 +84,7 @@ public class GameFlow : MonoBehaviour
 
         // Same for the story cards: skipping from the pause menu keeps the
         // episode frozen until the next scene loads.
-        if (StoryCard.IsPlaying) return;
+        if (StoryCard.IsPlaying || IntroCutscene.IsPlaying) return;
 
         this.pauseMenu.SetActive(paused);
         Time.timeScale = paused ? 0.0f : 1.0f;
@@ -109,56 +111,54 @@ public class GameFlow : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        Retrying = false;
         Time.timeScale = 1.0f;
         SceneManager.LoadScene("StartScene");
     }
 
-    // Start plays the opening, then Episode 1's card.
+    // Start shows the controls, then plays the opening cutscene straight
+    // into Episode 1's.
     public void StartGame()
     {
+        Retrying = false;
         Time.timeScale = 1.0f;
 
-        var pages = new System.Collections.Generic.List<string>(StoryCard.Opening);
-        pages.Add(StoryCard.ChapterFor("Ep1_Office"));
-
-        // The knock only plays under the story cards, so it has to fire
-        // before they hand off into the cutscenes below -- by then StartScene
-        // (and this openingKnock) no longer exists.
-        StoryCard.Play(pages.ToArray(),
-            () => IntroCutscene.PlaySequence(IntroCutscene.Opening, () => LoadEpisodeScene("Ep1_Office")),
-            this.openingKnock);
+        var shots = IntroCutscene.Join(IntroCutscene.Opening, IntroCutscene.ForEpisode("Ep1_Office"));
+        StoryCard.Play(new[] { StoryCard.Controls },
+            () => IntroCutscene.PlaySequence(shots, () => SceneManager.LoadScene("Ep1_Office")));
     }
 
-    // The trailer shot that introduces an episode, played once right before
-    // its scene loads. Only the paths that arrive at an episode fresh go
-    // through here -- Reload() deliberately bypasses this and reloads the
-    // episode directly, so dying doesn't replay the intro every time.
+    // The cutscene that leads into an episode, played once right before its
+    // scene loads. Only the paths that arrive at an episode fresh go through
+    // here -- Reload() deliberately bypasses this and reloads the episode
+    // directly, so dying doesn't replay the cutscene every time.
     private static void LoadEpisodeScene(string sceneName)
     {
-        IntroCutscene.Play(IntroCutscene.ForEpisode(sceneName), () => SceneManager.LoadScene(sceneName));
+        Retrying = false;
+        IntroCutscene.PlaySequence(IntroCutscene.ForEpisode(sceneName), () => SceneManager.LoadScene(sceneName));
     }
 
     // Shows the controls card first. timeScale is left alone until the load,
     // so an episode paused behind the pause menu stays paused under the card.
     public void LoadEpisode(string sceneName)
     {
-        StoryCard.Play(new[] { StoryCard.Controls, StoryCard.ChapterFor(sceneName) }, () =>
+        StoryCard.Play(new[] { StoryCard.Controls }, () =>
         {
             Time.timeScale = 1.0f;
+
+            // Skipping from the pause menu left all audio paused, and cutscene
+            // scenes have no GameFlow to undo it, so the intro played silent.
+            AudioListener.pause = false;
             LoadEpisodeScene(sceneName);
         });
     }
 
-    // The next episode's card, then the episode. The finished one is frozen
-    // behind the card so nothing can fail Leo on the way out.
-    private void LoadWithCard(string sceneName)
+    // The next episode's cutscene, then the episode. The finished one is
+    // frozen while the cutscene fades in so nothing can fail Leo on the way out.
+    private void LoadNext(string sceneName)
     {
         Time.timeScale = 0.0f;
-        StoryCard.Play(new[] { StoryCard.ChapterFor(sceneName) }, () =>
-        {
-            Time.timeScale = 1.0f;
-            LoadEpisodeScene(sceneName);
-        });
+        LoadEpisodeScene(sceneName);
     }
 
     // Called by episode owners when their chapter is finished.
@@ -171,18 +171,18 @@ public class GameFlow : MonoBehaviour
         switch (currentScene)
         {
             case "Ep1_Office":
-                LoadWithCard("Ep2_Train");
+                LoadNext("Ep2_Train");
                 break;
 
             case "Ep2_Train":
-                LoadWithCard("Ep3_Casino");
+                LoadNext("Ep3_Casino");
                 break;
 
             case "Ep3_Casino":
-                LoadWithCard("Ep4_House");
+                LoadNext("Ep4_House");
                 break;
 
-            // Ep4 is the last episode. The reunion card plays, then the run
+            // Ep4 is the last episode. The ending cutscene plays, then the run
             // finishes at the menu once the player leaves it.
             case "Ep4_House":
                 FinishRun();
@@ -205,7 +205,10 @@ public class GameFlow : MonoBehaviour
         if (this.finishing) return;
         this.finishing = true;
 
-        IntroCutscene.PlayEnding(() => EndingScreen.Play(ReturnToMainMenu));
+        // The ending cutscene, then the title over its frozen last frame; the run finishes at
+        // the menu once the player leaves it.
+        IntroCutscene.PlaySequence(IntroCutscene.Ending,
+            () => StoryCard.PlayTitle("THE LEOSSEY", ReturnToMainMenu));
     }
 
     // Set while the died screen is playing, so a second hazard landing during
@@ -218,11 +221,12 @@ public class GameFlow : MonoBehaviour
     // untouched; episode owners can pass one when they want the died screen to
     // say what happened ("A passenger grabbed you"), and it reads sensibly
     // without.
-    public void RestartEpisode(string reason = null)
+    public void RestartEpisode(string reason = null, string headline = "CAUGHT")
     {
         if (this.failing) return;
         this.failing = true;
         this.failReason = reason;
+        this.failHeadline = headline;
 
         // The died screen freezes time the moment it starts, so Leo's fall
         // has to play out first or nobody would ever see it.
@@ -241,10 +245,11 @@ public class GameFlow : MonoBehaviour
     [SerializeField] private float deathBeat = 1.0f;
 
     private string failReason;
+    private string failHeadline;
 
     private void ShowDiedScreen()
     {
-        DiedScreen.Play(this.failReason, Reload);
+        DiedScreen.Play(this.failReason, this.failHeadline, Reload);
     }
 
     private void Reload()
@@ -252,6 +257,7 @@ public class GameFlow : MonoBehaviour
         this.failing = false;
         Time.timeScale = 1.0f;
         HUD.SkipNextIntro = true;
+        Retrying = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

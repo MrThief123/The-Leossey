@@ -558,7 +558,7 @@ MonoBehaviour:
   dropHeight: 8
   dropSpeed: 10
   killRadius: 1
-  punchReach: 0.8
+  punchReach: 0.55
   prompt: Punch drone
   shatterPrefab: {fileID: 5575075336863743104, guid: c93eff898f1bd477e9021d5d07400c31, type: 3}
   rotors:
@@ -567,6 +567,7 @@ MonoBehaviour:
   - {fileID: 3284454025612273137}
   - {fileID: 1371872956424557272}
   rotorSpeed: 1080
+  alertRange: 5
 --- !u!195 &8743635512833482380
 NavMeshAgent:
   m_ObjectHideFlags: 0

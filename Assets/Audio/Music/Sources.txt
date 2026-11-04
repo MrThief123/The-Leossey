@@ -1,8 +1,10 @@
-Background music. All CC0 (public domain) except the menu track, which is CC-BY-SA 3.0.
+Background music. Licences listed per track (CC0 = public domain; CC-BY / CC-BY-SA need the credit below).
 
 MainMenu_EtherealRealms.mp3       menu          Trevor Lentz (CC-BY-SA 3.0)      https://opengameart.org/content/ethereal-gospel-full-soundtrack
-Ep1_WhenTheShadowsGather.ogg      office        Tsorthan Grove                   https://opengameart.org/content/when-the-shadows-gather
-Ep2_Catchy.ogg                    train         Spring Spring                    https://opengameart.org/content/catchy
-Ep3_JazzNCas.mp3                  casino        Alex McCulloch (Pro Sensory)     https://opengameart.org/content/jazz-aug-30 (trimmed and re-encoded by the team)
-Ep4_CynicBattleLoop.ogg           drone fight   Ferk, from cynicmusic            https://opengameart.org/content/cynic-battle-loop
-Ending_Together.mp3               reunion       hothxcc (WAV converted to MP3)   https://opengameart.org/content/together
+Opening_TheOdyssey.ogg            opening       HitCtrl (CC-BY 3.0)              https://opengameart.org/content/theodyssey
+Cutscene_OdysseyChords.wav        ch. II-IV intros HitCtrl (CC-BY 3.0)           https://opengameart.org/content/theodyssey (the first 16 s, the chords before the guitar comes in, cut by the team into a seamless loop)
+Ep1_WhenTheShadowsGather.ogg      office        Tsorthan Grove (CC0)             https://opengameart.org/content/when-the-shadows-gather
+Ep2_Catchy.ogg                    train         Spring Spring (CC0)              https://opengameart.org/content/catchy
+Ep3_JazzNCas.mp3                  casino        Alex McCulloch, Pro Sensory (CC0) https://opengameart.org/content/jazz-aug-30 (trimmed and re-encoded by the team)
+Ep4_SonsOfTheStorm.mp3            drone fight   Patrick Maney (CC-BY 3.0)        https://opengameart.org/node/144874 (trimmed by the team to a loop that starts 3 s before the drums, 45.05 s to 162.51 s, and re-encoded)
+Ending_FinallyHome.ogg            reunion       Ove Melaa (CC-BY-SA 3.0)         https://opengameart.org/node/64891 ("Finally Home written, produced and performed by Ove Melaa")

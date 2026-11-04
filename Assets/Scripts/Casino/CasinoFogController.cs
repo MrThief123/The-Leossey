@@ -6,8 +6,7 @@
 // now X"; the shader decides what that looks like on screen.
 //
 // The fog thickens over time. Solving the stations in order pushes it back,
-// a wrong station thickens it, and if it closes in completely the episode
-// restarts.
+// a wrong station thickens it.
 //
 // Setup in Ep3_Casino (run COMP30019 → Setup Casino Scene):
 //   • fogMaterial  — CasinoMindFog material on the full-screen UI Image.
@@ -16,6 +15,7 @@
 //   • doorBlocker  — the wall blocking the exit; hidden when all done.
 //   • evaLight     — EVA's spotlight; pulses as her lure.
 
+using System.Collections;
 using UnityEngine;
 
 public class CasinoFogController : MonoBehaviour
@@ -42,7 +42,7 @@ public class CasinoFogController : MonoBehaviour
     [SerializeField] private float claritySpeed = 0.4f;
 
     [Tooltip("Clarity at the start of the episode. 0 = fully fogged.")]
-    [SerializeField] private float startClarity = 0.5f;
+    [SerializeField] private float startClarity = 0.7f;
 
     [Tooltip("How much clarity is lost per second while stations are unsolved.")]
     [SerializeField] private float thickenRate = 0.015f;
@@ -56,7 +56,7 @@ public class CasinoFogController : MonoBehaviour
     [Header("Minigames")]
     [Tooltip("Extra clarity shown while a minigame is open, so the board stays readable " +
              "through the fog. Eased in and out; the stored clarity is never changed.")]
-    [SerializeField] private float minigameClarityBoost = 0.25f;
+    [SerializeField] private float minigameClarityBoost = 0.5f;
 
     [Tooltip("How fast a minigame's clarity pulse decays back to zero (clarity per second).")]
     [SerializeField] private float pulseDecay = 0.6f;
@@ -73,6 +73,11 @@ public class CasinoFogController : MonoBehaviour
 
     private bool[] stationSolved = new bool[3];
     private int completedCount;
+
+    // One small guide light per station — pulsed briefly to direct the player
+    // toward the correct next station when they interact out of order.
+    private Light[] guideLights;
+    private Coroutine guidePulseRoutine;
 
     private bool episodeComplete;
     private bool failed;
@@ -94,6 +99,87 @@ public class CasinoFogController : MonoBehaviour
     private void Start()
     {
         WriteObjective();
+        CreateGuideLights();
+    }
+
+    // -------------------------------------------------------------------------
+    // Guide lights — one small glowing Point Light created above each station.
+    // Completely procedural; no extra scene wiring is required.
+    // -------------------------------------------------------------------------
+
+    private void CreateGuideLights()
+    {
+        Transform[] stations = { station1Transform, station2Transform, station3Transform };
+        guideLights = new Light[3];
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (stations[i] == null) continue;
+
+            var go = new GameObject($"StationGuideLight_{i}");
+            go.transform.SetParent(stations[i]);
+            go.transform.localPosition = Vector3.up * 1.6f; // float just above station
+
+            var lt = go.AddComponent<Light>();
+            lt.type      = LightType.Point;
+            lt.color     = new Color(1f, 0.82f, 0.1f);   // warm gold — visible against purple fog
+            lt.range     = 4f;
+            lt.intensity = 0f;
+            lt.shadows   = LightShadows.None;
+            lt.enabled   = false;
+
+            guideLights[i] = lt;
+        }
+    }
+
+    /// <summary>
+    /// Briefly pulses the guide light on the next unsolved station so the
+    /// player knows where to go after interacting out of order.
+    /// </summary>
+    public void GuideToNextStation()
+    {
+        if (guideLights == null || episodeComplete || completedCount >= guideLights.Length) return;
+
+        // Restart the pulse even if one is already running (player may have
+        // interacted with a second wrong station while the light was fading).
+        if (guidePulseRoutine != null) StopCoroutine(guidePulseRoutine);
+        guidePulseRoutine = StartCoroutine(PulseGuideLight(completedCount));
+    }
+
+    private IEnumerator PulseGuideLight(int index)
+    {
+        var lt = guideLights[index];
+        if (lt == null) { guidePulseRoutine = null; yield break; }
+
+        lt.enabled = true;
+
+        const float duration   = 5f;   // total beacon time (seconds)
+        const float maxIntens  = 3.5f; // peak light intensity
+        const float pulseHz    = 2.5f; // pulses per second
+
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+
+            // Smooth fade-in over first 15 %, fade-out over last 25 %.
+            float fadeIn  = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0f,   0.15f, t));
+            float fadeOut = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1f,   0.75f, t));
+            float envelope = fadeIn * fadeOut;
+
+            // Sinusoidal pulse within the envelope.
+            float pulse = 0.4f + 0.6f * (0.5f + 0.5f * Mathf.Sin(Time.time * pulseHz * Mathf.PI * 2f));
+
+            lt.intensity = maxIntens * envelope * pulse;
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        lt.intensity = 0f;
+        lt.enabled   = false;
+        guidePulseRoutine = null;
     }
 
     private void Update()
@@ -133,9 +219,10 @@ public class CasinoFogController : MonoBehaviour
 
         // Push perspective-corrected viewport data every frame so clearing
         // circles follow station objects correctly if the camera moves.
-        UpdateStationVector(PropStation1, station1Transform, stationSolved[0]);
-        UpdateStationVector(PropStation2, station2Transform, stationSolved[1]);
-        UpdateStationVector(PropStation3, station3Transform, stationSolved[2]);
+        // No holes while a minigame covers the screen.
+        UpdateStationVector(PropStation1, station1Transform, stationSolved[0] && !minigameActive);
+        UpdateStationVector(PropStation2, station2Transform, stationSolved[1] && !minigameActive);
+        UpdateStationVector(PropStation3, station3Transform, stationSolved[2] && !minigameActive);
 
         // Once all stations are solved and fog has finished clearing, reveal
         // the exit and activate the door trigger so the player drives the
@@ -172,6 +259,14 @@ public class CasinoFogController : MonoBehaviour
         stationSolved[stationIndex] = true;
         completedCount++;
         currentClarity = Mathf.Min(1f, currentClarity + solveBoost);
+
+        // Cancel any active guide pulse for the station that was just solved.
+        if (guideLights != null && stationIndex < guideLights.Length)
+        {
+            if (guidePulseRoutine != null) { StopCoroutine(guidePulseRoutine); guidePulseRoutine = null; }
+            var lt = guideLights[stationIndex];
+            if (lt != null) { lt.intensity = 0f; lt.enabled = false; }
+        }
 
         if (completedCount >= 3)
         {

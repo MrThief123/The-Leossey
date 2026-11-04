@@ -2,7 +2,7 @@
 
 using UnityEngine;
 
-// Episode 1 objective tracking: find 3 spear pieces, then move on to the
+// Episode 1 objective tracking: find 4 spear pieces, then move on to the
 // next objective. Talks to the shared HUD purely through HUD.SetObjective,
 // so it stays decoupled from how the HUD widgets are wired up - consistent
 // with how other episodes are expected to drive the HUD.
