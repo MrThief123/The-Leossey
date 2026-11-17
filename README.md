@@ -2,6 +2,16 @@
 
 > Fired from your job, and hunted down by a surveillance state. Make it home.
 
+## Play the Game
+
+**[Play The Leossey in your browser](https://feit-comp30019.github.io/2026s2/#/preview/goats-unite/2/66e500ae9230a5e5dbb9c01ac62ee0cc17a818e5)**
+
+## Gameplay Trailer
+
+**[Watch the gameplay trailer on YouTube](https://www.youtube.com/watch?v=y9_SgaOZQnk)**
+
+## Poster
+
 <div>
   <img  src="Images/game_poster.png" alt="Leossey Poster" width="500">
 </div>
